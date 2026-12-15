@@ -198,14 +198,38 @@ ct-dialog game-search-form {
 
 // Setup Board. The site caps the dialog at 425px and stacks everything under
 // a board that fills it: piece rows touching each other and the board, the
-// tool row, an always-present error line, and a FEN field too narrow to show
-// a FEN (559px of text in 307px).
+// tool row, an always-present error line, and the FEN field. The stack stays;
+// the board is a little larger, so the spaced-out palette rows fit under it.
 ct-dialog.ct-setup-board-dialog {
-  // White and black palettes apart, and apart from the board above.
+  // The site's general dialog cap (the viewport less its insets) instead of
+  // its 425px cap for this dialog.
+  max-inline-size: calc(100vw - var(--left, 0px) - var(--right, 0px));
+
+  // The panel sets the width; the board fills it and redraws to fit (site: the
+  // 425px dialog's 391px). 26rem holds a palette row (about 400px) at the
+  // site's 16px and 18px root sizes, unless the viewport is narrower.
+  board-setup-panel {
+    display: block;
+    inline-size: min(26rem, 100vw - 4rem);
+  }
+
+  // Palettes and tools span the board's width, starting at its left edge
+  // (site: centered under it).
+  .ct-board-setup-board-and-buttons-holder {
+    align-items: stretch;
+  }
+
+  // Board, palettes and tools spaced apart; white and black palettes apart.
+  .ct-board-setup-pieceButtons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ctux-space-3);
+    padding-block-start: var(--ctux-space-3);
+  }
+
   .ct-setup-piece-selectors {
     display: grid;
     gap: var(--ctux-space-2);
-    padding-block-start: var(--ctux-space-3);
   }
 
   // Piece, castling and mode buttons: the site joins each group into one
@@ -216,12 +240,17 @@ ct-dialog.ct-setup-board-dialog {
     display: flex;
     gap: var(--ctux-space-1);
 
+    label {
+      flex: none; // never squeezed: castling labels wrapped out of their buttons
+    }
+
     label + label {
       margin-inline-start: 0; // site: -4px
     }
 
     label span {
       border: 1px solid var(--ctux-setup-button-border-fg);
+      white-space: nowrap;
     }
   }
 
@@ -236,53 +265,17 @@ ct-dialog.ct-setup-board-dialog {
     display: none;
   }
 
-  // The FEN field spans the panel (site: 12px short of it).
+  // The FEN field spans the panel (site: 12px short of it), with room below:
+  // flush with the end of the dialog body, which scrolls and so clips, it lost
+  // its bottom border and rounded corners.
   // !important: BeerCSS .margin helper is declared !important.
   .ct-board-setup-fen-field.margin {
     display: block;
-    margin: var(--ctux-space-4) 0 0 !important;
+    margin: var(--ctux-space-4) 0 var(--ctux-space-1) !important;
     padding-inline-end: 0;
 
     > .field {
       inline-size: 100%;
-    }
-  }
-
-  // Wide layout: palettes and tools beside the board, the FEN field below
-  // both, wide enough for the whole FEN. The board takes its size from its
-  // holder and redraws to fit.
-  @media (min-width: tokens.$three-col-min) {
-    max-inline-size: none; // site: 425px
-
-    .ct-board-setup-board-and-buttons-holder {
-      flex-direction: row; // site: column
-      align-items: stretch;
-      gap: var(--ctux-space-6);
-    }
-
-    .ct-board-holder {
-      flex: none;
-      inline-size: 24rem;
-    }
-
-    // The site's (empty, zero-height) board accessibility block is a sibling
-    // of the board; in a row it took the board's width as a gap. Out of the
-    // flow it stays in the document, unchanged for assistive technology.
-    .ct-board-accessibility {
-      position: absolute;
-    }
-
-    // Palettes, then the tools under them; the column keeps its natural
-    // width, so palette rows don't wrap.
-    .ct-board-setup-pieceButtons {
-      flex: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--ctux-space-3);
-    }
-
-    .ct-setup-piece-selectors {
-      padding-block-start: 0;
     }
   }
 }
