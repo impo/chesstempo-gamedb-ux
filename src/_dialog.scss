@@ -556,6 +556,13 @@ ct-dialog:has(board-preferences) .ct-dialog-body {
 // (squares at half the swatch, textures cover them), pieces spread across
 // the row.
 board-preferences {
+  // The lists' scrollbar took a 9px strip down the right edge. Hidden: they
+  // still scroll (wheel, touch, drag), and the half-shown next row shows
+  // there is more.
+  .ct-selectable-list {
+    scrollbar-width: none;
+  }
+
   .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

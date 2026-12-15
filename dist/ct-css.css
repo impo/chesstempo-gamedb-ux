@@ -847,6 +847,9 @@ html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > text-field.margin:has
 html.ctux ct-dialog:has(board-preferences) .ct-dialog-body {
   block-size: 34rem;
 }
+html.ctux board-preferences .ct-selectable-list {
+  scrollbar-width: none;
+}
 html.ctux board-preferences .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
