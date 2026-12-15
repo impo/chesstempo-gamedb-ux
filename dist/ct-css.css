@@ -152,6 +152,12 @@ html.ctux .ct-gdb-toolbar {
   html.ctux .ct-gdb-quick-search > ct-select {
     flex: 1 1 25%;
   }
+  html.ctux .ct-gdb-quick-search-field {
+    margin-inline-start: var(--ctux-space-1) !important;
+  }
+  html.ctux .ct-gdb-quick-search > ct-button:has(+ ct-select) {
+    margin-inline-end: var(--ctux-space-1);
+  }
   html.ctux .ct-gdb-move-list {
     height: auto !important;
     max-block-size: var(--ctux-movelist-max, none);

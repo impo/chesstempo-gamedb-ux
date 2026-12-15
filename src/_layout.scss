@@ -78,6 +78,18 @@
     flex: 1 1 25%;
   }
 
+  // Line 1's outer edges line up with the filters' borders below, which sit
+  // var(--ctux-space-1) in (_density.scss). The Advanced… button is the one
+  // followed by the first filter.
+  // !important: BeerCSS .small-margin helper is declared !important.
+  .ct-gdb-quick-search-field {
+    margin-inline-start: var(--ctux-space-1) !important;
+  }
+
+  .ct-gdb-quick-search > ct-button:has(+ ct-select) {
+    margin-inline-end: var(--ctux-space-1);
+  }
+
   // The move list and its scroll container carry the drag handle's saved height
   // inline; size to the moves instead, up to the room left beside the board
   // (--ctux-movelist-max, measured by the userscript), then scroll.
