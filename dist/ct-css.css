@@ -26,6 +26,8 @@ html.ctux {
   --ctux-nag-blunder-bg: #f9f1e9;
   --ctux-nag-dubious-fg: #c2410c;
   --ctux-nag-dubious-bg: #f9f1e9;
+  --ctux-nag-only-fg: #666600;
+  --ctux-nag-only-bg: #f9f1e9;
   --ctux-tertiary-fg: #ffffff;
   --ctux-tertiary-bg: #1a66d9;
   --ctux-tertiary-text-fg: #1a66d9;
@@ -67,6 +69,21 @@ html.ctux .ct-move-list-annotated .ct-move.ct-nag-mistake > .ct-move-notation .c
 }
 html.ctux .ct-move-list-annotated .ct-move.ct-nag-questionable > .ct-move-notation .ct-move-move {
   color: var(--ctux-nag-dubious-fg);
+}
+html.ctux :is(.ct-gdb-gpf-nag-label-td-0-1, .ct-gdb-gpf-nag-td-0-1, .ct-gdb-gpf-nag-td-1-1) {
+  color: var(--ctux-perf-good-fg);
+}
+html.ctux :is(.ct-gdb-gpf-nag-label-td-0-2, .ct-gdb-gpf-nag-td-0-2, .ct-gdb-gpf-nag-td-1-2) {
+  color: var(--ctux-perf-bad-fg);
+}
+html.ctux :is(.ct-gdb-gpf-nag-label-td-0-4, .ct-gdb-gpf-nag-td-0-4, .ct-gdb-gpf-nag-td-1-4) {
+  color: var(--ctux-nag-blunder-fg);
+}
+html.ctux :is(.ct-gdb-gpf-nag-label-td-0-6, .ct-gdb-gpf-nag-td-0-6, .ct-gdb-gpf-nag-td-1-6) {
+  color: var(--ctux-nag-dubious-fg);
+}
+html.ctux :is(.ct-gdb-gpf-nag-label-td-0-8, .ct-gdb-gpf-nag-td-0-8, .ct-gdb-gpf-nag-td-1-8) {
+  color: var(--ctux-nag-only-fg);
 }
 html.ctux .ct-analysis-lines-out .ct-good-score {
   color: var(--ctux-perf-good-fg);

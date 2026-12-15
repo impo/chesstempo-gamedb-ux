@@ -56,6 +56,15 @@ body.ct-beer-theme.light .primary-text {
   &.ct-nag-questionable > .ct-move-notation .ct-move-move { color: var(--ctux-nag-dubious-fg); }
 }
 
+// Performance-stats table (Analyse → Performance stats): label and both players'
+// counts per annotation code share the move list's colors above.
+// Codes: 1 good, 2 mistake, 4 blunder, 6 inaccuracy (?!), 8 only move.
+@each $code, $token in (1: perf-good, 2: perf-bad, 4: nag-blunder, 6: nag-dubious, 8: nag-only) {
+  :is(.ct-gdb-gpf-nag-label-td-0-#{$code}, .ct-gdb-gpf-nag-td-0-#{$code}, .ct-gdb-gpf-nag-td-1-#{$code}) {
+    color: var(--ctux-#{$token}-fg);
+  }
+}
+
 .ct-analysis-lines-out .ct-good-score {
   color: var(--ctux-perf-good-fg);
 }

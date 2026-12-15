@@ -33,6 +33,8 @@ $pairs: (
   // Annotation severity reds: blunder (??) darkest, dubious (?!) orange-red.
   nag-blunder:  (#a8071a, $surface-container, 4.5),
   nag-dubious:  (#c2410c, $surface-container, 4.5),
+  // "Only move" (site: olive #808000, ~3.9:1); performance stats only.
+  nag-only:     (#666600, $surface-container, 4.5),
   // Replaces --tertiary #448aff: white label on it, and it used as text.
   tertiary:     (#ffffff, #1a66d9, 4.5),
   tertiary-text: (#1a66d9, $bg, 4.5),
