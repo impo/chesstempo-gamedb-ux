@@ -534,6 +534,9 @@ html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+html.ctux ct-dialog .ct-dialog-header .ct-card-title-text {
+  font-weight: 500;
+}
 html.ctux ct-dialog :is(input, select) {
   font-size: var(--ctux-fs-sm);
 }

@@ -18,6 +18,11 @@ $slider: 180px;
 $count-field: 4rem;
 
 ct-dialog {
+  // Titles ("Advanced Search") were a light 300 weight; 500 as other headings.
+  .ct-dialog-header .ct-card-title-text {
+    font-weight: 500;
+  }
+
   :is(input, select) {
     font-size: var(--ctux-fs-sm);
   }
