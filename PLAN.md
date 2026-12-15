@@ -28,7 +28,7 @@ src/
   _density.scss      # control sizing, games list compaction (goal 3)
 userscript/
   header.js          # Tampermonkey metadata
-  body.js            # adopts the stylesheet, toggle, games-list offset tracking
+  body.js            # adopts the stylesheet, toggle, live layout measurements, small behaviors CSS can't do
   dev.user.js        # dev loader that @requires the local build
 tools/audit.js       # in-page snippet: contrast audit, layout metrics
 build.mjs            # sass compile → dist/ct-css.css and dist/ct-css.user.js
@@ -53,6 +53,20 @@ build.mjs            # sass compile → dist/ct-css.css and dist/ct-css.user.js
 
 Follow-ups after Phase 4 review: square games-list cells, engine lines no longer resize columns or the panel, engine text at regular weight with AA score and game-match colors, plain mode-switcher background, move list sized to its content.
 
+Further review rounds (after Phase 4, before Phase 5):
+- **Player page:** summary centered and compact (594 → 304px at 2560); photo keeps its aspect ratio; bio beside the photo in content-sized columns (two column groups from 75em); AA win/loss/draw colors; percentages on the text baseline. Opening Stats tab compacted (496 → 326px).
+- **Opening page:** opening info inline (328 → 108px).
+- **User page:** each rating format on one line; the format name opens its details (the site's Details button is overlaid invisibly on it, with a focus ring on the name); one format's details open at a time (`body.js`); AA username and result colors.
+- **List views** (openings, players, CT players): same width as the DB view; padding around the footer pager.
+- **Data-table toolbars and pagers:** one type size and border on every table; every control at 2rem (rows select, PGN button, pager arrows), so the toolbar row is 47px instead of 65px. The rows select keeps its "Rows" label for screen readers only. In the wide layout the games list's footer pager is hidden, since the sticky header keeps one in view.
+- **Games list:** opening, event and site fill their columns and end in an ellipsis; the site's hover popup only appears on entries that are cut off (`body.js` marks them); sticky header above hovered entries; bottom margin.
+- **Opening explorer:** the opening name sits on the explorer's heading row beside a smaller filter icon (the name's own row is gone); heading unpadded, with a bottom rule instead of side borders; White/Draw/Black bars square and pixel-snapped; single-game links centered.
+- **Quick search:** the search field and Advanced… button line up with the filters' borders below.
+
+Carried into Phase 5:
+- The PGN viewer's current move has no highlight.
+- Re-check focus visibility where controls were hidden or overlaid: the user-page format names, the hidden "Rows" label, the opening name over the explorer heading.
+
 ## Visual comparison loop (per change)
 1. Claude in Chrome opens the page in a new tab. Window size is whatever the user has set; a maximized window can't be resized by the tools.
 2. Screenshot with the toggle off, then on.
@@ -61,4 +75,5 @@ Follow-ups after Phase 4 review: square games-list cells, engine lines no longer
 
 ## Known limits
 - Engine panel height still varies in wrapped-lines mode, and grows once when a multi-line (# Lines > 1) analysis starts.
-- Narrow widths (below 75em) have had lighter testing than 2560.
+- Narrow widths (below 75em) have had lighter testing than 2560. The opening name on the explorer heading is untested below 740px, where the site normally shows it beside the board.
+- Site behavior, not ours: the opening name sometimes doesn't appear on a fresh page load until a move is stepped; the DB view's default games list is sometimes empty until a search is run.
