@@ -268,6 +268,9 @@ html.ctux .ct-dt-page-per {
 html.ctux .ct-dt-page-per .field {
   --_input: 2rem;
 }
+html.ctux .ct-dt-page-per .field.label.border > select {
+  clip-path: none;
+}
 html.ctux .ct-dt-page-per .field > label {
   position: absolute;
   inline-size: 1px;
@@ -275,6 +278,9 @@ html.ctux .ct-dt-page-per .field > label {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+html.ctux .ct-datatable-pagination-row > td {
+  padding-block: var(--ctux-space-1);
 }
 html.ctux .ct-datatable-pagination-row button {
   --_size: 2rem;

@@ -56,6 +56,12 @@
   .field {
     --_input: 2rem;
 
+    // BeerCSS clips a notch out of the select's top border for the floating
+    // label; with the label hidden that notch was a gap in the border.
+    &.label.border > select {
+      clip-path: none;
+    }
+
     > label {
       position: absolute;
       inline-size: 1px;
@@ -67,8 +73,16 @@
   }
 }
 
-.ct-datatable-pagination-row button {
-  --_size: 2rem; // BeerCSS button height variable
+// Room above and below the controls: the PGN button's drop shadow otherwise ran
+// under the column-title row, and the button sat against the scroll edge.
+.ct-datatable-pagination-row {
+  > td {
+    padding-block: var(--ctux-space-1);
+  }
+
+  button {
+    --_size: 2rem; // BeerCSS button height variable
+  }
 }
 
 // Games list: shorter header and smaller action icons (27px glyphs set the row
