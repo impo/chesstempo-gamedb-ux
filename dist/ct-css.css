@@ -72,6 +72,9 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
 }
+html.ctux .ct-analysis-lines-out {
+  contain: inline-size;
+}
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
   font-size: var(--ctux-fs-sm);
 }

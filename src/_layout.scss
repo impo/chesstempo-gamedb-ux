@@ -67,3 +67,10 @@
 .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
 }
+
+// Unwrapped engine lines scroll horizontally in their own box, but their width
+// still fed the grid's min-content column sizing, so every new principal
+// variation resized the columns and shifted the board. Contain the box's width.
+.ct-analysis-lines-out {
+  contain: inline-size;
+}
