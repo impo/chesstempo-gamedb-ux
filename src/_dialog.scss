@@ -566,12 +566,14 @@ board-preferences {
   .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    column-gap: 1px; // as the rows' 1px dividers
   }
 
   .ct-selectable-item-flow {
     .ct-board-squares-sample {
       inline-size: auto;
       block-size: auto;
+      margin: 0; // site: 3px on the right, which left the last column short of the edge
     }
 
     .ct-board-squares {

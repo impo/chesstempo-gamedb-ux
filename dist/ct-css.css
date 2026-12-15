@@ -853,10 +853,12 @@ html.ctux board-preferences .ct-selectable-list {
 html.ctux board-preferences .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  column-gap: 1px;
 }
 html.ctux board-preferences .ct-selectable-item-flow .ct-board-squares-sample {
   inline-size: auto;
   block-size: auto;
+  margin: 0;
 }
 html.ctux board-preferences .ct-selectable-item-flow .ct-board-squares {
   inline-size: 100%;
