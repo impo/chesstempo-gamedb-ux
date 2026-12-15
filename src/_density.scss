@@ -2,9 +2,9 @@
 
 // Goal 3: tighter, consistent spacing.
 
-// Control rows (quick search, engine, games-list toolbar): one smaller type size
+// Control rows (quick search, engine, games-list toolbar and both pagers): one smaller type size
 // for every control, so they hold on fewer, shorter lines.
-:is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
+:is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-gdb-gameslist .ct-paging) {
   font-size: var(--ctux-fs-sm);
 
   :is(input, select, button) {
@@ -34,7 +34,7 @@
   margin-inline: var(--ctux-space-1) !important;
 }
 
-:is(.ct-gdb-quick-search, .ct-datatable-pagination-row) {
+:is(.ct-gdb-quick-search, .ct-gdb-gameslist .ct-paging) {
   select {
     white-space: nowrap;
     text-overflow: ellipsis;

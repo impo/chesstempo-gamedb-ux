@@ -158,25 +158,25 @@ html.ctux .ct-gdb-engine .ct-engine-waiting-eval progress {
 html.ctux .ct-gdb-toolbar-mode-switchers {
   background: none !important;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-gdb-gameslist .ct-paging) {
   font-size: var(--ctux-fs-sm);
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) :is(input, select, button) {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-gdb-gameslist .ct-paging) :is(input, select, button) {
   font-size: inherit;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) .field > i {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-gdb-gameslist .ct-paging) .field > i {
   font-size: 1.25em;
   inline-size: 1.25em;
   inset-inline-end: 0.5em;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) .field.label > input:placeholder-shown:not(:focus) + label {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-gdb-gameslist .ct-paging) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
 html.ctux .ct-gdb-quick-search > ct-select {
   min-width: 0;
   margin-inline: var(--ctux-space-1) !important;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-datatable-pagination-row) select {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-gameslist .ct-paging) select {
   white-space: nowrap;
   text-overflow: ellipsis;
   padding-inline: 0.75em 2.25em;
