@@ -8,30 +8,47 @@
 // Reuses the site's own named grid areas on .ct-gdb-gameview-container.
 // Proportional tracks only: the board column is `auto` so it follows the site's
 // board-resize handle, and the flanking panels share the rest equally.
+@use "tokens";
 
 :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
 }
 
-.ct-gdb-gameview-container {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto 1fr auto auto;
-  grid-template-areas:
-    "playersummary  playersummary  playersummary"
-    "openingsummary openingsummary openingsummary"
-    "quicksearch    boardmovelist  movelist"
-    "openingname    boardmovelist  movelist"
-    "opex           boardmovelist  movelist"
-    "opex           boardmovelist  analysis"
-    "gameslist      gameslist      gameslist";
-  column-gap: var(--ctux-space-4);
-}
+// Only where three columns fit; narrower viewports keep the site's own
+// one- and two-column layouts.
+@media (min-width: tokens.$three-col-min) {
+  .ct-gdb-gameview-container {
+    // min-content floor: if the board is resized very large, overflow scrolls
+    // instead of the side panels collapsing under the board.
+    grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto auto;
+    grid-template-areas:
+      "playersummary  playersummary  playersummary"
+      "openingsummary openingsummary openingsummary"
+      "quicksearch    boardmovelist  movelist"
+      "openingname    boardmovelist  movelist"
+      "opex           boardmovelist  movelist"
+      "opex           boardmovelist  analysis"
+      "gameslist      gameslist      gameslist";
+    column-gap: var(--ctux-space-4);
+  }
 
-// The site reserves a fixed 51.2px gutter right of the board for the side-to-move
-// dot; mirror it (relative, ≈ equal at default font sizes) so the board is centered.
-.ct-gdb-boardmovelist-panel {
-  margin-inline-start: 3.2em;
+  // The site reserves a fixed 51.2px gutter right of the board for the side-to-move
+  // dot; mirror it (relative, ≈ equal at default font sizes) so the board is centered.
+  .ct-gdb-boardmovelist-panel {
+    margin-inline-start: 3.2em;
+  }
+
+  // The move list carries its drag-handle height inline; fill the grid area instead.
+  // !important: overrides the inline style. Its handle no longer does anything, so hide it.
+  .ct-gdb-move-list {
+    height: auto !important;
+
+    > .ct-resize-handle-b {
+      display: none;
+    }
+  }
 }
 
 // Quick search is a wrapping flex row. Basis percentages force the wrap point:
@@ -43,16 +60,6 @@
 .ct-gdb-quick-search > ct-select {
   flex: 1 1 25%;
   min-width: 0;
-}
-
-// The move list carries its drag-handle height inline; fill the grid area instead.
-// !important: overrides the inline style. Its handle no longer does anything, so hide it.
-.ct-gdb-move-list {
-  height: auto !important;
-
-  > .ct-resize-handle-b {
-    display: none;
-  }
 }
 
 // Site default stretches this dialog edge to edge. Only the width is set here:

@@ -8,6 +8,10 @@ $space: (1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 6: 1.5rem);
 $font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
 // Content width: 86% of the viewport on wide screens, full width below ~120rem.
 $layout: (max-width: max(86vw, 120rem));
+// Narrowest viewport for the three-column layout: two side panels at the explorer's
+// min-content (~21.5rem each) + a typical board column (~27rem) + gaps.
+// Below it the site's own responsive layout (≤740px / ≤550px) takes over.
+$three-col-min: 75em;
 
 $bg: #fffaf5;
 $surface: #fff8f3;
