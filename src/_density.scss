@@ -84,8 +84,16 @@
   // the column is. A 100% minimum overrides that cap at layout, so the text
   // fills its column, but percentages don't count toward column sizing, so the
   // column widths stay as they were. The site's hover popup shows the full name.
+  // The padding (inside the border box) keeps the text off the next column.
   :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site) {
     min-inline-size: 100%;
+    padding-inline-end: var(--ctux-space-3);
+
+    // The site's links are inline-flex, an atomic box that text-overflow clips
+    // mid-letter instead of ending in an ellipsis.
+    a {
+      display: inline;
+    }
   }
 }
 
