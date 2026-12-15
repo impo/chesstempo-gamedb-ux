@@ -36,6 +36,8 @@ html.ctux {
   --ctux-tertiary-text-bg: #fffaf5;
   --ctux-tertiary-text-panel-fg: #1a66d9;
   --ctux-tertiary-text-panel-bg: #f9f1e9;
+  --ctux-setup-button-border-fg: #000000;
+  --ctux-setup-button-border-bg: #e4e4e4;
   --ctux-draw-start-fg: #ffffff;
   --ctux-draw-start-bg: #737373;
   --ctux-draw-end-fg: #ffffff;
@@ -642,6 +644,19 @@ html.ctux ct-dialog.ct-setup-board-dialog .ct-setup-piece-selectors {
   gap: var(--ctux-space-2);
   padding-block-start: var(--ctux-space-3);
 }
+html.ctux ct-dialog.ct-setup-board-dialog :is(.ct-setup-piece-selectors image-radio, image-radio.ct-board-setup-mode-change-buttons) {
+  display: flex;
+  gap: var(--ctux-space-1);
+}
+html.ctux ct-dialog.ct-setup-board-dialog :is(.ct-setup-piece-selectors image-radio, image-radio.ct-board-setup-mode-change-buttons) label + label {
+  margin-inline-start: 0;
+}
+html.ctux ct-dialog.ct-setup-board-dialog :is(.ct-setup-piece-selectors image-radio, image-radio.ct-board-setup-mode-change-buttons) label span {
+  border: 1px solid var(--ctux-setup-button-border-fg);
+}
+html.ctux ct-dialog.ct-setup-board-dialog image-radio.ct-board-setup-mode-change-buttons {
+  gap: var(--ctux-space-2);
+}
 html.ctux ct-dialog.ct-setup-board-dialog board-setup-panel.ct-fen-legal .ct-setup-illegal-board-error {
   display: none;
 }
@@ -673,7 +688,7 @@ html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin > .fi
     flex: none;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: var(--ctux-space-3);
   }
   html.ctux ct-dialog.ct-setup-board-dialog .ct-setup-piece-selectors {
     padding-block-start: 0;

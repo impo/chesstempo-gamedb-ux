@@ -208,6 +208,28 @@ ct-dialog.ct-setup-board-dialog {
     padding-block-start: var(--ctux-space-3);
   }
 
+  // Piece, castling and mode buttons: the site joins each group into one
+  // strip (left borders only, labels pulled 4px left), but every button keeps
+  // BeerCSS's rounded corners, so neighbours overlapped. Separate buttons
+  // with their own full border instead, spaced by the group's gap.
+  :is(.ct-setup-piece-selectors image-radio, image-radio.ct-board-setup-mode-change-buttons) {
+    display: flex;
+    gap: var(--ctux-space-1);
+
+    label + label {
+      margin-inline-start: 0; // site: -4px
+    }
+
+    label span {
+      border: 1px solid var(--ctux-setup-button-border-fg);
+    }
+  }
+
+  // Move / Delete pieces mode: two modes, further apart than palette pieces.
+  image-radio.ct-board-setup-mode-change-buttons {
+    gap: var(--ctux-space-2);
+  }
+
   // The error line holds a non-breaking space while the position is legal;
   // it takes room only when there is an error to show.
   board-setup-panel.ct-fen-legal .ct-setup-illegal-board-error {
@@ -250,13 +272,13 @@ ct-dialog.ct-setup-board-dialog {
       position: absolute;
     }
 
-    // Palettes at the top, tools level with the board's bottom edge; the
-    // column keeps its natural width, so palette rows don't wrap.
+    // Palettes, then the tools under them; the column keeps its natural
+    // width, so palette rows don't wrap.
     .ct-board-setup-pieceButtons {
       flex: none;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: var(--ctux-space-3);
     }
 
     .ct-setup-piece-selectors {

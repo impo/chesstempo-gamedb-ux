@@ -41,6 +41,9 @@ $pairs: (
   tertiary:     (#ffffff, #1a66d9, 4.5),
   tertiary-text: (#1a66d9, $bg, 4.5),
   tertiary-text-panel: (#1a66d9, $surface-container, 4.5), // result note, PGN-viewer comments
+  // Setup Board piece, castling and mode buttons: the site's black border on
+  // its #e4e4e4 button fill (non-text UI, 3:1).
+  setup-button-border: (#000000, #e4e4e4, 3),
   // Opening-explorer "draw" bar gradient; white labels sit on both stops.
   draw-start:   (#ffffff, #737373, 4.5),
   draw-end:     (#ffffff, #6f6f6f, 4.5),

@@ -64,19 +64,36 @@
     }
   });
 
-  // Dialogs: the site centers a dialog when it opens, but content that grows
-  // later (Advanced Search's Material Search tab) runs off the bottom of the
-  // viewport. When a dialog's bottom passes the viewport (less a 1rem margin),
-  // move it up just enough to fit, never above the top edge, as dragging it
-  // back would.
+  // Dialogs: the site opens some at the top edge (Setup Board) and never
+  // re-centers one whose content grows (Advanced Search's Material Search
+  // tab, which ran off the bottom). Center each dialog vertically whenever it
+  // opens or resizes, until it is dragged by its header (the site's drag
+  // handle) during this opening. A dragged dialog that grows past the bottom
+  // of the viewport (less a 1rem margin) moves up just enough to fit, never
+  // above the top edge, as dragging it back would.
+  const dragged = new WeakSet();
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      const header = e.target.closest?.("ct-dialog .ct-dialog-header");
+      if (header && !e.target.closest(".ct-dialog-close")) dragged.add(header.closest("ct-dialog"));
+    },
+    true,
+  );
   const dialogs = new ResizeObserver((entries) => {
     if (!root.classList.contains("ctux")) return;
     const margin = parseFloat(getComputedStyle(root).fontSize);
     for (const { target } of entries) {
       const rect = target.getBoundingClientRect();
-      const overflow = rect.bottom - (window.innerHeight - margin);
-      if (rect.height && overflow > 0) {
-        target.style.top = `${Math.max(0, rect.top - overflow)}px`;
+      if (!rect.height) {
+        dragged.delete(target); // closed: center it again when it reopens
+      } else if (!dragged.has(target)) {
+        // style.top excludes the dialog's margin; rect.top includes it.
+        const offset = rect.top - (parseFloat(target.style.top) || 0);
+        target.style.top = `${Math.max(0, Math.round((window.innerHeight - rect.height) / 2 - offset))}px`;
+      } else {
+        const overflow = rect.bottom - (window.innerHeight - margin);
+        if (overflow > 0) target.style.top = `${Math.max(0, Math.round(rect.top - overflow))}px`;
       }
     }
   });
