@@ -172,11 +172,23 @@
 }
 
 // Wide layout: two pair columns filled top to bottom, so the results lines
-// stay together on the left and ratings/IDs sit on the right.
+// stay together on the left and ratings/IDs sit on the right. Value columns
+// are sized to their content (shrinking only when space runs out) and packed
+// to the start: equal 1fr columns made the long results lines wrap at
+// narrower widths, doubling every row, while the short values on the right
+// sat in a half-empty column.
 @media (min-width: tokens.$three-col-min) {
-  .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tbody {
-    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
-    grid-template-rows: repeat(4, auto);
-    grid-auto-flow: column;
+  .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data {
+    tbody {
+      grid-template-columns: max-content minmax(0, max-content) max-content minmax(0, max-content);
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      justify-content: start;
+    }
+
+    // Extra space before the second pair column, to separate the groups.
+    tr:nth-child(n + 5) > td:first-child {
+      margin-inline-start: var(--ctux-space-4);
+    }
   }
 }
