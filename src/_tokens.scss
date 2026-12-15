@@ -17,6 +17,7 @@ $bg: #fffaf5;
 $surface: #fff8f3;
 $surface-highest: #eee6de; // BeerCSS menus (account menu)
 $surface-container: #f9f1e9; // panels (move list)
+$surface-container-high: #f3ebe3; // dialogs
 
 // name: (fg, bg, minimum ratio)
 $pairs: (
@@ -28,6 +29,8 @@ $pairs: (
   perf-good:    (#008000, $bg, 4.5), // the site's own explorer green
   perf-bad:     (#c62828, $bg, 4.5),
   perf-bad-panel: (#c62828, $surface-container, 4.5), // move-list result, mistake (?)
+  // Same red in dialogs: Setup Board's illegal-position message (site: red, 3.4:1).
+  perf-bad-dialog: (#c62828, $surface-container-high, 4.5),
   // Move list (panel background): the site's comment green, good-move (!) mark.
   perf-good-panel: (#008000, $surface-container, 4.5),
   // Annotation severity reds: blunder (??) darkest, dubious (?!) orange-red.

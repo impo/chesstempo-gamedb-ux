@@ -266,6 +266,11 @@ ct-dialog.ct-setup-board-dialog {
     display: none;
   }
 
+  // The style's darker red instead of the site's pure red (3.4:1 here).
+  .ct-setup-illegal-board-error {
+    color: var(--ctux-perf-bad-dialog-fg);
+  }
+
   // The FEN field spans the panel (site: 12px short of it), with room below:
   // flush with the end of the dialog body, which scrolls and so clips, it lost
   // its bottom border and rounded corners.

@@ -20,6 +20,8 @@ html.ctux {
   --ctux-perf-bad-bg: #fffaf5;
   --ctux-perf-bad-panel-fg: #c62828;
   --ctux-perf-bad-panel-bg: #f9f1e9;
+  --ctux-perf-bad-dialog-fg: #c62828;
+  --ctux-perf-bad-dialog-bg: #f3ebe3;
   --ctux-perf-good-panel-fg: #008000;
   --ctux-perf-good-panel-bg: #f9f1e9;
   --ctux-nag-blunder-fg: #a8071a;
@@ -682,6 +684,9 @@ html.ctux ct-dialog.ct-setup-board-dialog image-radio.ct-board-setup-mode-change
 }
 html.ctux ct-dialog.ct-setup-board-dialog board-setup-panel.ct-fen-legal .ct-setup-illegal-board-error {
   display: none;
+}
+html.ctux ct-dialog.ct-setup-board-dialog .ct-setup-illegal-board-error {
+  color: var(--ctux-perf-bad-dialog-fg);
 }
 html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin {
   display: block;
