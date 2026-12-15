@@ -213,8 +213,8 @@ ct-dialog.ct-setup-board-dialog {
     inline-size: min(26rem, 100vw - 4rem);
   }
 
-  // Palettes and tools span the board's width, starting at its left edge
-  // (site: centered under it).
+  // The board fills the panel (the site centers each item, which would size
+  // its holder to content); palettes and tools are centered below.
   .ct-board-setup-board-and-buttons-holder {
     align-items: stretch;
   }
@@ -223,6 +223,7 @@ ct-dialog.ct-setup-board-dialog {
   .ct-board-setup-pieceButtons {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--ctux-space-3);
     padding-block-start: var(--ctux-space-3);
   }

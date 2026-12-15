@@ -652,6 +652,7 @@ html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-board-and-buttons-hold
 html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-pieceButtons {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--ctux-space-3);
   padding-block-start: var(--ctux-space-3);
 }
