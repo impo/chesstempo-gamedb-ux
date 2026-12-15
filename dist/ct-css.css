@@ -139,8 +139,8 @@ html.ctux .ct-gdb-toolbar {
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    grid-template-rows: auto auto auto auto auto auto 1fr auto;
-    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  ." "gameslist      gameslist      gameslist";
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  ." "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
   html.ctux .ct-gdb-boardmovelist-panel {
@@ -163,6 +163,28 @@ html.ctux .ct-gdb-toolbar {
   html.ctux .ct-gdb-move-list > .ct-resize-handle-b {
     display: none;
   }
+}
+html.ctux .ct-gdb-opex caption {
+  padding: var(--ctux-space-2) var(--ctux-space-2) 0;
+}
+html.ctux .ct-gdb-opening-name-panel {
+  grid-area: opex;
+  align-self: start;
+  z-index: 1;
+  inline-size: auto;
+  margin-block-start: var(--ctux-space-2);
+  margin-inline: calc(4px + var(--ctux-space-2)) calc(1.5rem + var(--ctux-space-2) * 2);
+  pointer-events: none;
+}
+html.ctux .ct-gdb-opening-name-panel .ct-gdb-opening-name {
+  line-height: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.ctux .ct-gdb-opening-name-panel a {
+  display: inline;
+  pointer-events: auto;
 }
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
@@ -236,6 +258,18 @@ html.ctux .ct-gdb-gameslist :is(th, td) {
 html.ctux .ct-gdb-gameslist tbody td {
   border-block-start: 0;
 }
+html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site) {
+  min-inline-size: 100%;
+  padding-inline-end: var(--ctux-space-3);
+}
+html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site) a {
+  display: inline;
+}
+html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site):hover:not([data-ctux-clipped]) span {
+  background-color: transparent;
+  box-shadow: none;
+  color: inherit;
+}
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameslist {
     block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px));
@@ -243,7 +277,7 @@ html.ctux .ct-gdb-gameslist tbody td {
   html.ctux .ct-gdb-gameslist thead {
     position: sticky;
     inset-block-start: 0;
-    z-index: 1;
+    z-index: 2;
   }
   html.ctux .ct-gdb-gameslist thead > tr > * {
     background: var(--background);
