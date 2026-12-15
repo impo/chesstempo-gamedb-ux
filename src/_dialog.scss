@@ -439,6 +439,12 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
     }
   }
 
+  // The choices had 18px padding on each side on top of the gap after
+  // their heading.
+  :is(checkbox-group, radio-group) .field > nav {
+    padding-inline: 0;
+  }
+
   // Fieldsets (Playing): 18px padding plus 8px content inset; tighter, and
   // their controls on the fieldset's own edge.
   ct-group {
@@ -510,7 +516,9 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
 // that is mostly one column, and its height followed the tab (284-1244px),
 // so it jumped on every tab switch.
 ct-dialog:has(preferences-panel) {
-  max-inline-size: 60rem;
+  // Room for the widest unwrapped row (Database's three choices); text
+  // wraps and My problems falls to one column (was 60rem).
+  max-inline-size: 44rem;
 
   // One height for every tab; the site's max-height still keeps it in the
   // viewport, and the tallest tab (Playing) scrolls.

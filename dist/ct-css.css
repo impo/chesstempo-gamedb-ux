@@ -790,6 +790,9 @@ html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) checkbo
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) checkbox-group .field > nav {
   margin-block-start: 0 !important;
 }
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) :is(checkbox-group, radio-group) .field > nav {
+  padding-inline: 0;
+}
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-group fieldset {
   padding: var(--ctux-space-2) var(--ctux-space-4) var(--ctux-space-3);
 }
@@ -830,7 +833,7 @@ html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-for
   padding-inline-start: 0;
 }
 html.ctux ct-dialog:has(preferences-panel) {
-  max-inline-size: 60rem;
+  max-inline-size: 44rem;
 }
 html.ctux ct-dialog:has(preferences-panel) .ct-dialog-body {
   block-size: 44rem;
