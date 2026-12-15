@@ -401,6 +401,11 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
   .ct-toggle-nav {
     padding-inline: 0;
 
+    // Toggle labels were 18px, above the fields and group headings.
+    .ct-toggle-label {
+      font-size: var(--ctux-fs-sm);
+    }
+
     > .switch {
       margin-inline-start: 0;
     }
@@ -471,10 +476,15 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
         padding-inline: 0;
       }
 
-      // The BeerCSS slider kept the row at 45px; track and thumb stay
-      // centered.
+      // BeerCSS draws the thumb (and sizes the slider) at --_thumb, at least
+      // 2.5rem: a 45px bar on an 18px track. Thumb 1.5rem on a 0.75rem track.
       .slider {
-        block-size: 2rem;
+        --_track: 0.75rem;
+        --_thumb: 1.5rem;
+
+        > input::-moz-range-thumb {
+          block-size: var(--_thumb); // BeerCSS: a fixed 2.75rem
+        }
       }
     }
 

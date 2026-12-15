@@ -769,6 +769,9 @@ html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-togg
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-toggle-nav {
   padding-inline: 0;
 }
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-toggle-nav .ct-toggle-label {
+  font-size: var(--ctux-fs-sm);
+}
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-toggle-nav > .switch {
   margin-inline-start: 0;
 }
@@ -811,7 +814,11 @@ html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-
   padding-inline: 0;
 }
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider > .field .slider {
-  block-size: 2rem;
+  --_track: 0.75rem;
+  --_thumb: 1.5rem;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider > .field .slider > input::-moz-range-thumb {
+  block-size: var(--_thumb);
 }
 html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider :is(.ct-slider-label-min, .ct-slider-label-max) {
   font-size: var(--ctux-fs-sm);
