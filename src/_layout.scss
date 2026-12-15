@@ -110,8 +110,11 @@
 }
 
 .ct-gdb-opex {
+  // No side borders; a bottom rule matching the column headings' instead.
   caption {
     padding: 0;
+    border-inline: 0;
+    border-block-end: 1px solid var(--outline);
   }
 
   .ct-datatable-action i {
@@ -140,6 +143,19 @@
   a {
     display: inline;
     pointer-events: auto;
+  }
+}
+
+// Explorer White/Draw/Black bars: the SVG clips its segments to a 2px-rounded
+// rect inside the span's square border, and anti-aliases its fractional right
+// edge, so light pixels showed at the corners and right side. Square the clip
+// (rx/ry are CSS properties on SVG rects) and draw edges pixel-snapped.
+.ct-opex-white-draw-black svg {
+  shape-rendering: crispEdges;
+
+  clipPath rect {
+    rx: 0;
+    ry: 0;
   }
 }
 

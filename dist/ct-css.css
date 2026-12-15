@@ -169,6 +169,8 @@ html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
 }
 html.ctux .ct-gdb-opex caption {
   padding: 0;
+  border-inline: 0;
+  border-block-end: 1px solid var(--outline);
 }
 html.ctux .ct-gdb-opex .ct-datatable-action i {
   --_size: var(--ctux-opex-head);
@@ -191,6 +193,13 @@ html.ctux .ct-gdb-opening-name-panel .ct-gdb-opening-name {
 html.ctux .ct-gdb-opening-name-panel a {
   display: inline;
   pointer-events: auto;
+}
+html.ctux .ct-opex-white-draw-black svg {
+  shape-rendering: crispEdges;
+}
+html.ctux .ct-opex-white-draw-black svg clipPath rect {
+  rx: 0;
+  ry: 0;
 }
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
