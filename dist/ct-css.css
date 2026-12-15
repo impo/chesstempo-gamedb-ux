@@ -72,8 +72,28 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
 }
-html.ctux .ct-analysis-lines-out {
+html.ctux .ct-gdb-engine .ct-analysis-status {
+  flex-basis: 100%;
+  font-variant-numeric: tabular-nums;
+}
+html.ctux .ct-gdb-engine .ct-analysis-lines-out {
   contain: inline-size;
+  min-block-size: calc(1lh + 1px);
+}
+html.ctux .ct-gdb-engine .ct-eng-lines-unwrapped {
+  overflow-x: hidden;
+}
+html.ctux .ct-gdb-engine .ct-eng-lines-unwrapped .ct-engine-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.ctux .ct-gdb-engine .ct-engine-waiting-eval {
+  margin-block: 0 !important;
+  vertical-align: top;
+}
+html.ctux .ct-gdb-engine .ct-engine-waiting-eval progress {
+  block-size: 1.25em;
+  inline-size: 1.25em;
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
   font-size: var(--ctux-fs-sm);

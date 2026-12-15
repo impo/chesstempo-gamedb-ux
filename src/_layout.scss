@@ -68,9 +68,44 @@
   inline-size: min(60rem, 90vw);
 }
 
-// Unwrapped engine lines scroll horizontally in their own box, but their width
-// still fed the grid's min-content column sizing, so every new principal
-// variation resized the columns and shifted the board. Contain the box's width.
-.ct-analysis-lines-out {
-  contain: inline-size;
+// Engine panel: hold its size constant while analysis runs, so the board and
+// everything below it stay put.
+.ct-gdb-engine {
+  // The status (time, move, nodes, speed) lengthens as it counts and used to
+  // toggle between sharing the controls' row and wrapping below it.
+  .ct-analysis-status {
+    flex-basis: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Line width fed the grid's min-content column sizing (columns resized on
+  // every update): contain it. Reserve one line (27px line-height + 1px rule)
+  // so starting the engine doesn't grow the panel.
+  .ct-analysis-lines-out {
+    contain: inline-size;
+    min-block-size: calc(1lh + 1px);
+  }
+
+  // Unwrapped lines toggled a horizontal scrollbar as they grew past the panel.
+  // Truncate instead; the panel's wrap toggle shows full lines.
+  .ct-eng-lines-unwrapped {
+    overflow-x: hidden;
+
+    .ct-engine-line {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // The "waiting for evaluation" spinner stood taller than a line.
+  .ct-engine-waiting-eval {
+    // !important: BeerCSS .small-margin helper is declared !important.
+    margin-block: 0 !important;
+    vertical-align: top;
+
+    progress {
+      block-size: 1.25em;
+      inline-size: 1.25em;
+    }
+  }
 }
