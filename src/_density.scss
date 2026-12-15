@@ -79,6 +79,14 @@
   tbody td {
     border-block-start: 0;
   }
+
+  // Opening, event and site are capped at 160px and ellipsized however wide
+  // the column is. A 100% minimum overrides that cap at layout, so the text
+  // fills its column, but percentages don't count toward column sizing, so the
+  // column widths stay as they were. The site's hover popup shows the full name.
+  :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site) {
+    min-inline-size: 100%;
+  }
 }
 
 // Wide layout: the games list fills the rest of the viewport and scrolls
