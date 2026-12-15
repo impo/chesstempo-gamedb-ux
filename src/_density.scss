@@ -100,8 +100,9 @@
 }
 
 // Player page summary (Player Info tab): the bio table was stretched to the
-// 391px photo's height, spreading its rows apart. Smaller photo, compact
-// heading and padding, and the bio laid out as label/value pairs on a grid.
+// 391px photo's height, spreading its rows apart. Smaller photo and type,
+// compact heading and padding, the bio kept beside the photo (the site lets
+// it wrap below) and laid out as label/value pairs on a grid.
 .ct-gdb-player-summary-panel {
   .ct-tab-panel {
     // !important: BeerCSS .padding helper is declared !important.
@@ -109,13 +110,14 @@
   }
 
   .ct-player-info-name-header {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     margin: 0;
   }
 
   .ct-player-image-and-bio {
+    flex-wrap: nowrap;
     align-items: start;
-    gap: var(--ctux-space-4);
+    gap: var(--ctux-space-3);
   }
 
   .ct-player-image-holder {
@@ -124,15 +126,24 @@
     // The holder is a flex column as wide as the photo credit; without
     // align-self the image stretches to that width and distorts.
     img {
-      block-size: 9rem;
+      block-size: 6rem;
       inline-size: auto;
       align-self: flex-start;
     }
   }
 
+  .ct-player-image-attribution {
+    font-size: 0.6875rem;
+  }
+
+  // Zero basis and min size: the table shrinks into the room beside the photo
+  // instead of claiming its full width and wrapping below.
   .ct-player-info-panel-bio-data {
     margin: 0;
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    font-size: var(--ctux-fs-sm);
+    line-height: 1.35;
 
     tbody {
       display: grid;
@@ -148,7 +159,9 @@
     }
 
     td {
-      padding-block: var(--ctux-space-1);
+      padding-block: 0;
+      font-size: inherit;
+      line-height: inherit;
     }
   }
 
