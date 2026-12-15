@@ -273,6 +273,9 @@ html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td {
   font-size: inherit;
   line-height: inherit;
 }
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td > * {
+  vertical-align: baseline;
+}
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data-label {
   white-space: nowrap;
   width: auto;

@@ -163,6 +163,12 @@
       font-size: inherit;
       line-height: inherit;
     }
+
+    // BeerCSS sets :is(th, td) > * { vertical-align: middle }, which drops
+    // the colored percentage spans ~1.5px below the surrounding text.
+    td > * {
+      vertical-align: baseline;
+    }
   }
 
   .ct-player-info-panel-bio-data-label {
