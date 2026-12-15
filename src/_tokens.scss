@@ -3,10 +3,11 @@
 @use "sass:list";
 @use "functions" as f;
 
-$space: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 6: 24px);
+// Relative units only, so the layout adapts to other displays and font settings.
+$space: (1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 6: 1.5rem);
 $font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
-// Board column = 603px board + the site's 43px side-to-move gutter (rounded).
-$layout: (max-width: 2200px, board-col: 640px);
+// Content width: 86% of the viewport on wide screens, full width below ~120rem.
+$layout: (max-width: max(86vw, 120rem));
 
 $bg: #fffaf5;
 $surface: #fff8f3;

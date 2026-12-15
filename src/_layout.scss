@@ -1,8 +1,13 @@
 // Goal 2: center the primary content.
-// Analysis-board layout in a capped, centered container:
-//   explorer | board | moves + engine
+// Analysis-board layout in a centered container; nothing sits above the board,
+// so it starts flush under the toolbar:
+//   search + filters | board | moves
+//   opening + explorer | board | moves
+//   explorer           | board | engine
 //   games list (full container width)
 // Reuses the site's own named grid areas on .ct-gdb-gameview-container.
+// Proportional tracks only: the board column is `auto` so it follows the site's
+// board-resize handle, and the flanking panels share the rest equally.
 
 :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   max-width: var(--ctux-max-width);
@@ -10,12 +15,12 @@
 }
 
 .ct-gdb-gameview-container {
-  grid-template-columns: minmax(0, 1fr) var(--ctux-board-col) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-rows: auto auto auto auto 1fr auto auto;
   grid-template-areas:
     "playersummary  playersummary  playersummary"
     "openingsummary openingsummary openingsummary"
-    "quicksearch    quicksearch    quicksearch"
+    "quicksearch    boardmovelist  movelist"
     "openingname    boardmovelist  movelist"
     "opex           boardmovelist  movelist"
     "opex           boardmovelist  analysis"
@@ -23,8 +28,31 @@
   column-gap: var(--ctux-space-4);
 }
 
+// The site reserves a fixed 51.2px gutter right of the board for the side-to-move
+// dot; mirror it (relative, ≈ equal at default font sizes) so the board is centered.
+.ct-gdb-boardmovelist-panel {
+  margin-inline-start: 3.2em;
+}
+
+// Quick search is a wrapping flex row. Basis percentages force the wrap point:
+// line 1 = search field + help + Advanced…, line 2 = the three filters sharing the width.
+.ct-gdb-quick-search-field {
+  flex: 1 1 60%;
+}
+
+.ct-gdb-quick-search > ct-select {
+  flex: 1 1 25%;
+  min-width: 0;
+}
+
 // The move list carries its drag-handle height inline; fill the grid area instead.
 // !important: overrides the inline style.
 .ct-gdb-move-list {
   height: auto !important;
+}
+
+// Site default stretches this dialog edge to edge. Only the width is set here:
+// the site's script measures the dialog on open and centers it with an inline `left`.
+.ct-game-header-edit-dialog {
+  inline-size: min(60rem, 90vw);
 }

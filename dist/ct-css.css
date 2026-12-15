@@ -1,14 +1,13 @@
 html.ctux {
-  --ctux-space-1: 4px;
-  --ctux-space-2: 8px;
-  --ctux-space-3: 12px;
-  --ctux-space-4: 16px;
-  --ctux-space-6: 24px;
+  --ctux-space-1: 0.25rem;
+  --ctux-space-2: 0.5rem;
+  --ctux-space-3: 0.75rem;
+  --ctux-space-4: 1rem;
+  --ctux-space-6: 1.5rem;
   --ctux-fs-sm: 0.8125rem;
   --ctux-fs-md: 0.875rem;
   --ctux-fs-lg: 1rem;
-  --ctux-max-width: 2200px;
-  --ctux-board-col: 640px;
+  --ctux-max-width: max(86vw, 120rem);
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
   --ctux-muted-fg: #666666;
@@ -48,11 +47,24 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   margin-inline: auto;
 }
 html.ctux .ct-gdb-gameview-container {
-  grid-template-columns: minmax(0, 1fr) var(--ctux-board-col) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-rows: auto auto auto auto 1fr auto auto;
-  grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    quicksearch    quicksearch" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "gameslist      gameslist      gameslist";
+  grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "gameslist      gameslist      gameslist";
   column-gap: var(--ctux-space-4);
+}
+html.ctux .ct-gdb-boardmovelist-panel {
+  margin-inline-start: 3.2em;
+}
+html.ctux .ct-gdb-quick-search-field {
+  flex: 1 1 60%;
+}
+html.ctux .ct-gdb-quick-search > ct-select {
+  flex: 1 1 25%;
+  min-width: 0;
 }
 html.ctux .ct-gdb-move-list {
   height: auto !important;
+}
+html.ctux .ct-game-header-edit-dialog {
+  inline-size: min(60rem, 90vw);
 }
