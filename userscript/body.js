@@ -49,6 +49,21 @@
   if (document.body) start();
   else document.addEventListener("DOMContentLoaded", start);
 
+  // User page rating formats: one details section open at a time. After a
+  // user's click (or Enter/Space) on a format's Details toggle, press the
+  // toggle of every other open section. Only trusted events act, so our own
+  // clicks don't cascade; nothing happens with the style toggled off.
+  document.addEventListener("click", (e) => {
+    if (!e.isTrusted || !root.classList.contains("ctux")) return;
+    const format = e.target.closest?.(".ct-player-info-panel-rating-type");
+    if (!format || !e.target.closest(".ct-gdb-toggle-player-info-details")) return;
+    for (const other of format.parentElement.querySelectorAll(":scope > .ct-player-info-panel-rating-type")) {
+      const details = other.nextElementSibling;
+      if (other === format || !details || details.classList.contains("ct-hidden")) continue;
+      other.querySelector(".ct-gdb-toggle-player-info-details button")?.click();
+    }
+  });
+
   // Alt+Shift+C toggles the style for before/after comparison. The key is
   // consumed (capture phase, default prevented, propagation stopped, key-up
   // included) so neither the site's keyboard shortcuts nor the browser also act on it.
