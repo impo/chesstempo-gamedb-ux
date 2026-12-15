@@ -263,7 +263,21 @@ html.ctux :is(.ct-gdb-quick-search, .ct-data-table .ct-paging) select {
   padding-inline: 0.75em 2.25em;
 }
 html.ctux .ct-dt-page-per {
-  margin-block: var(--ctux-space-1) !important;
+  margin-block: 0 !important;
+}
+html.ctux .ct-dt-page-per .field {
+  --_input: 2rem;
+}
+html.ctux .ct-dt-page-per .field > label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.ctux .ct-datatable-pagination-row button {
+  --_size: 2rem;
 }
 html.ctux .ct-gdb-gameslist th {
   block-size: auto;
@@ -297,6 +311,9 @@ html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-e
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameslist {
     block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px));
+  }
+  html.ctux .ct-gdb-gameslist tfoot {
+    display: none;
   }
   html.ctux .ct-gdb-gameslist thead {
     position: sticky;

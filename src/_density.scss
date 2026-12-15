@@ -44,10 +44,31 @@
   }
 }
 
-// Rows-per-page select: BeerCSS .margin (!important) adds 18px above and below,
-// doubling the games-list toolbar's height.
+// Data-table toolbars and pagers: every control at the pager arrows' 2rem, so
+// the rows shrink from 65px to 38px. The rows-per-page select is a 3rem
+// BeerCSS field (its --_input sizes the field, select and arrow centering) whose
+// floating "Rows" label stands above the border; the label stays for screen
+// readers only, as the count beside it ("1-100 of 7698") explains the value.
+// !important: BeerCSS .margin helper is declared !important (18px above and below).
 .ct-dt-page-per {
-  margin-block: var(--ctux-space-1) !important;
+  margin-block: 0 !important;
+
+  .field {
+    --_input: 2rem;
+
+    > label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+.ct-datatable-pagination-row button {
+  --_size: 2rem; // BeerCSS button height variable
 }
 
 // Games list: shorter header and smaller action icons (27px glyphs set the row
@@ -111,6 +132,12 @@
 @media (min-width: tokens.$three-col-min) {
   .ct-gdb-gameslist {
     block-size: max(15rem, calc(100dvh - var(--ctux-games-top, 0px)));
+
+    // The sticky header already keeps the pager in view; the footer's copy of
+    // it only took space.
+    tfoot {
+      display: none;
+    }
 
     thead {
       position: sticky;
