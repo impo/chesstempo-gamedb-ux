@@ -108,9 +108,30 @@ html.ctux .ct-gdb-player-summary-panel .red-text {
 html.ctux .ct-gdb-player-summary-panel .draw-text {
   color: var(--ctux-draw-text-fg);
 }
-html.ctux :is(.ct-gdb-toolbar, .ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel, .ct-gdb-gameview-container) {
+html.ctux :is(.ct-gdb-user-games-username-link, .ct-player-info-panel-rating-type td.ct-player-info-panel-rating-type-name) {
+  color: var(--ctux-primary-text-fg);
+}
+html.ctux .ct-data-table tbody .ct-gdgl-player-result-won .ct-gdbgl-result-column-td a {
+  color: var(--ctux-perf-good-fg);
+}
+html.ctux .ct-data-table tbody .ct-gdgl-player-result-lost .ct-gdbgl-result-column-td a {
+  color: var(--ctux-perf-bad-fg);
+}
+html.ctux .ct-data-table tbody .ct-gdgl-player-result-draw .ct-gdbgl-result-column-td a {
+  color: var(--ctux-draw-text-fg);
+}
+html.ctux :is(.ct-gdb-toolbar,
+.ct-gdb-player-summary-panel,
+.ct-gdb-opening-summary-panel,
+.ct-gdb-gameview-container,
+.ct-gdb-openingslist-container,
+.ct-gdb-playerslist-container,
+.ct-gdb-ctplayerslist-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
+}
+html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
+  inline-size: 100%;
 }
 html.ctux .ct-gdb-toolbar {
   margin-block-end: var(--ctux-space-3);

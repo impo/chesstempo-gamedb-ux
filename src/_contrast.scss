@@ -89,3 +89,18 @@ body.ct-beer-theme.light .primary-text {
   .red-text { color: var(--ctux-perf-bad-fg) !important; }
   .draw-text { color: var(--ctux-draw-text-fg); }
 }
+
+// User/player info panel: the username heading and rating-type labels use
+// --primary (#ffab40, 1.8:1).
+:is(.ct-gdb-user-games-username-link, .ct-player-info-panel-rating-type td.ct-player-info-panel-rating-type-name) {
+  color: var(--ctux-primary-text-fg);
+}
+
+// Games list on player/user pages colors the result by the player's outcome
+// (site: green, red 3.9:1, #bb8c00 3.0:1). Selectors match the site's class
+// count so ours win.
+@each $outcome, $token in (won: perf-good, lost: perf-bad, draw: draw-text) {
+  .ct-data-table tbody .ct-gdgl-player-result-#{$outcome} .ct-gdbgl-result-column-td a {
+    color: var(--ctux-#{$token}-fg);
+  }
+}

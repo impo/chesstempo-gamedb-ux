@@ -12,10 +12,25 @@
 @use "tokens";
 
 // The player/opening summary panels sit between the toolbar and the grid on
-// player and opening pages; keep them in the same centered column.
-:is(.ct-gdb-toolbar, .ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel, .ct-gdb-gameview-container) {
+// player and opening pages, and the openings, players and CT players views
+// replace the grid with a full-width list; keep them all in the same column.
+:is(
+  .ct-gdb-toolbar,
+  .ct-gdb-player-summary-panel,
+  .ct-gdb-opening-summary-panel,
+  .ct-gdb-gameview-container,
+  .ct-gdb-openingslist-container,
+  .ct-gdb-playerslist-container,
+  .ct-gdb-ctplayerslist-container
+) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
+}
+
+// Their parent is a flex column; auto inline margins stop the stretch, so the
+// list views shrank to their content. Fill the column like the grid does.
+:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
+  inline-size: 100%;
 }
 
 // A little air between the toolbar buttons and the panels below.
