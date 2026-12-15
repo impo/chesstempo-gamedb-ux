@@ -2,11 +2,11 @@
 
 // Modal dialogs (ct-dialog). The site's 18px root makes every field and
 // heading large; dialog forms take the control rows' smaller type and height
-// at any width. From the wide-layout breakpoint up, Advanced Search lays out
-// on grids: a column grid on Game details, two-column material tables. Below
-// it the site's wrapping rows apply. Keeping a dialog inside the viewport as
-// it grows (switching to Material Search) is done by body.js, since CSS can't
-// read the dialog's inline drag position.
+// at any width. From the wide-layout breakpoint up, the game search form lays
+// out on grids: a column grid on Game details, two-column material tables.
+// Below it the site's wrapping rows apply. Keeping a dialog inside the
+// viewport as it grows (switching to Material Search) is done by body.js,
+// since CSS can't read the dialog's inline drag position.
 
 // The site sizes its range sliders in px from script (inline width; knob
 // positions computed from that width), so the grid sizes its columns around
@@ -30,6 +30,14 @@ ct-dialog {
   // (Floated labels keep the site's smaller size.)
   .field.label > input:placeholder-shown:not(:focus) + label {
     font-size: var(--ctux-fs-sm);
+
+    // BeerCSS draws the top border beside a floated label as the label's
+    // ::after. At rest it should sit on the input's own (complete) top border,
+    // but at the shorter height it lands a subpixel off on some rows and shows
+    // as a second line. Hide it until the label floats.
+    &::after {
+      border-color: transparent;
+    }
   }
 
   // Fieldset headings ("Player Material") and radio-group headings
@@ -51,7 +59,9 @@ ct-dialog {
   }
 }
 
-.ct-gdb-games-advanced-search-dialog {
+// The game search form: Advanced Search (Game details and Material Search tabs)
+// and the games list settings dialog (the Game details fields alone).
+ct-dialog game-search-form {
   // The Endgame selector spans the panel; the site's margin left a gap at the
   // start only, and the select ran into the scrollbar.
   // !important: BeerCSS .margin helper is declared !important.
@@ -93,11 +103,20 @@ ct-dialog {
     // Game details: every row on one column template, so fields and sliders
     // line up down the form. Columns: names / Year / Event / Opening; ratings /
     // # Moves / Site / ECO; Piece color (or the problem checkbox); Result.
-    // Declared after the inactive rule (same specificity), so the hidden panel
-    // keeps its grid and its width.
-    .ct-tab-panel:has(.ct-gamedb-search-has-problem) {
+    // The container is the form itself, or Advanced Search's tab panel. This
+    // outranks the inactive-tab rule, so a hidden panel keeps its grid and width.
+    :is(form, .ct-tab-panel):has(> ct-group .ct-gamedb-search-has-problem) {
       display: grid;
       gap: var(--ctux-space-3);
+
+      // Without Advanced Search's tab panel, the form gets its padding: the
+      // fields then sit as far from the dialog's edges (and rounded corners)
+      // as in Advanced Search, and the last row's empty-field labels, taller
+      // boxes than their fields, no longer hang 9px out of the dialog body,
+      // which scrolled for them.
+      &:is(form) {
+        padding: 0 var(--ctux-space-4) var(--ctux-space-3);
+      }
 
       .ct-form-group-content {
         display: grid;
