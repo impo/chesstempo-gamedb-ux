@@ -201,6 +201,9 @@ html.ctux .ct-opex-white-draw-black svg clipPath rect {
   rx: 0;
   ry: 0;
 }
+html.ctux .ct-opex-white-draw-black:has(> .ct-db-explorer-terminal-game-link) {
+  text-align: center;
+}
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
 }

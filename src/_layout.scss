@@ -159,6 +159,12 @@
   }
 }
 
+// A position reached by a single game shows that game's link in the bar's
+// bordered box instead of a bar; center it in the box like the bar labels.
+.ct-opex-white-draw-black:has(> .ct-db-explorer-terminal-game-link) {
+  text-align: center;
+}
+
 // Site default stretches this dialog edge to edge. Only the width is set here:
 // the site's script measures the dialog on open and centers it with an inline `left`.
 .ct-game-header-edit-dialog {
