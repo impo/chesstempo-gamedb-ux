@@ -109,3 +109,10 @@
     }
   }
 }
+
+// Mode switchers (games / openings / players): drop the grey pill behind the
+// buttons; the active button's ring already marks the mode.
+// !important: BeerCSS .surface-container-highest helper is declared !important.
+.ct-gdb-toolbar-mode-switchers {
+  background: none !important;
+}

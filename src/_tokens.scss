@@ -22,6 +22,7 @@ $pairs: (
   primary-text: (#995700, $bg, 4.5),
   // Replaces --secondary #757575 (4.38:1) and .grey-text #9e9e9e in the header.
   muted:        (#666666, $surface, 4.5),
+  perf-good:    (#008000, $bg, 4.5), // the site's own explorer green
   perf-bad:     (#c62828, $bg, 4.5),
   // Replaces --tertiary #448aff: white label on it, and it used as text.
   tertiary:     (#ffffff, #1a66d9, 4.5),

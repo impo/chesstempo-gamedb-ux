@@ -12,6 +12,8 @@ html.ctux {
   --ctux-primary-text-bg: #fffaf5;
   --ctux-muted-fg: #666666;
   --ctux-muted-bg: #fff8f3;
+  --ctux-perf-good-fg: #008000;
+  --ctux-perf-good-bg: #fffaf5;
   --ctux-perf-bad-fg: #c62828;
   --ctux-perf-bad-bg: #fffaf5;
   --ctux-tertiary-fg: #ffffff;
@@ -33,8 +35,14 @@ html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-
 html.ctux .ct-header .grey-text {
   color: var(--ctux-muted-fg) !important;
 }
-html.ctux .ct-opex-table .ct-opex-bad-perf {
+html.ctux :is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score) {
   color: var(--ctux-perf-bad-fg);
+}
+html.ctux .ct-analysis-lines-out .ct-good-score {
+  color: var(--ctux-perf-good-fg);
+}
+html.ctux .ct-analysis-lines-out {
+  font-weight: 400;
 }
 html.ctux .ct-opex-bar [id^=grad-draw] stop:first-child {
   stop-color: var(--ctux-draw-start-bg);
@@ -94,6 +102,9 @@ html.ctux .ct-gdb-engine .ct-engine-waiting-eval {
 html.ctux .ct-gdb-engine .ct-engine-waiting-eval progress {
   block-size: 1.25em;
   inline-size: 1.25em;
+}
+html.ctux .ct-gdb-toolbar-mode-switchers {
+  background: none !important;
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
   font-size: var(--ctux-fs-sm);

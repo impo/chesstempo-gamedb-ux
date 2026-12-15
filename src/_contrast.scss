@@ -23,8 +23,19 @@ body.ct-beer-theme.light {
   color: var(--ctux-muted-fg) !important;
 }
 
-.ct-opex-table .ct-opex-bad-perf {
+// Good/bad colors share one pair across the explorer's performance column and
+// engine scores (site: #42bc5d at 2.4:1, #ff0001 at 3.9:1).
+:is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score) {
   color: var(--ctux-perf-bad-fg);
+}
+
+.ct-analysis-lines-out .ct-good-score {
+  color: var(--ctux-perf-good-fg);
+}
+
+// Engine lines are set in a light (300) weight; regular reads better at this size.
+.ct-analysis-lines-out {
+  font-weight: 400;
 }
 
 // Draw segment of the opening-explorer bars: SVG gradient stops set via attributes,
