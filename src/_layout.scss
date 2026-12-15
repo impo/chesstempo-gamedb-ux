@@ -2,7 +2,7 @@
 // Analysis-board layout in a centered container; nothing sits above the board,
 // so it starts flush under the toolbar:
 //   search + filters | board | moves
-//   opening + explorer | board | moves
+//   explorer           | board | moves
 //   explorer           | board | engine
 //   explorer           | board | (spare height)
 //   games list (full container width)
@@ -45,16 +45,15 @@
     // min-content floor: if the board is resized very large, overflow scrolls
     // instead of the side panels collapsing under the board.
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    // The move list spans the search and opening rows plus its own auto row, so
-    // a longer list only grows that row (the search/opening rows are already at
-    // their content size). The board's spare height lands in the flexible row
+    // The move list spans the search row plus its own auto row, so a longer
+    // list only grows that row (the search row is already at its content size).
+    // The opening name has no row: it sits on the explorer's caption (below). The board's spare height lands in the flexible row
     // under the engine, so the engine follows the moves instead of the board's foot.
-    grid-template-rows: auto auto auto auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto auto 1fr auto;
     grid-template-areas:
       "playersummary  playersummary  playersummary"
       "openingsummary openingsummary openingsummary"
       "quicksearch    boardmovelist  movelist"
-      "openingname    boardmovelist  movelist"
       "opex           boardmovelist  movelist"
       "opex           boardmovelist  analysis"
       "opex           boardmovelist  ."
@@ -96,6 +95,40 @@
     > .ct-resize-handle-b {
       display: none;
     }
+  }
+}
+
+// Opening name: overlay it on the explorer's caption row, beside the filter
+// icon, in the empty filter-description slot (the site never fills it). Sharing
+// the explorer's grid area collapses the name's own row (content-sized in every
+// site layout and ours). The caption's padding is set to the same token so the
+// two line up: name and icon are both 1.5rem tall. The panel lets clicks through
+// to the icon; only the link takes them.
+.ct-gdb-opex caption {
+  padding: var(--ctux-space-2) var(--ctux-space-2) 0;
+}
+
+.ct-gdb-opening-name-panel {
+  grid-area: opex;
+  align-self: start;
+  z-index: 1;
+  inline-size: auto;
+  // Start: the explorer's 4px left padding plus the caption's. End: clear the icon.
+  margin-block-start: var(--ctux-space-2);
+  margin-inline: calc(4px + var(--ctux-space-2)) calc(1.5rem + var(--ctux-space-2) * 2);
+  pointer-events: none;
+
+  .ct-gdb-opening-name {
+    line-height: 1.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // inline-flex is atomic and would clip without an ellipsis.
+  a {
+    display: inline;
+    pointer-events: auto;
   }
 }
 
