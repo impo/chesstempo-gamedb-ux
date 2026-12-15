@@ -368,3 +368,82 @@ html.ctux opening-info-panel [class^=ct-gdb-opening-color-] {
   inline-size: 1em;
   block-size: 1em;
 }
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ctux-space-6);
+  row-gap: var(--ctux-space-1);
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > .ct-gdb-user-games-username-link {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  font-size: 1.5rem;
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div {
+  order: 1;
+  flex-basis: 100%;
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div:not(.ct-hidden) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--ctux-space-2) var(--ctux-space-6);
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table {
+  inline-size: auto;
+  font-size: var(--ctux-fs-sm);
+  line-height: 1.35;
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table td {
+  padding: 0 var(--ctux-space-3) 0 0;
+  inline-size: auto;
+  white-space: nowrap;
+}
+html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table td > * {
+  vertical-align: baseline;
+}
+html.ctux .ct-player-info-panel-rating-type {
+  margin: 0;
+  inline-size: auto;
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux .ct-player-info-panel-rating-type :is(tbody, tr) {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--ctux-space-2);
+  align-items: baseline;
+}
+html.ctux .ct-player-info-panel-rating-type td {
+  padding: 0;
+  inline-size: auto;
+}
+html.ctux .ct-player-info-panel-rating-type td.ct-player-info-panel-rating-type-name {
+  grid-area: 1/1;
+  inline-size: auto;
+  text-decoration: underline;
+}
+html.ctux .ct-player-info-panel-rating-type .ct-player-info-panel-rating-type-rating {
+  grid-area: 1/2;
+}
+html.ctux .ct-player-info-panel-rating-type .ct-player-info-panel-rating-type-details-holder {
+  grid-area: 1/1;
+  position: relative;
+  align-self: stretch;
+}
+html.ctux .ct-player-info-panel-rating-type .ct-player-info-panel-rating-type-details-holder > ct-button {
+  position: absolute;
+  inset: 0;
+}
+html.ctux .ct-player-info-panel-rating-type .ct-player-info-panel-rating-type-details-holder button {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player-info-panel-rating-type-name {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

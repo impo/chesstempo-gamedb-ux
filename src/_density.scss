@@ -280,3 +280,110 @@ opening-info-panel {
     block-size: 1em;
   }
 }
+
+// User page summary (Player Info tab): one table per rating format, each a
+// 63px row with a Details toggle, and each toggle opening a results table and
+// rating graph below it. Lay the formats out on one wrapping line, move the
+// opened details below that line (order), and make the format name the
+// toggle: the Details button is laid over the name in the same grid cell and
+// made transparent, so a click or keyboard press on the name opens details.
+player-info-panel:has(> .ct-player-info-panel-rating-type) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ctux-space-6);
+  row-gap: var(--ctux-space-1);
+
+  > .ct-gdb-user-games-username-link {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    font-size: 1.5rem;
+  }
+
+  // Details sections: after all the formats, full width, results beside graph.
+  > div {
+    order: 1;
+    flex-basis: 100%;
+
+    &:not(.ct-hidden) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: var(--ctux-space-2) var(--ctux-space-6);
+    }
+
+    > table {
+      inline-size: auto;
+      font-size: var(--ctux-fs-sm);
+      line-height: 1.35;
+    }
+
+    > table td {
+      padding: 0 var(--ctux-space-3) 0 0;
+      inline-size: auto;
+      white-space: nowrap;
+
+      // BeerCSS :is(th, td) > * { vertical-align: middle } drops the colored
+      // percentages below the text.
+      > * {
+        vertical-align: baseline;
+      }
+    }
+  }
+}
+
+.ct-player-info-panel-rating-type {
+  margin: 0;
+  inline-size: auto;
+  font-size: var(--ctux-fs-sm);
+
+  :is(tbody, tr) {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: var(--ctux-space-2);
+    align-items: baseline;
+  }
+
+  td {
+    padding: 0;
+    inline-size: auto;
+  }
+
+  // Selector matches the site's (which sets a 20% width) so ours wins.
+  td.ct-player-info-panel-rating-type-name {
+    grid-area: 1 / 1;
+    inline-size: auto;
+    text-decoration: underline;
+  }
+
+  .ct-player-info-panel-rating-type-rating {
+    grid-area: 1 / 2;
+  }
+
+  // The Details button, stretched invisibly over the name.
+  .ct-player-info-panel-rating-type-details-holder {
+    grid-area: 1 / 1;
+    position: relative;
+    align-self: stretch;
+
+    > ct-button {
+      position: absolute;
+      inset: 0;
+    }
+
+    button {
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  // The button is invisible, so show its keyboard focus on the name.
+  &:has(button:focus-visible) .ct-player-info-panel-rating-type-name {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
