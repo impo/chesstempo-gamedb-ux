@@ -847,3 +847,33 @@ html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > text-field.margin:has
 html.ctux ct-dialog:has(board-preferences) .ct-dialog-body {
   block-size: 34rem;
 }
+html.ctux board-preferences .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+html.ctux board-preferences .ct-selectable-item-flow .ct-board-squares-sample {
+  inline-size: auto;
+  block-size: auto;
+}
+html.ctux board-preferences .ct-selectable-item-flow .ct-board-squares {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+html.ctux board-preferences .ct-selectable-item-flow .ct-board-row {
+  display: flex;
+  inline-size: 100%;
+  block-size: 50%;
+}
+html.ctux board-preferences .ct-selectable-item-flow .ct-sample-square {
+  inline-size: 50%;
+  block-size: 100%;
+  background-size: cover;
+}
+html.ctux board-preferences .ct-piece-samples-colour-set {
+  display: flex;
+  justify-content: space-around;
+}
+html.ctux board-preferences .ct-piece-samples .ct-pieceClass {
+  flex: none;
+}

@@ -547,3 +547,51 @@ ct-dialog:has(preferences-panel) {
 ct-dialog:has(board-preferences) .ct-dialog-body {
   block-size: 34rem;
 }
+
+// Board Settings, View: the board and piece pickers left about a fifth of
+// each list empty on the right (four 93px swatches in a 458px list; six
+// 45px pieces in 57px cells, 12.5% of the row each). The site fixes the form
+// at 505px, and narrowing it to the swatches crowds the Moving tab, so the
+// options fill the lists instead: swatches scale to four equal columns
+// (squares at half the swatch, textures cover them), pieces spread across
+// the row.
+board-preferences {
+  .ct-selectable-list-choices:has(> .ct-selectable-item-flow) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .ct-selectable-item-flow {
+    .ct-board-squares-sample {
+      inline-size: auto;
+      block-size: auto;
+    }
+
+    .ct-board-squares {
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 1;
+    }
+
+    .ct-board-row {
+      display: flex;
+      inline-size: 100%;
+      block-size: 50%;
+    }
+
+    .ct-sample-square {
+      inline-size: 50%;
+      block-size: 100%;
+      background-size: cover;
+    }
+  }
+
+  .ct-piece-samples-colour-set {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .ct-piece-samples .ct-pieceClass {
+    flex: none;
+  }
+}
