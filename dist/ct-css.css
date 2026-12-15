@@ -541,6 +541,9 @@ html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+html.ctux .ct-fab-menu-item-label {
+  font-size: var(--ctux-fs-sm);
+}
 html.ctux ct-dialog .ct-dialog-header .ct-card-title-text {
   font-weight: 500;
 }
@@ -738,76 +741,102 @@ html.ctux .ct-setup-details-fields > .ct-setup-to-move {
   color: inherit;
   font-size: var(--ctux-fs-sm);
 }
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .tabs.scroll {
+  scrollbar-width: none;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-tabs > .row {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 11;
+  background-color: var(--surface-container-high);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-tab-panel > :is(text-field, ct-select).margin,
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) text-field-with-button > text-field.margin {
+  margin-inline-start: 0 !important;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-tab-panel > :is(checkbox-group, radio-group) {
+  margin-inline-start: 0;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-tab-panel :is(text-field, ct-select).margin {
+  margin-block: var(--ctux-space-2) !important;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-toggle {
+  margin-block: var(--ctux-space-2);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-toggle > .field {
+  block-size: auto;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-toggle-nav {
+  padding-inline: 0;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-toggle-nav > .switch {
+  margin-inline-start: 0;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-select > .field {
+  min-inline-size: 12rem;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-checkbox-group-label {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) checkbox-group .field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ctux-space-3);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) checkbox-group .field > nav {
+  margin-block-start: 0 !important;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-group fieldset {
+  padding: var(--ctux-space-2) var(--ctux-space-4) var(--ctux-space-3);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) ct-group .ct-form-group-content {
+  padding: 0;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider {
+  margin-block: var(--ctux-space-2);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider .ct-slider-label {
+  font-size: var(--ctux-fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider > .field {
+  margin-block-start: 0 !important;
+  --_input: 2rem;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider > .field > nav {
+  block-size: 100%;
+  padding-inline: 0;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider > .field .slider {
+  block-size: 2rem;
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) single-range-slider :is(.ct-slider-label-min, .ct-slider-label-max) {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) text-field:not(:has(.ct-text-field-comment-hint-area icon-button)) {
+  column-gap: var(--ctux-space-2);
+}
+html.ctux ct-dialog:is(:has(preferences-panel), :has(board-preferences)) .ct-form-comment {
+  padding-inline-start: 0;
+}
 html.ctux ct-dialog:has(preferences-panel) {
   max-inline-size: 60rem;
 }
 html.ctux ct-dialog:has(preferences-panel) .ct-dialog-body {
   block-size: 44rem;
 }
-html.ctux ct-dialog:has(preferences-panel) .tabs.scroll {
-  scrollbar-width: none;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > :is(text-field, ct-select).margin,
-html.ctux ct-dialog:has(preferences-panel) text-field-with-button > text-field.margin {
-  margin-inline-start: 0 !important;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > :is(checkbox-group, radio-group) {
-  margin-inline-start: 0;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-checkbox-group-label {
-  font-size: var(--ctux-fs-sm);
-}
-html.ctux ct-dialog:has(preferences-panel) checkbox-group .field {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--ctux-space-3);
-}
-html.ctux ct-dialog:has(preferences-panel) checkbox-group .field > nav {
-  margin-block-start: 0 !important;
-}
 html.ctux ct-dialog:has(preferences-panel) text-field-with-button button {
   --_padding: 0 var(--ctux-space-3) !important;
-}
-html.ctux ct-dialog:has(preferences-panel) ct-tabs > .row {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 3;
-  background-color: var(--surface-container-high);
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel :is(text-field, ct-select).margin {
-  margin-block: var(--ctux-space-2) !important;
-}
-html.ctux ct-dialog:has(preferences-panel) ct-toggle {
-  margin-block: var(--ctux-space-2);
-}
-html.ctux ct-dialog:has(preferences-panel) ct-toggle > .field {
-  block-size: auto;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-toggle-nav {
-  padding-inline: 0;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-toggle-nav > .switch {
-  margin-inline-start: 0;
-}
-html.ctux ct-dialog:has(preferences-panel) ct-group fieldset {
-  padding: var(--ctux-space-2) var(--ctux-space-4) var(--ctux-space-3);
-}
-html.ctux ct-dialog:has(preferences-panel) ct-group .ct-form-group-content {
-  padding: 0;
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-slider-label {
-  white-space: nowrap;
-}
-html.ctux ct-dialog:has(preferences-panel) text-field:not(:has(.ct-text-field-comment-hint-area icon-button)) {
-  column-gap: var(--ctux-space-2);
-}
-html.ctux ct-dialog:has(preferences-panel) .ct-form-comment {
-  padding-inline-start: 0;
 }
 html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > ct-button + ct-button {
   margin-inline-start: var(--ctux-space-2);
 }
 html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > text-field.margin:has(.ct-text-field-comment-hint-area icon-button) > .field {
   inline-size: 22rem !important;
+}
+html.ctux ct-dialog:has(board-preferences) .ct-dialog-body {
+  block-size: 34rem;
 }

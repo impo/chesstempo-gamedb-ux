@@ -354,22 +354,21 @@ ct-dialog.ct-help-shortcuts-panel {
   }
 }
 
-// Settings (profile menu). The site sizes it to the viewport (2528px at
-// 2560) for content that is mostly one column, and its height followed the
-// tab (284-1244px), so it jumped on every tab switch.
-ct-dialog:has(preferences-panel) {
-  max-inline-size: 60rem;
-
-  // One height for every tab; the site's max-height still keeps it in the
-  // viewport, and the tallest tab (Playing) scrolls.
-  .ct-dialog-body {
-    block-size: 44rem;
-  }
-
+// Settings (profile menu) and Board Settings (board fab menu): the same
+// tabbed preference forms (toggles, selects, sliders, checkbox groups).
+ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
   // The tab strip's scrollbar drew over the active tab's underline; the
   // site's arrow buttons scroll it.
   .tabs.scroll {
     scrollbar-width: none;
+  }
+
+  // Tab strip stays in view while a long tab (Playing) scrolls under it.
+  ct-tabs > .row {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 11; // above field labels and select arrows (BeerCSS: 10)
+    background-color: var(--surface-container-high);
   }
 
   // Fields, selects and groups sat 16-18px in from the toggles, panels and
@@ -381,42 +380,6 @@ ct-dialog:has(preferences-panel) {
   }
   .ct-tab-panel > :is(checkbox-group, radio-group) {
     margin-inline-start: 0;
-  }
-
-  // "Continue on :" at the size of the other group labels.
-  .ct-checkbox-group-label {
-    font-size: var(--ctux-fs-sm);
-  }
-
-  // Checkbox choices inline after their heading, like the radio groups
-  // ("Board orientation :"); the site stacks them below.
-  checkbox-group .field {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--ctux-space-3);
-
-    // !important: BeerCSS spaces any nav after a sibling with an !important
-    // top margin (18px), which put the boxes below the heading's line.
-    > nav {
-      margin-block-start: 0 !important;
-    }
-  }
-
-  // Change / Set buttons beside a field: the field's height (were 63px:
-  // 45px plus the .small-padding helper's padding, which BeerCSS applies
-  // through --_padding).
-  // !important: BeerCSS .small-padding sets --_padding with !important.
-  text-field-with-button button {
-    --_padding: 0 var(--ctux-space-3) !important;
-  }
-
-  // Tab strip stays in view while a long tab (Playing) scrolls under it.
-  ct-tabs > .row {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 3; // above floating field labels
-    background-color: var(--surface-container-high);
   }
 
   // Vertical rhythm. Fields and selects had 18px above and below (36px
@@ -443,6 +406,34 @@ ct-dialog:has(preferences-panel) {
     }
   }
 
+  // Selects size to their option text, so a short value under a long label
+  // ("Disabled" under "Auto promote to queen") let the label run through
+  // the field's border. A floor that fits the labels.
+  ct-select > .field {
+    min-inline-size: 12rem;
+  }
+
+  // Group headings ("Continue on :", "Move Highlighting :") at the size of
+  // the radio group labels.
+  .ct-checkbox-group-label {
+    font-size: var(--ctux-fs-sm);
+  }
+
+  // Checkbox choices inline after their heading, like the radio groups
+  // ("Board orientation :"); the site stacks them below.
+  checkbox-group .field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ctux-space-3);
+
+    // !important: BeerCSS spaces any nav after a sibling with an !important
+    // top margin (18px), which put the boxes below the heading's line.
+    > nav {
+      margin-block-start: 0 !important;
+    }
+  }
+
   // Fieldsets (Playing): 18px padding plus 8px content inset; tighter, and
   // their controls on the fieldset's own edge.
   ct-group {
@@ -455,9 +446,41 @@ ct-dialog:has(preferences-panel) {
     }
   }
 
-  // Slider heading on one line (wrapped in Engines' 250px slider).
-  .ct-slider-label {
-    white-space: nowrap;
+  // Sliders were 90px each: an 18px bold heading, an 18px gap and a 45px
+  // row with 18px end labels. Heading at the group-heading size (one line;
+  // it wrapped in Engines' 250px slider), the row right under it at the
+  // control height, end labels small, on the panel edge.
+  single-range-slider {
+    margin-block: var(--ctux-space-2);
+
+    .ct-slider-label {
+      font-size: var(--ctux-fs-sm);
+      font-weight: 500;
+      white-space: nowrap;
+      line-height: 1.5;
+    }
+
+    > .field {
+      // !important: BeerCSS's sibling spacing gives .field an !important
+      // top margin.
+      margin-block-start: 0 !important;
+      --_input: 2rem; // BeerCSS field height
+
+      > nav {
+        block-size: 100%;
+        padding-inline: 0;
+      }
+
+      // The BeerCSS slider kept the row at 45px; track and thumb stay
+      // centered.
+      .slider {
+        block-size: 2rem;
+      }
+    }
+
+    :is(.ct-slider-label-min, .ct-slider-label-max) {
+      font-size: var(--ctux-fs-sm);
+    }
   }
 
   // Hints beside a field (Current password, Coach names) touched it; the
@@ -470,6 +493,27 @@ ct-dialog:has(preferences-panel) {
   // Hints under a field (FIDE id) on the field's edge (were 8px in).
   .ct-form-comment {
     padding-inline-start: 0;
+  }
+}
+
+// Settings: the site sizes it to the viewport (2528px at 2560) for content
+// that is mostly one column, and its height followed the tab (284-1244px),
+// so it jumped on every tab switch.
+ct-dialog:has(preferences-panel) {
+  max-inline-size: 60rem;
+
+  // One height for every tab; the site's max-height still keeps it in the
+  // viewport, and the tallest tab (Playing) scrolls.
+  .ct-dialog-body {
+    block-size: 44rem;
+  }
+
+  // Change / Set buttons beside a field: the field's height (were 63px:
+  // 45px plus the .small-padding helper's padding, which BeerCSS applies
+  // through --_padding).
+  // !important: BeerCSS .small-padding sets --_padding with !important.
+  text-field-with-button button {
+    --_padding: 0 var(--ctux-space-3) !important;
   }
 
   // Side-by-side buttons (Coaches) were touching.
@@ -485,4 +529,11 @@ ct-dialog:has(preferences-panel) {
   .ct-tab-panel > text-field.margin:has(.ct-text-field-comment-hint-area icon-button) > .field {
     inline-size: 22rem !important;
   }
+}
+
+// Board Settings: its height followed the tab (386-903px), so it jumped on
+// every tab switch. One height that fits the tallest tab (Moving); the
+// site's max-height still keeps it in the viewport.
+ct-dialog:has(board-preferences) .ct-dialog-body {
+  block-size: 34rem;
 }

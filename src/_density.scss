@@ -466,3 +466,10 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     outline-offset: 2px;
   }
 }
+
+// Board fab menu (the round button under the board): item labels were 18px,
+// the body size, on 36px pills; the small control size, like other menus'
+// secondary items.
+.ct-fab-menu-item-label {
+  font-size: var(--ctux-fs-sm);
+}
