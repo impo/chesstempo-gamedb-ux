@@ -121,9 +121,12 @@
   .ct-player-image-holder {
     margin: 0;
 
+    // The holder is a flex column as wide as the photo credit; without
+    // align-self the image stretches to that width and distorts.
     img {
       block-size: 9rem;
       inline-size: auto;
+      align-self: flex-start;
     }
   }
 

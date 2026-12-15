@@ -245,6 +245,7 @@ html.ctux .ct-gdb-player-summary-panel .ct-player-image-holder {
 html.ctux .ct-gdb-player-summary-panel .ct-player-image-holder img {
   block-size: 9rem;
   inline-size: auto;
+  align-self: flex-start;
 }
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data {
   margin: 0;
