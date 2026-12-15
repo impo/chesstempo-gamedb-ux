@@ -691,3 +691,19 @@ html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin {
 html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin > .field {
   inline-size: 100%;
 }
+html.ctux ct-dialog.ct-help-shortcuts-panel h3 {
+  font-size: var(--ctux-fs-lg);
+  font-weight: 500;
+  line-height: 1.5;
+  margin-block: var(--ctux-space-4) var(--ctux-space-1);
+}
+html.ctux ct-dialog.ct-help-shortcuts-panel h3:first-child {
+  margin-block-start: 0;
+}
+html.ctux ct-dialog.ct-help-shortcuts-panel .ct-help-shortcut {
+  font-size: var(--ctux-fs-sm);
+  line-height: 1.5;
+}
+html.ctux ct-dialog.ct-help-shortcuts-panel .ct-help-shortcut kbd {
+  font-size: inherit;
+}

@@ -280,3 +280,29 @@ ct-dialog.ct-setup-board-dialog {
     }
   }
 }
+
+// Keyboard Shortcuts (Help menu). Section headings were 40.5px, far above
+// the dialog's own 24px title; shortcuts were 18px. Headings at the size and
+// weight of other section headings; each shortcut row (keys, separators and
+// description) at the dialog text size, so the keys stay in proportion.
+ct-dialog.ct-help-shortcuts-panel {
+  h3 {
+    font-size: var(--ctux-fs-lg);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-block: var(--ctux-space-4) var(--ctux-space-1);
+
+    &:first-child {
+      margin-block-start: 0;
+    }
+  }
+
+  .ct-help-shortcut {
+    font-size: var(--ctux-fs-sm);
+    line-height: 1.5;
+
+    kbd {
+      font-size: inherit; // site: 18px
+    }
+  }
+}
