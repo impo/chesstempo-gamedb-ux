@@ -388,6 +388,21 @@ ct-dialog:has(preferences-panel) {
     font-size: var(--ctux-fs-sm);
   }
 
+  // Checkbox choices inline after their heading, like the radio groups
+  // ("Board orientation :"); the site stacks them below.
+  checkbox-group .field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ctux-space-3);
+
+    // !important: BeerCSS spaces any nav after a sibling with an !important
+    // top margin (18px), which put the boxes below the heading's line.
+    > nav {
+      margin-block-start: 0 !important;
+    }
+  }
+
   // Change / Set buttons beside a field: the field's height (were 63px:
   // 45px plus the .small-padding helper's padding, which BeerCSS applies
   // through --_padding).

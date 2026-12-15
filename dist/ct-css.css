@@ -757,6 +757,15 @@ html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > :is(checkbox-group, r
 html.ctux ct-dialog:has(preferences-panel) .ct-checkbox-group-label {
   font-size: var(--ctux-fs-sm);
 }
+html.ctux ct-dialog:has(preferences-panel) checkbox-group .field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ctux-space-3);
+}
+html.ctux ct-dialog:has(preferences-panel) checkbox-group .field > nav {
+  margin-block-start: 0 !important;
+}
 html.ctux ct-dialog:has(preferences-panel) text-field-with-button button {
   --_padding: 0 var(--ctux-space-3) !important;
 }
