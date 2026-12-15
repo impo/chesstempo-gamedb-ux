@@ -534,3 +534,97 @@ html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+html.ctux ct-dialog :is(input, select) {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog .field {
+  --_input: 2.5rem;
+}
+html.ctux ct-dialog .field.label > input:placeholder-shown:not(:focus) + label {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog legend .ct-form-label {
+  font-size: var(--ctux-fs-md);
+}
+html.ctux ct-dialog .ct-radio-group-label {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog radio-group .field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ctux-space-3);
+}
+html.ctux .ct-gdb-games-advanced-search-dialog .ct-egs-select.margin {
+  display: block;
+  margin: 0 0 var(--ctux-space-3) !important;
+}
+@media (min-width: 75em) {
+  html.ctux .ct-gdb-games-advanced-search-dialog :is(text-field, ct-select, radio-group).margin {
+    margin: 0 !important;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog text-field {
+    padding-inline-end: 0;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog radio-group {
+    margin: 0;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:not(.active) {
+    display: block;
+    position: static;
+    visibility: hidden;
+    block-size: 0;
+    padding-block: 0 !important;
+    overflow: hidden;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) {
+    display: grid;
+    gap: var(--ctux-space-3);
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) .ct-form-group-content {
+    display: grid;
+    gap: var(--ctux-space-3) var(--ctux-space-6);
+    align-items: center !important;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) .ct-form-group-content.row {
+    grid-template-columns: 300px 180px repeat(2, max-content);
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) ct-checkbox {
+    grid-column: span 2;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) text-field > .field {
+    inline-size: 100%;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-tab-panel:has(.ct-gamedb-search-has-problem) double-range-slider {
+    justify-self: start;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group fieldset {
+    margin: 0 0 var(--ctux-space-3);
+    padding: 0 var(--ctux-space-4) var(--ctux-space-3);
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group .ct-form-group-content {
+    display: grid;
+    grid-template-columns: [left] auto repeat(2, 4rem) repeat(2, auto) var(--ctux-space-4) [right] auto repeat(2, 4rem) repeat(2, auto);
+    justify-content: start;
+    gap: var(--ctux-space-2);
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group .ct-form-group-content ct-panel {
+    display: contents;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group .ct-form-group-content .ct-form-panel-content {
+    display: grid;
+    grid-column: left/span 5;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group .ct-form-group-content ct-panel:nth-child(even) > .ct-form-panel-content {
+    grid-column: right/span 5;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-search-group .ct-form-group-content .field {
+    --_input: 2.25rem;
+  }
+  html.ctux .ct-gdb-games-advanced-search-dialog .ct-gdb-mat-fields-group .ct-form-group-content {
+    gap: var(--ctux-space-6);
+    align-items: center !important;
+  }
+}

@@ -62,6 +62,7 @@ Further review rounds (after Phase 4, before Phase 5):
 - **Games list:** opening, event and site fill their columns and end in an ellipsis; the site's hover popup only appears on entries that are cut off (`body.js` marks them); sticky header above hovered entries; bottom margin.
 - **Opening explorer:** the opening name sits on the explorer's heading row beside a smaller filter icon (the name's own row is gone); heading unpadded, with a bottom rule instead of side borders; White/Draw/Black bars square and pixel-snapped; single-game links centered.
 - **Quick search:** the search field and Advanced… button line up with the filters' borders below.
+- **Advanced Search dialog:** fields, labels and headings at the control type sizes; Game details on one column grid sized around the site's px sliders; the three material tables in two subgrid-aligned columns (dialog 1248 → 1089px tall), Bishop Colour inline, Endgame selector full width, no sideways overflow (the scrollbar-corner square); the dialog moves up to stay in view when Material Search grows it (bottom 1513 → 1253 at 1271 tall), and keeps one width across tabs.
 
 Carried into Phase 5:
 - The PGN viewer's current move has no highlight.

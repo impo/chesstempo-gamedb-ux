@@ -8,4 +8,5 @@ html.ctux {
   @include meta.load-css("contrast");
   @include meta.load-css("layout");
   @include meta.load-css("density");
+  @include meta.load-css("dialog");
 }

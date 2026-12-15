@@ -64,6 +64,36 @@
     }
   });
 
+  // Dialogs: the site centers a dialog when it opens, but content that grows
+  // later (Advanced Search's Material Search tab) runs off the bottom of the
+  // viewport. When a dialog's bottom passes the viewport (less a 1rem margin),
+  // move it up just enough to fit, never above the top edge, as dragging it
+  // back would.
+  const dialogs = new ResizeObserver((entries) => {
+    if (!root.classList.contains("ctux")) return;
+    const margin = parseFloat(getComputedStyle(root).fontSize);
+    for (const { target } of entries) {
+      const rect = target.getBoundingClientRect();
+      const overflow = rect.bottom - (window.innerHeight - margin);
+      if (rect.height && overflow > 0) {
+        target.style.top = `${Math.max(0, rect.top - overflow)}px`;
+      }
+    }
+  });
+  const watchDialogs = (node) => {
+    if (node.nodeType !== 1) return;
+    const found = node.localName === "ct-dialog" ? [node] : node.querySelectorAll("ct-dialog");
+    for (const dialog of found) {
+      if (!observed.has(dialog)) {
+        observed.add(dialog);
+        dialogs.observe(dialog);
+      }
+    }
+  };
+  new MutationObserver((records) => {
+    for (const record of records) record.addedNodes.forEach(watchDialogs);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
   // Games list opening/event/site: the site's hover popup shows on every entry.
   // Mark entries that are actually cut off as the pointer enters, so the style
   // can keep the popup for those only. Set before the hover paints, so no flash.

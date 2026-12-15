@@ -1,0 +1,173 @@
+@use "tokens";
+
+// Modal dialogs (ct-dialog). The site's 18px root makes every field and
+// heading large; dialog forms take the control rows' smaller type and height
+// at any width. From the wide-layout breakpoint up, Advanced Search lays out
+// on grids: a column grid on Game details, two-column material tables. Below
+// it the site's wrapping rows apply. Keeping a dialog inside the viewport as
+// it grows (switching to Material Search) is done by body.js, since CSS can't
+// read the dialog's inline drag position.
+
+// The site sizes its range sliders in px from script (inline width; knob
+// positions computed from that width), so the grid sizes its columns around
+// them instead of resizing them: Year is 300px, the rating and # Moves
+// sliders 180px.
+$slider-wide: 300px;
+$slider: 180px;
+// Material min/max fields hold one or two digits.
+$count-field: 4rem;
+
+ct-dialog {
+  :is(input, select) {
+    font-size: var(--ctux-fs-sm);
+  }
+
+  .field {
+    --_input: 2.5rem; // BeerCSS field height (field, select, arrow centering)
+  }
+
+  // An empty field shows its label in place of a value; match the value's size.
+  // (Floated labels keep the site's smaller size.)
+  .field.label > input:placeholder-shown:not(:focus) + label {
+    font-size: var(--ctux-fs-sm);
+  }
+
+  // Fieldset headings ("Player Material") and radio-group headings
+  // ("Bishop Colour") were 18px, larger than anything they head.
+  legend .ct-form-label {
+    font-size: var(--ctux-fs-md);
+  }
+
+  .ct-radio-group-label {
+    font-size: var(--ctux-fs-sm);
+  }
+
+  // Radio choices on the heading's line ("Bishop Colour: o Don't care ...").
+  radio-group .field {
+    display: flex;
+    flex-direction: row; // site: column (heading above the choices)
+    align-items: center;
+    gap: var(--ctux-space-3);
+  }
+}
+
+.ct-gdb-games-advanced-search-dialog {
+  // The Endgame selector spans the panel; the site's margin left a gap at the
+  // start only, and the select ran into the scrollbar.
+  // !important: BeerCSS .margin helper is declared !important.
+  .ct-egs-select.margin {
+    display: block;
+    margin: 0 0 var(--ctux-space-3) !important;
+  }
+
+  @media (min-width: tokens.$three-col-min) {
+    // Grid gaps space the fields instead of BeerCSS margins and the site's
+    // 12px end padding on text fields (which kept them short of their column).
+    // !important: BeerCSS .margin helper is declared !important.
+    :is(text-field, ct-select, radio-group).margin {
+      margin: 0 !important;
+    }
+
+    text-field {
+      padding-inline-end: 0;
+    }
+
+    radio-group {
+      margin: 0;
+    }
+
+    // The inactive tab stays in flow at no height, hidden (so out of the tab
+    // order and accessibility tree): the dialog takes the wider tab's width and
+    // keeps it when switching tabs, instead of narrowing and shifting. The site
+    // hides it with display: none and absolute positioning, which with the grid
+    // below left it overflowing the dialog body sideways.
+    .ct-tab-panel:not(.active) {
+      display: block;
+      position: static;
+      visibility: hidden;
+      block-size: 0;
+      padding-block: 0 !important; // BeerCSS .padding helper is !important
+      overflow: hidden;
+    }
+
+    // Game details: every row on one column template, so fields and sliders
+    // line up down the form. Columns: names / Year / Event / Opening; ratings /
+    // # Moves / Site / ECO; Piece color (or the problem checkbox); Result.
+    // Declared after the inactive rule (same specificity), so the hidden panel
+    // keeps its grid and its width.
+    .ct-tab-panel:has(.ct-gamedb-search-has-problem) {
+      display: grid;
+      gap: var(--ctux-space-3);
+
+      .ct-form-group-content {
+        display: grid;
+        gap: var(--ctux-space-3) var(--ctux-space-6);
+        // !important: the site's .ct-form-group-content baseline is !important;
+        // sliders and fields have no shared baseline.
+        align-items: center !important;
+      }
+
+      .ct-form-group-content.row {
+        grid-template-columns: $slider-wide $slider repeat(2, max-content);
+      }
+
+      ct-checkbox {
+        grid-column: span 2;
+      }
+
+      // Text fields fill their column, so they end where the sliders do.
+      text-field > .field {
+        inline-size: 100%;
+      }
+
+      // Sliders keep the site's widths, which the columns are sized to.
+      double-range-slider {
+        justify-self: start;
+      }
+    }
+
+    .ct-gdb-mat-search-group fieldset {
+      margin: 0 0 var(--ctux-space-3);
+      padding: 0 var(--ctux-space-4) var(--ctux-space-3);
+    }
+
+    // Each material table in two columns of rows (piece, min, max, set to zero,
+    // clear). The rows are subgrids of one grid, so the piece icons, "Minor:"
+    // and "Value:" share a label column and every Min and Max lines up. Rows
+    // fill left to right; an empty track separates the two columns.
+    .ct-gdb-mat-search-group .ct-form-group-content {
+      display: grid;
+      grid-template-columns:
+        [left] auto repeat(2, $count-field) repeat(2, auto)
+        var(--ctux-space-4)
+        [right] auto repeat(2, $count-field) repeat(2, auto);
+      justify-content: start;
+      gap: var(--ctux-space-2);
+
+      ct-panel {
+        display: contents;
+      }
+
+      .ct-form-panel-content {
+        display: grid;
+        grid-column: left / span 5;
+        grid-template-columns: subgrid;
+        align-items: center;
+      }
+
+      ct-panel:nth-child(even) > .ct-form-panel-content {
+        grid-column: right / span 5;
+      }
+
+      .field {
+        --_input: 2.25rem; // BeerCSS field height
+      }
+    }
+
+    // Stability length and Bishop Colour on one row.
+    .ct-gdb-mat-fields-group .ct-form-group-content {
+      gap: var(--ctux-space-6);
+      align-items: center !important; // site's baseline is !important (see above)
+    }
+  }
+}
