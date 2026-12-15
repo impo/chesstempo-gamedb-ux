@@ -29,7 +29,7 @@ html.ctux body.ct-beer-theme.light {
   --secondary: var(--ctux-muted-fg);
   --tertiary: var(--ctux-tertiary-bg);
 }
-html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
+html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
 }
 html.ctux .ct-header .grey-text {

@@ -13,7 +13,9 @@ body.ct-beer-theme.light {
 // so only its foreground uses are darkened: route links (games list, opening name,
 // explorer game links), focused field label, active tab.
 // The active tab's icon carries its own --primary color rule, hence the `> i`.
-:is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
+// Engine moves that match the game's continuation use a near-identical #f90
+// (2:1); the same dark orange keeps that cue legible.
+:is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
 }
 
