@@ -1,16 +1,16 @@
-html.ct-css {
-  --ct-space-1: 4px;
-  --ct-space-2: 8px;
-  --ct-space-3: 12px;
-  --ct-space-4: 16px;
-  --ct-space-6: 24px;
-  --ct-fs-sm: 0.8125rem;
-  --ct-fs-md: 0.875rem;
-  --ct-fs-lg: 1rem;
-  --ct-text-fg: #1f2328;
-  --ct-text-bg: #ffffff;
-  --ct-text-muted-fg: #57606a;
-  --ct-text-muted-bg: #ffffff;
-  --ct-link-fg: #0a58ca;
-  --ct-link-bg: #ffffff;
+html.ctux {
+  --ctux-space-1: 4px;
+  --ctux-space-2: 8px;
+  --ctux-space-3: 12px;
+  --ctux-space-4: 16px;
+  --ctux-space-6: 24px;
+  --ctux-fs-sm: 0.8125rem;
+  --ctux-fs-md: 0.875rem;
+  --ctux-fs-lg: 1rem;
+  --ctux-text-fg: #1f2328;
+  --ctux-text-bg: #ffffff;
+  --ctux-text-muted-fg: #57606a;
+  --ctux-text-muted-bg: #ffffff;
+  --ctux-link-fg: #0a58ca;
+  --ctux-link-bg: #ffffff;
 }
