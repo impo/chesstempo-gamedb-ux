@@ -62,10 +62,17 @@
   }
 
   // Separate borders: with collapsed borders Chrome paints scrolled rows through
-  // the sticky header. Drop each cell's top border so rules stay 1px.
+  // the sticky header. Drop each cell's top border so rules stay 1px, and the
+  // site's 36px radius on the last visible cell (inert while collapsed), which
+  // would otherwise curve each row's rule at the end.
   table {
     border-collapse: separate;
     border-spacing: 0;
+  }
+
+  :is(th, td) {
+    // !important: the site's radius rule is declared !important.
+    border-radius: 0 !important;
   }
 
   tbody td {

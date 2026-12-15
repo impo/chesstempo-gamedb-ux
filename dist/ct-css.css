@@ -109,6 +109,9 @@ html.ctux .ct-gdb-gameslist table {
   border-collapse: separate;
   border-spacing: 0;
 }
+html.ctux .ct-gdb-gameslist :is(th, td) {
+  border-radius: 0 !important;
+}
 html.ctux .ct-gdb-gameslist tbody td {
   border-block-start: 0;
 }
