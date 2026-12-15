@@ -60,8 +60,22 @@ const CT_CSS = "html.ctux {\n  --ctux-space-1: 0.25rem;\n  --ctux-space-2: 0.5re
   if (document.body) start();
   else document.addEventListener("DOMContentLoaded", start);
 
-  // Alt+Shift+C toggles the style for before/after comparison.
-  window.addEventListener("keydown", (e) => {
-    if (e.altKey && e.shiftKey && e.code === "KeyC") root.classList.toggle("ctux");
-  });
+  // Alt+Shift+C toggles the style for before/after comparison. The key is
+  // consumed (capture phase, default prevented, propagation stopped, key-up
+  // included) so neither the site's keyboard shortcuts nor the browser also act on it.
+  const isToggle = (e) => e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyC";
+  const consume = (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (!isToggle(e)) return;
+      consume(e);
+      if (!e.repeat) root.classList.toggle("ctux");
+    },
+    true,
+  );
+  window.addEventListener("keyup", (e) => isToggle(e) && consume(e), true);
 })();
