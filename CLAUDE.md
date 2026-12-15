@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Userstyle for https://chesstempo.com/game-database/ (light theme, logged in, 2560×1440 primary viewport). Sass is compiled and injected by a Tampermonkey userscript. Scope is capped at a Chrome extension. The phased plan and human checkpoints are in `PLAN.md`.
+Userstyle for https://chesstempo.com/game-database/ (light theme, logged in, maximized Chrome on 2560×1440: the viewport is 2560×1271 and is the only width to design for). Sass is compiled and injected by a Tampermonkey userscript. Scope is capped at a Chrome extension. The phased plan and human checkpoints are in `PLAN.md`.
 
 ## Commands
 - `npm run build`: compiles `src/main.scss` → `dist/ct-css.css` and `dist/ct-css.user.js` (header + CSS string + body). Exits non-zero on Sass errors.

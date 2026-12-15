@@ -5,6 +5,8 @@
 
 $space: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 6: 24px);
 $font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
+// Board column = 603px board + the site's 43px side-to-move gutter (rounded).
+$layout: (max-width: 2200px, board-col: 640px);
 
 $bg: #fffaf5;
 $surface: #fff8f3;
@@ -31,6 +33,7 @@ $pairs: (
 @mixin custom-properties {
   @each $k, $v in $space { --ctux-space-#{$k}: #{$v}; }
   @each $k, $v in $font-size { --ctux-fs-#{$k}: #{$v}; }
+  @each $k, $v in $layout { --ctux-#{$k}: #{$v}; }
   @each $name, $p in $pairs {
     --ctux-#{$name}-fg: #{list.nth($p, 1)};
     --ctux-#{$name}-bg: #{list.nth($p, 2)};

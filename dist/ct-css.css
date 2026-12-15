@@ -7,6 +7,8 @@ html.ctux {
   --ctux-fs-sm: 0.8125rem;
   --ctux-fs-md: 0.875rem;
   --ctux-fs-lg: 1rem;
+  --ctux-max-width: 2200px;
+  --ctux-board-col: 640px;
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
   --ctux-muted-fg: #666666;
@@ -26,7 +28,7 @@ html.ctux body.ct-beer-theme.light {
   --secondary: var(--ctux-muted-fg);
   --tertiary: var(--ctux-tertiary-bg);
 }
-html.ctux :is(.ct-gdb-gameslist a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
+html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
   color: var(--ctux-primary-text-fg);
 }
 html.ctux .ct-header .grey-text {
@@ -40,4 +42,17 @@ html.ctux .ct-opex-bar [id^=grad-draw] stop:first-child {
 }
 html.ctux .ct-opex-bar [id^=grad-draw] stop:last-child {
   stop-color: var(--ctux-draw-end-bg);
+}
+html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
+  max-width: var(--ctux-max-width);
+  margin-inline: auto;
+}
+html.ctux .ct-gdb-gameview-container {
+  grid-template-columns: minmax(0, 1fr) var(--ctux-board-col) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr auto auto;
+  grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    quicksearch    quicksearch" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "gameslist      gameslist      gameslist";
+  column-gap: var(--ctux-space-4);
+}
+html.ctux .ct-gdb-move-list {
+  height: auto !important;
 }

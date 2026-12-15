@@ -1,1 +1,30 @@
-// Goal 2: center primary content in the viewport. Filled in Phase 3.
+// Goal 2: center the primary content.
+// Analysis-board layout in a capped, centered container:
+//   explorer | board | moves + engine
+//   games list (full container width)
+// Reuses the site's own named grid areas on .ct-gdb-gameview-container.
+
+:is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
+  max-width: var(--ctux-max-width);
+  margin-inline: auto;
+}
+
+.ct-gdb-gameview-container {
+  grid-template-columns: minmax(0, 1fr) var(--ctux-board-col) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr auto auto;
+  grid-template-areas:
+    "playersummary  playersummary  playersummary"
+    "openingsummary openingsummary openingsummary"
+    "quicksearch    quicksearch    quicksearch"
+    "openingname    boardmovelist  movelist"
+    "opex           boardmovelist  movelist"
+    "opex           boardmovelist  analysis"
+    "gameslist      gameslist      gameslist";
+  column-gap: var(--ctux-space-4);
+}
+
+// The move list carries its drag-handle height inline; fill the grid area instead.
+// !important: overrides the inline style.
+.ct-gdb-move-list {
+  height: auto !important;
+}

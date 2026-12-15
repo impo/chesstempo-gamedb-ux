@@ -10,9 +10,10 @@ body.ct-beer-theme.light {
 }
 
 // --primary passes as a button fill (dark label) but not as foreground,
-// so only its foreground uses are darkened: game links, focused field label, active tab.
+// so only its foreground uses are darkened: route links (games list, opening name,
+// explorer game links), focused field label, active tab.
 // The active tab's icon carries its own --primary color rule, hence the `> i`.
-:is(.ct-gdb-gameslist a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
+:is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
   color: var(--ctux-primary-text-fg);
 }
 
