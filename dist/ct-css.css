@@ -164,20 +164,26 @@ html.ctux .ct-gdb-toolbar {
     display: none;
   }
 }
+html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
+  --ctux-opex-head: 1.125rem;
+}
 html.ctux .ct-gdb-opex caption {
-  padding: var(--ctux-space-2) var(--ctux-space-2) 0;
+  padding: 0;
+}
+html.ctux .ct-gdb-opex .ct-datatable-action i {
+  --_size: var(--ctux-opex-head);
 }
 html.ctux .ct-gdb-opening-name-panel {
   grid-area: opex;
   align-self: start;
   z-index: 1;
   inline-size: auto;
-  margin-block-start: var(--ctux-space-2);
-  margin-inline: calc(4px + var(--ctux-space-2)) calc(1.5rem + var(--ctux-space-2) * 2);
+  margin-inline: 4px calc(var(--ctux-opex-head) + var(--ctux-space-2));
   pointer-events: none;
 }
 html.ctux .ct-gdb-opening-name-panel .ct-gdb-opening-name {
-  line-height: 1.5rem;
+  font-size: var(--ctux-fs-md);
+  line-height: var(--ctux-opex-head);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -101,11 +101,22 @@
 // Opening name: overlay it on the explorer's caption row, beside the filter
 // icon, in the empty filter-description slot (the site never fills it). Sharing
 // the explorer's grid area collapses the name's own row (content-sized in every
-// site layout and ours). The caption's padding is set to the same token so the
-// two line up: name and icon are both 1.5rem tall. The panel lets clicks through
-// to the icon; only the link takes them.
-.ct-gdb-opex caption {
-  padding: var(--ctux-space-2) var(--ctux-space-2) 0;
+// site layout and ours). The caption is unpadded and the icon shrunk to the
+// games list's icon size; the name's line box matches it so the two line up.
+// The panel lets clicks through to the icon; only the link takes them.
+// Shared by the two siblings: icon size and the name's line box.
+:is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
+  --ctux-opex-head: 1.125rem;
+}
+
+.ct-gdb-opex {
+  caption {
+    padding: 0;
+  }
+
+  .ct-datatable-action i {
+    --_size: var(--ctux-opex-head); // BeerCSS icon size variable
+  }
 }
 
 .ct-gdb-opening-name-panel {
@@ -113,13 +124,13 @@
   align-self: start;
   z-index: 1;
   inline-size: auto;
-  // Start: the explorer's 4px left padding plus the caption's. End: clear the icon.
-  margin-block-start: var(--ctux-space-2);
-  margin-inline: calc(4px + var(--ctux-space-2)) calc(1.5rem + var(--ctux-space-2) * 2);
+  // Start: the explorer's 4px left padding. End: clear the icon.
+  margin-inline: 4px calc(var(--ctux-opex-head) + var(--ctux-space-2));
   pointer-events: none;
 
   .ct-gdb-opening-name {
-    line-height: 1.5rem;
+    font-size: var(--ctux-fs-md);
+    line-height: var(--ctux-opex-head);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
