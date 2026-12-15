@@ -249,7 +249,7 @@ html.ctux .ct-gdb-gameslist tbody td {
     background: var(--background);
   }
 }
-html.ctux .ct-gdb-player-summary-panel .ct-tab-panel {
+html.ctux :is(.ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel) .ct-tab-panel {
   padding: var(--ctux-space-2) var(--ctux-space-3) !important;
 }
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-name-header {
@@ -338,4 +338,33 @@ html.ctux player-opening-summary .ct-gdb-opening-summary-total {
 html.ctux player-opening-summary .ct-gdb-opening-summary-bar {
   flex: 0 1 24rem;
   min-inline-size: 10rem;
+}
+html.ctux opening-info-panel {
+  display: block;
+}
+html.ctux opening-info-panel table {
+  display: block;
+}
+html.ctux opening-info-panel tbody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ctux-space-6);
+  row-gap: var(--ctux-space-1);
+}
+html.ctux opening-info-panel tr {
+  display: flex;
+  align-items: center;
+  column-gap: var(--ctux-space-2);
+}
+html.ctux opening-info-panel td {
+  padding: 0;
+}
+html.ctux opening-info-panel h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+html.ctux opening-info-panel [class^=ct-gdb-opening-color-] {
+  inline-size: 1em;
+  block-size: 1em;
 }

@@ -104,12 +104,13 @@
 // 391px photo's height, spreading its rows apart. Smaller photo and type,
 // compact heading and padding, the bio kept beside the photo (the site lets
 // it wrap below) and laid out as label/value pairs on a grid.
-.ct-gdb-player-summary-panel {
-  .ct-tab-panel {
-    // !important: BeerCSS .padding helper is declared !important.
-    padding: var(--ctux-space-2) var(--ctux-space-3) !important;
-  }
+// Player and opening summary panels: compact tab padding.
+:is(.ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel) .ct-tab-panel {
+  // !important: BeerCSS .padding helper is declared !important.
+  padding: var(--ctux-space-2) var(--ctux-space-3) !important;
+}
 
+.ct-gdb-player-summary-panel {
   .ct-player-info-name-header {
     font-size: 1.5rem;
     margin: 0;
@@ -237,5 +238,45 @@ player-opening-summary {
   .ct-gdb-opening-summary-bar {
     flex: 0 1 24rem;
     min-inline-size: 10rem;
+  }
+}
+
+// Opening page summary (Opening Info tab): a table with the name and four
+// label/value rows stacked at 48px each. Lay it out as one wrapping line:
+// name first, then each label/value pair.
+opening-info-panel {
+  display: block;
+
+  table {
+    display: block;
+  }
+
+  tbody {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--ctux-space-6);
+    row-gap: var(--ctux-space-1);
+  }
+
+  tr {
+    display: flex;
+    align-items: center;
+    column-gap: var(--ctux-space-2);
+  }
+
+  td {
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  // Opening colour swatch: 30px box, scaled to the text.
+  [class^="ct-gdb-opening-color-"] {
+    inline-size: 1em;
+    block-size: 1em;
   }
 }
