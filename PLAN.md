@@ -81,5 +81,5 @@ Carried into Phase 5:
 
 ## Known limits
 - Engine panel height still varies in wrapped-lines mode, and grows once when a multi-line (# Lines > 1) analysis starts.
-- Narrow widths (below 75em) have had lighter testing than 2560. The opening name on the explorer heading is untested below 740px, where the site normally shows it beside the board.
+- Narrow widths (below 75em) have had lighter testing than 2560. Dialogs were checked at 2560 (Setup Board also at 948px); the Settings dialog is capped at 60rem, and its My problems fields pair up with about 4px to spare, falling back to one column when narrower. The opening name on the explorer heading is untested below 740px, where the site normally shows it beside the board.
 - Site behavior, not ours: the opening name sometimes doesn't appear on a fresh page load until a move is stepped; the DB view's default games list is sometimes empty until a search is run.
