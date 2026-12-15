@@ -10,7 +10,7 @@ A userstyle for https://chesstempo.com/game-database/. It's written in Sass, com
 ## Target
 - Light theme, logged in. Primary screen: maximized Chrome on 2560×1440 (viewport 2560×1271).
 - The package is meant to be shared, so layout uses relative units and must hold at any width. The only breakpoint is width-based: the three-column layout applies from 75em; below that ChessTempo's own layout takes over, with our contrast and density rules still applied.
-- Nothing on the page is off-limits. The logo is exempt from contrast.
+- Nothing on the page is off-limits. Only the logo image is exempt from contrast; the "ChessTempo" wordmark is not.
 
 ## Delivery
 - **Default: a Tampermonkey userscript.** It uses `@match https://chesstempo.com/game-database*` and `@grant none`. ChessTempo's CSP blocks inline `<style>` (so `GM_addStyle` does nothing); the script adopts a constructable stylesheet instead. The build writes the CSS into `dist/ct-css.user.js`.
@@ -46,7 +46,7 @@ build.mjs            # sass compile → dist/ct-css.css and dist/ct-css.user.js
 |---|-------|--------|--------|
 | 0 | Tooling | Done | Sass build, userscript with toggle, dev loader |
 | 1 | Recon | Done | Ranking: games list/density, centering, contrast, controls; board coordinates dropped |
-| 2 | Contrast | Done | 414 failing elements → logo only (exempt) |
+| 2 | Contrast | Done | 414 failing elements → 0 (wordmark fixed later via `.primary-text`) |
 | 3 | Centering | Done | Board center offset −978px → −4px at 2560; three columns from 75em |
 | 4 | Density | Done | Games visible at 2560×1271: 1 → 12, scrolling under a sticky header; stable engine panel |
 | 5 | Consistency pass | Next | Merge duplicate selectors, check hover/focus/active states and visible focus rings, final review, tag v1 |
