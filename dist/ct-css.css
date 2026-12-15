@@ -738,3 +738,25 @@ html.ctux .ct-setup-details-fields > .ct-setup-to-move {
   color: inherit;
   font-size: var(--ctux-fs-sm);
 }
+html.ctux ct-dialog:has(preferences-panel) {
+  max-inline-size: 60rem;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-dialog-body {
+  block-size: 44rem;
+}
+html.ctux ct-dialog:has(preferences-panel) .tabs.scroll {
+  scrollbar-width: none;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > :is(text-field, ct-select).margin,
+html.ctux ct-dialog:has(preferences-panel) text-field-with-button > text-field.margin {
+  margin-inline-start: 0 !important;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > :is(checkbox-group, radio-group) {
+  margin-inline-start: 0;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-checkbox-group-label {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux ct-dialog:has(preferences-panel) text-field-with-button button {
+  --_padding: 0 var(--ctux-space-3) !important;
+}

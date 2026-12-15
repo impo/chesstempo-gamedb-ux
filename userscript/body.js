@@ -80,6 +80,15 @@
     },
     true,
   );
+  const setTop = (dialog, px) => {
+    const value = `${Math.max(0, Math.round(px))}px`;
+    if (dialog.style.top !== value) dialog.style.top = value; // unchanged: no style mutation
+  };
+  const center = (dialog, rect) => {
+    // style.top excludes the dialog's margin; rect.top includes it.
+    const offset = rect.top - (parseFloat(dialog.style.top) || 0);
+    setTop(dialog, (window.innerHeight - rect.height) / 2 - offset);
+  };
   const dialogs = new ResizeObserver((entries) => {
     if (!root.classList.contains("ctux")) return;
     const margin = parseFloat(getComputedStyle(root).fontSize);
@@ -88,13 +97,20 @@
       if (!rect.height) {
         dragged.delete(target); // closed: center it again when it reopens
       } else if (!dragged.has(target)) {
-        // style.top excludes the dialog's margin; rect.top includes it.
-        const offset = rect.top - (parseFloat(target.style.top) || 0);
-        target.style.top = `${Math.max(0, Math.round((window.innerHeight - rect.height) / 2 - offset))}px`;
+        center(target, rect);
       } else {
         const overflow = rect.bottom - (window.innerHeight - margin);
-        if (overflow > 0) target.style.top = `${Math.max(0, Math.round(rect.top - overflow))}px`;
+        if (overflow > 0) setTop(target, rect.top - overflow);
       }
+    }
+  });
+  // Some dialogs (Settings) are positioned by the site after their last
+  // resize, at top 0: center again when the site rewrites the position.
+  const moved = new MutationObserver((records) => {
+    if (!root.classList.contains("ctux")) return;
+    for (const { target } of records) {
+      const rect = target.getBoundingClientRect();
+      if (rect.height && !dragged.has(target)) center(target, rect);
     }
   });
   const watchDialogs = (node) => {
@@ -104,6 +120,7 @@
       if (!observed.has(dialog)) {
         observed.add(dialog);
         dialogs.observe(dialog);
+        moved.observe(dialog, { attributes: true, attributeFilter: ["style"] });
       }
     }
   };

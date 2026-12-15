@@ -353,3 +353,46 @@ ct-dialog.ct-help-shortcuts-panel {
     font-size: var(--ctux-fs-sm);
   }
 }
+
+// Settings (profile menu). The site sizes it to the viewport (2528px at
+// 2560) for content that is mostly one column, and its height followed the
+// tab (284-1244px), so it jumped on every tab switch.
+ct-dialog:has(preferences-panel) {
+  max-inline-size: 60rem;
+
+  // One height for every tab; the site's max-height still keeps it in the
+  // viewport, and the tallest tab (Playing) scrolls.
+  .ct-dialog-body {
+    block-size: 44rem;
+  }
+
+  // The tab strip's scrollbar drew over the active tab's underline; the
+  // site's arrow buttons scroll it.
+  .tabs.scroll {
+    scrollbar-width: none;
+  }
+
+  // Fields, selects and groups sat 16-18px in from the toggles, panels and
+  // text: line them all up on the panel's edge.
+  // !important: BeerCSS .margin helper is declared !important.
+  .ct-tab-panel > :is(text-field, ct-select).margin,
+  text-field-with-button > text-field.margin {
+    margin-inline-start: 0 !important;
+  }
+  .ct-tab-panel > :is(checkbox-group, radio-group) {
+    margin-inline-start: 0;
+  }
+
+  // "Continue on :" at the size of the other group labels.
+  .ct-checkbox-group-label {
+    font-size: var(--ctux-fs-sm);
+  }
+
+  // Change / Set buttons beside a field: the field's height (were 63px:
+  // 45px plus the .small-padding helper's padding, which BeerCSS applies
+  // through --_padding).
+  // !important: BeerCSS .small-padding sets --_padding with !important.
+  text-field-with-button button {
+    --_padding: 0 var(--ctux-space-3) !important;
+  }
+}
