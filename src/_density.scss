@@ -1,8 +1,10 @@
+@use "tokens";
+
 // Goal 3: tighter, consistent spacing.
 
-// Control panels flanking the board: one smaller type size for every control,
-// so the side columns hold them on fewer lines at narrower widths.
-:is(.ct-gdb-quick-search, .ct-gdb-engine) {
+// Control rows (quick search, engine, games-list toolbar): one smaller type size
+// for every control, so they hold on fewer, shorter lines.
+:is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
   font-size: var(--ctux-fs-sm);
 
   :is(input, select, button) {
@@ -26,17 +28,66 @@
 
 // Quick-search filters share one line: no wrapped values (which also made them
 // taller than the search field), ellipsis instead, and a tighter arrow gutter.
-.ct-gdb-quick-search {
-  > ct-select {
-    min-width: 0;
-    // !important: BeerCSS .small-margin helper is declared !important.
-    margin-inline: var(--ctux-space-1) !important;
-  }
+.ct-gdb-quick-search > ct-select {
+  min-width: 0;
+  // !important: BeerCSS .small-margin helper is declared !important.
+  margin-inline: var(--ctux-space-1) !important;
+}
 
+:is(.ct-gdb-quick-search, .ct-datatable-pagination-row) {
   select {
     white-space: nowrap;
     text-overflow: ellipsis;
     // End padding clears the arrow: 0.5em offset + 1.25em box (in its own font) ≈ 2.1em.
     padding-inline: 0.75em 2.25em;
+  }
+}
+
+// Rows-per-page select: BeerCSS .margin (!important) adds 18px above and below,
+// doubling the games-list toolbar's height.
+.ct-dt-page-per {
+  margin-block: var(--ctux-space-1) !important;
+}
+
+// Games list: shorter header and smaller action icons (27px glyphs set the row
+// height), so more games fit in the same space.
+.ct-gdb-gameslist {
+  th {
+    block-size: auto;
+    padding-block: var(--ctux-space-1);
+  }
+
+  td i {
+    --_size: 1.125rem; // BeerCSS icon size variable
+  }
+
+  // Separate borders: with collapsed borders Chrome paints scrolled rows through
+  // the sticky header. Drop each cell's top border so rules stay 1px.
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  tbody td {
+    border-block-start: 0;
+  }
+}
+
+// Wide layout: the games list fills the rest of the viewport and scrolls
+// internally under a sticky header, so the board and panels stay in view.
+// --ctux-games-top is the list's page offset, kept current by the userscript.
+@media (min-width: tokens.$three-col-min) {
+  .ct-gdb-gameslist {
+    block-size: max(15rem, calc(100dvh - var(--ctux-games-top, 0px)));
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+
+      > tr > * {
+        background: var(--background);
+      }
+    }
   }
 }

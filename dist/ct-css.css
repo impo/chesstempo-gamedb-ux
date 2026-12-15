@@ -72,26 +72,56 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) {
   font-size: var(--ctux-fs-sm);
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) :is(input, select, button) {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) :is(input, select, button) {
   font-size: inherit;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field > i {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) .field > i {
   font-size: 1.25em;
   inline-size: 1.25em;
   inset-inline-end: 0.5em;
 }
-html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field.label > input:placeholder-shown:not(:focus) + label {
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
 html.ctux .ct-gdb-quick-search > ct-select {
   min-width: 0;
   margin-inline: var(--ctux-space-1) !important;
 }
-html.ctux .ct-gdb-quick-search select {
+html.ctux :is(.ct-gdb-quick-search, .ct-datatable-pagination-row) select {
   white-space: nowrap;
   text-overflow: ellipsis;
   padding-inline: 0.75em 2.25em;
+}
+html.ctux .ct-dt-page-per {
+  margin-block: var(--ctux-space-1) !important;
+}
+html.ctux .ct-gdb-gameslist th {
+  block-size: auto;
+  padding-block: var(--ctux-space-1);
+}
+html.ctux .ct-gdb-gameslist td i {
+  --_size: 1.125rem;
+}
+html.ctux .ct-gdb-gameslist table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html.ctux .ct-gdb-gameslist tbody td {
+  border-block-start: 0;
+}
+@media (min-width: 75em) {
+  html.ctux .ct-gdb-gameslist {
+    block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px));
+  }
+  html.ctux .ct-gdb-gameslist thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+  html.ctux .ct-gdb-gameslist thead > tr > * {
+    background: var(--background);
+  }
 }
