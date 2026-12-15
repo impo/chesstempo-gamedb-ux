@@ -1,0 +1,27 @@
+// Design tokens. Colors are PROVISIONAL until the Phase 1 recon samples the
+// site's light theme; every fg/bg pair is checked against WCAG AA at build time.
+@use "sass:list";
+@use "functions" as f;
+
+$space: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 6: 24px);
+$font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
+
+// name: (fg, bg, minimum ratio)
+$pairs: (
+  text:       (#1f2328, #ffffff, 4.5),
+  text-muted: (#57606a, #ffffff, 4.5),
+  link:       (#0a58ca, #ffffff, 4.5),
+);
+
+@each $name, $p in $pairs {
+  @include f.assert-contrast($name, list.nth($p, 1), list.nth($p, 2), list.nth($p, 3));
+}
+
+@mixin custom-properties {
+  @each $k, $v in $space { --ctux-space-#{$k}: #{$v}; }
+  @each $k, $v in $font-size { --ctux-fs-#{$k}: #{$v}; }
+  @each $name, $p in $pairs {
+    --ctux-#{$name}-fg: #{list.nth($p, 1)};
+    --ctux-#{$name}-bg: #{list.nth($p, 2)};
+  }
+}

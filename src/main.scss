@@ -1,0 +1,11 @@
+// Entry point. Every rule is scoped under html.ctux so the userscript
+// toggle (Alt+Shift+C) switches the whole style off for before/after shots.
+@use "sass:meta";
+@use "tokens";
+
+html.ctux {
+  @include tokens.custom-properties;
+  @include meta.load-css("contrast");
+  @include meta.load-css("layout");
+  @include meta.load-css("density");
+}

@@ -1,0 +1,31 @@
+// WCAG 2.2 relative luminance and contrast ratio, evaluated at compile time.
+@use "sass:color";
+@use "sass:math";
+
+@function _channel($c) {
+  $c: math.div($c, 255);
+  @if $c <= 0.04045 { @return math.div($c, 12.92); }
+  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
+}
+
+@function luminance($color) {
+  $r: _channel(color.channel($color, "red", $space: rgb));
+  $g: _channel(color.channel($color, "green", $space: rgb));
+  $b: _channel(color.channel($color, "blue", $space: rgb));
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+@function contrast($a, $b) {
+  $la: luminance($a);
+  $lb: luminance($b);
+  @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// Fails the build when a pair is below its threshold.
+// $min: 4.5 (body text), 3 (large text / non-text UI).
+@mixin assert-contrast($name, $fg, $bg, $min: 4.5) {
+  $ratio: contrast($fg, $bg);
+  @if $ratio < $min {
+    @error "Contrast '#{$name}': #{$fg} on #{$bg} = #{math.div(math.round($ratio * 100), 100)}:1 (< #{$min}:1)";
+  }
+}

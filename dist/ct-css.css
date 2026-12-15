@@ -1,0 +1,16 @@
+html.ct-css {
+  --ct-space-1: 4px;
+  --ct-space-2: 8px;
+  --ct-space-3: 12px;
+  --ct-space-4: 16px;
+  --ct-space-6: 24px;
+  --ct-fs-sm: 0.8125rem;
+  --ct-fs-md: 0.875rem;
+  --ct-fs-lg: 1rem;
+  --ct-text-fg: #1f2328;
+  --ct-text-bg: #ffffff;
+  --ct-text-muted-fg: #57606a;
+  --ct-text-muted-bg: #ffffff;
+  --ct-link-fg: #0a58ca;
+  --ct-link-bg: #ffffff;
+}
