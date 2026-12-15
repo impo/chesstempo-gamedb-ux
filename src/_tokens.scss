@@ -27,10 +27,16 @@ $pairs: (
   muted:        (#666666, $surface, 4.5),
   perf-good:    (#008000, $bg, 4.5), // the site's own explorer green
   perf-bad:     (#c62828, $bg, 4.5),
-  perf-bad-panel: (#c62828, $surface-container, 4.5), // move-list result
+  perf-bad-panel: (#c62828, $surface-container, 4.5), // move-list result, mistake (?)
+  // Move list (panel background): the site's comment green, good-move (!) mark.
+  perf-good-panel: (#008000, $surface-container, 4.5),
+  // Annotation severity reds: blunder (??) darkest, dubious (?!) orange-red.
+  nag-blunder:  (#a8071a, $surface-container, 4.5),
+  nag-dubious:  (#c2410c, $surface-container, 4.5),
   // Replaces --tertiary #448aff: white label on it, and it used as text.
   tertiary:     (#ffffff, #1a66d9, 4.5),
   tertiary-text: (#1a66d9, $bg, 4.5),
+  tertiary-text-panel: (#1a66d9, $surface-container, 4.5), // result note, PGN-viewer comments
   // Opening-explorer "draw" bar gradient; white labels sit on both stops.
   draw-start:   (#ffffff, #737373, 4.5),
   draw-end:     (#ffffff, #6f6f6f, 4.5),

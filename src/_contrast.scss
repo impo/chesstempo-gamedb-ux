@@ -40,6 +40,22 @@ body.ct-beer-theme.light .primary-text {
   color: var(--ctux-perf-bad-fg);
 }
 
+// Move-list text in the blue family: the note after the result (#47f, 3.5:1)
+// and PGN-viewer comments (#6ae, 2.2:1).
+:is(.ct-move-list-result-comment, .ct-pgn-viewer .ct-move-comment) {
+  color: var(--ctux-tertiary-text-fg);
+}
+
+// Annotation marks in annotated move lists (site: #4caf50 2.5:1, red 3.6:1,
+// #e55 3.1:1, #e99 2.0:1). Severity order kept: blunder darkest red, mistake
+// the shared bad red, dubious orange-red; the ! / ? symbols still distinguish them.
+.ct-move-list-annotated .ct-move {
+  &.ct-nag-good > .ct-move-notation .ct-move-move { color: var(--ctux-perf-good-fg); }
+  &.ct-nag-blunder > .ct-move-notation .ct-move-move { color: var(--ctux-nag-blunder-fg); }
+  &.ct-nag-mistake > .ct-move-notation .ct-move-move { color: var(--ctux-perf-bad-fg); }
+  &.ct-nag-questionable > .ct-move-notation .ct-move-move { color: var(--ctux-nag-dubious-fg); }
+}
+
 .ct-analysis-lines-out .ct-good-score {
   color: var(--ctux-perf-good-fg);
 }
