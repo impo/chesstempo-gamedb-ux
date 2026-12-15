@@ -101,6 +101,9 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
 }
+html.ctux .ct-gdb-toolbar {
+  margin-block-end: var(--ctux-space-2);
+}
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
