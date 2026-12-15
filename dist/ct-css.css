@@ -102,7 +102,7 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   margin-inline: auto;
 }
 html.ctux .ct-gdb-toolbar {
-  margin-block-end: var(--ctux-space-2);
+  margin-block-end: var(--ctux-space-3);
 }
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameview-container {
