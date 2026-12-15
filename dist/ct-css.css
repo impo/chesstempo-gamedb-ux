@@ -57,8 +57,8 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto auto;
-    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "gameslist      gameslist      gameslist";
+    grid-template-rows: auto auto auto auto auto auto 1fr auto;
+    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "openingname    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  ." "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
   html.ctux .ct-gdb-boardmovelist-panel {
@@ -72,6 +72,11 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   }
   html.ctux .ct-gdb-move-list {
     height: auto !important;
+    max-block-size: var(--ctux-movelist-max, none);
+  }
+  html.ctux .ct-gdb-move-list .ct-move-list-container {
+    block-size: auto !important;
+    min-block-size: 0;
   }
   html.ctux .ct-gdb-move-list > .ct-resize-handle-b {
     display: none;

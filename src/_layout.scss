@@ -4,6 +4,7 @@
 //   search + filters | board | moves
 //   opening + explorer | board | moves
 //   explorer           | board | engine
+//   explorer           | board | (spare height)
 //   games list (full container width)
 // Reuses the site's own named grid areas on .ct-gdb-gameview-container.
 // Proportional tracks only: the board column is `auto` so it follows the site's
@@ -22,7 +23,11 @@
     // min-content floor: if the board is resized very large, overflow scrolls
     // instead of the side panels collapsing under the board.
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto auto;
+    // The move list spans the search and opening rows plus its own auto row, so
+    // a longer list only grows that row (the search/opening rows are already at
+    // their content size). The board's spare height lands in the flexible row
+    // under the engine, so the engine follows the moves instead of the board's foot.
+    grid-template-rows: auto auto auto auto auto auto 1fr auto;
     grid-template-areas:
       "playersummary  playersummary  playersummary"
       "openingsummary openingsummary openingsummary"
@@ -30,6 +35,7 @@
       "openingname    boardmovelist  movelist"
       "opex           boardmovelist  movelist"
       "opex           boardmovelist  analysis"
+      "opex           boardmovelist  ."
       "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
@@ -51,10 +57,19 @@
     flex: 1 1 25%;
   }
 
-  // The move list carries its drag-handle height inline; fill the grid area instead.
-  // !important: overrides the inline style. Its handle no longer does anything, so hide it.
+  // The move list and its scroll container carry the drag handle's saved height
+  // inline; size to the moves instead, up to the room left beside the board
+  // (--ctux-movelist-max, measured by the userscript), then scroll.
+  // !important: overrides the inline styles. The handle no longer does anything,
+  // so hide it.
   .ct-gdb-move-list {
     height: auto !important;
+    max-block-size: var(--ctux-movelist-max, none);
+
+    .ct-move-list-container {
+      block-size: auto !important;
+      min-block-size: 0;
+    }
 
     > .ct-resize-handle-b {
       display: none;
