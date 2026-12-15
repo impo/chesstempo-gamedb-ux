@@ -122,6 +122,12 @@
 }
 
 .ct-gdb-opex {
+  // The site's drag handle for the explorer's height: hidden (a stray grip
+  // below the table). The explorer keeps its height.
+  > .ct-resize-handle-b {
+    display: none;
+  }
+
   // No side borders; a bottom rule matching the column headings' instead.
   caption {
     padding: 0;

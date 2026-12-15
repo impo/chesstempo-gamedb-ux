@@ -175,6 +175,9 @@ html.ctux .ct-gdb-toolbar {
 html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
   --ctux-opex-head: 1.125rem;
 }
+html.ctux .ct-gdb-opex > .ct-resize-handle-b {
+  display: none;
+}
 html.ctux .ct-gdb-opex caption {
   padding: 0;
   border-inline: 0;
