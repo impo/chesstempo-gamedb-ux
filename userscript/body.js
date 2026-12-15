@@ -64,6 +64,15 @@
     }
   });
 
+  // Games list opening/event/site: the site's hover popup shows on every entry.
+  // Mark entries that are actually cut off as the pointer enters, so the style
+  // can keep the popup for those only. Set before the hover paints, so no flash.
+  const clippable = ".ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site";
+  document.addEventListener("mouseover", (e) => {
+    const cell = e.target.closest?.(clippable);
+    if (cell) cell.toggleAttribute("data-ctux-clipped", cell.scrollWidth > cell.clientWidth);
+  });
+
   // Alt+Shift+C toggles the style for before/after comparison. The key is
   // consumed (capture phase, default prevented, propagation stopped, key-up
   // included) so neither the site's keyboard shortcuts nor the browser also act on it.

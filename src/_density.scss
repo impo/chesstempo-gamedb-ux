@@ -94,6 +94,14 @@
     a {
       display: inline;
     }
+
+    // The site pops every entry out on hover; keep that only for entries the
+    // userscript marked as cut off.
+    &:hover:not([data-ctux-clipped]) span {
+      background-color: transparent;
+      box-shadow: none;
+      color: inherit;
+    }
   }
 }
 
