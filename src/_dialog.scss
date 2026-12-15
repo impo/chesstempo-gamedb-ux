@@ -395,4 +395,79 @@ ct-dialog:has(preferences-panel) {
   text-field-with-button button {
     --_padding: 0 var(--ctux-space-3) !important;
   }
+
+  // Tab strip stays in view while a long tab (Playing) scrolls under it.
+  ct-tabs > .row {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3; // above floating field labels
+    background-color: var(--surface-container-high);
+  }
+
+  // Vertical rhythm. Fields and selects had 18px above and below (36px
+  // between rows, as inline-flex margins don't collapse); toggles 16px
+  // margins around a 45px box for a 36px switch (61px per row).
+  // !important: BeerCSS .margin helper is declared !important.
+  .ct-tab-panel :is(text-field, ct-select).margin {
+    margin-block: var(--ctux-space-2) !important;
+  }
+  ct-toggle {
+    margin-block: var(--ctux-space-2);
+
+    > .field {
+      block-size: auto;
+    }
+  }
+
+  // Switches on the panel edge, like the fields (were 23px in).
+  .ct-toggle-nav {
+    padding-inline: 0;
+
+    > .switch {
+      margin-inline-start: 0;
+    }
+  }
+
+  // Fieldsets (Playing): 18px padding plus 8px content inset; tighter, and
+  // their controls on the fieldset's own edge.
+  ct-group {
+    fieldset {
+      padding: var(--ctux-space-2) var(--ctux-space-4) var(--ctux-space-3);
+    }
+
+    .ct-form-group-content {
+      padding: 0;
+    }
+  }
+
+  // Slider heading on one line (wrapped in Engines' 250px slider).
+  .ct-slider-label {
+    white-space: nowrap;
+  }
+
+  // Hints beside a field (Current password, Coach names) touched it; the
+  // gap applies only on the same line (FIDE id's hint wraps below). My
+  // problems fields (help/clear icons) are left out: their pairs fill the row.
+  text-field:not(:has(.ct-text-field-comment-hint-area icon-button)) {
+    column-gap: var(--ctux-space-2);
+  }
+
+  // Hints under a field (FIDE id) on the field's edge (were 8px in).
+  .ct-form-comment {
+    padding-inline-start: 0;
+  }
+
+  // Side-by-side buttons (Coaches) were touching.
+  .ct-tab-panel > ct-button + ct-button {
+    margin-inline-start: var(--ctux-space-2);
+  }
+
+  // My problems: fields were 207px or 512px, so labels like "Very winning
+  // material level" ran past the field's notch and the rows (2, 3, 1, 1, 1
+  // fields) formed no columns. One width that fits the longest label: two
+  // columns where there is room.
+  // !important: BeerCSS .medium-width helper (on some of them) is !important.
+  .ct-tab-panel > text-field.margin:has(.ct-text-field-comment-hint-area icon-button) > .field {
+    inline-size: 22rem !important;
+  }
 }

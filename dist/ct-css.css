@@ -760,3 +760,45 @@ html.ctux ct-dialog:has(preferences-panel) .ct-checkbox-group-label {
 html.ctux ct-dialog:has(preferences-panel) text-field-with-button button {
   --_padding: 0 var(--ctux-space-3) !important;
 }
+html.ctux ct-dialog:has(preferences-panel) ct-tabs > .row {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background-color: var(--surface-container-high);
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel :is(text-field, ct-select).margin {
+  margin-block: var(--ctux-space-2) !important;
+}
+html.ctux ct-dialog:has(preferences-panel) ct-toggle {
+  margin-block: var(--ctux-space-2);
+}
+html.ctux ct-dialog:has(preferences-panel) ct-toggle > .field {
+  block-size: auto;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-toggle-nav {
+  padding-inline: 0;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-toggle-nav > .switch {
+  margin-inline-start: 0;
+}
+html.ctux ct-dialog:has(preferences-panel) ct-group fieldset {
+  padding: var(--ctux-space-2) var(--ctux-space-4) var(--ctux-space-3);
+}
+html.ctux ct-dialog:has(preferences-panel) ct-group .ct-form-group-content {
+  padding: 0;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-slider-label {
+  white-space: nowrap;
+}
+html.ctux ct-dialog:has(preferences-panel) text-field:not(:has(.ct-text-field-comment-hint-area icon-button)) {
+  column-gap: var(--ctux-space-2);
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-form-comment {
+  padding-inline-start: 0;
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > ct-button + ct-button {
+  margin-inline-start: var(--ctux-space-2);
+}
+html.ctux ct-dialog:has(preferences-panel) .ct-tab-panel > text-field.margin:has(.ct-text-field-comment-hint-area icon-button) > .field {
+  inline-size: 22rem !important;
+}
