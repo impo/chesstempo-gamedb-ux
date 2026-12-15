@@ -19,6 +19,14 @@ body.ct-beer-theme.light {
   color: var(--ctux-primary-text-fg);
 }
 
+// BeerCSS .primary-text paints --primary as text (1.8:1 or less): the header
+// wordmark, the account menu's username, sign-in/sign-up form labels and links,
+// the mobile drawer title, spinners. Light theme only, like the palette above.
+// !important: BeerCSS color helpers are declared !important.
+body.ct-beer-theme.light .primary-text {
+  color: var(--ctux-primary-text-fg) !important;
+}
+
 // .grey-text is a fixed BeerCSS color (#9e9e9e) used for the header streak icon.
 // !important: BeerCSS color helpers are declared !important.
 .ct-header .grey-text {

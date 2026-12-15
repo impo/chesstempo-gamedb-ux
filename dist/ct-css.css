@@ -10,6 +10,8 @@ html.ctux {
   --ctux-max-width: max(86vw, 120rem);
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
+  --ctux-primary-text-menu-fg: #995700;
+  --ctux-primary-text-menu-bg: #eee6de;
   --ctux-muted-fg: #666666;
   --ctux-muted-bg: #fff8f3;
   --ctux-perf-good-fg: #008000;
@@ -31,6 +33,9 @@ html.ctux body.ct-beer-theme.light {
 }
 html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
+}
+html.ctux body.ct-beer-theme.light .primary-text {
+  color: var(--ctux-primary-text-fg) !important;
 }
 html.ctux .ct-header .grey-text {
   color: var(--ctux-muted-fg) !important;
