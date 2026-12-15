@@ -195,3 +195,72 @@ ct-dialog game-search-form {
     }
   }
 }
+
+// Setup Board. The site caps the dialog at 425px and stacks everything under
+// a board that fills it: piece rows touching each other and the board, the
+// tool row, an always-present error line, and a FEN field too narrow to show
+// a FEN (559px of text in 307px).
+ct-dialog.ct-setup-board-dialog {
+  // White and black palettes apart, and apart from the board above.
+  .ct-setup-piece-selectors {
+    display: grid;
+    gap: var(--ctux-space-2);
+    padding-block-start: var(--ctux-space-3);
+  }
+
+  // The error line holds a non-breaking space while the position is legal;
+  // it takes room only when there is an error to show.
+  board-setup-panel.ct-fen-legal .ct-setup-illegal-board-error {
+    display: none;
+  }
+
+  // The FEN field spans the panel (site: 12px short of it).
+  // !important: BeerCSS .margin helper is declared !important.
+  .ct-board-setup-fen-field.margin {
+    display: block;
+    margin: var(--ctux-space-4) 0 0 !important;
+    padding-inline-end: 0;
+
+    > .field {
+      inline-size: 100%;
+    }
+  }
+
+  // Wide layout: palettes and tools beside the board, the FEN field below
+  // both, wide enough for the whole FEN. The board takes its size from its
+  // holder and redraws to fit.
+  @media (min-width: tokens.$three-col-min) {
+    max-inline-size: none; // site: 425px
+
+    .ct-board-setup-board-and-buttons-holder {
+      flex-direction: row; // site: column
+      align-items: stretch;
+      gap: var(--ctux-space-6);
+    }
+
+    .ct-board-holder {
+      flex: none;
+      inline-size: 24rem;
+    }
+
+    // The site's (empty, zero-height) board accessibility block is a sibling
+    // of the board; in a row it took the board's width as a gap. Out of the
+    // flow it stays in the document, unchanged for assistive technology.
+    .ct-board-accessibility {
+      position: absolute;
+    }
+
+    // Palettes at the top, tools level with the board's bottom edge; the
+    // column keeps its natural width, so palette rows don't wrap.
+    .ct-board-setup-pieceButtons {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ct-setup-piece-selectors {
+      padding-block-start: 0;
+    }
+  }
+}

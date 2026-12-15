@@ -637,3 +637,45 @@ html.ctux ct-dialog game-search-form .ct-egs-select.margin {
     align-items: center !important;
   }
 }
+html.ctux ct-dialog.ct-setup-board-dialog .ct-setup-piece-selectors {
+  display: grid;
+  gap: var(--ctux-space-2);
+  padding-block-start: var(--ctux-space-3);
+}
+html.ctux ct-dialog.ct-setup-board-dialog board-setup-panel.ct-fen-legal .ct-setup-illegal-board-error {
+  display: none;
+}
+html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin {
+  display: block;
+  margin: var(--ctux-space-4) 0 0 !important;
+  padding-inline-end: 0;
+}
+html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-fen-field.margin > .field {
+  inline-size: 100%;
+}
+@media (min-width: 75em) {
+  html.ctux ct-dialog.ct-setup-board-dialog {
+    max-inline-size: none;
+  }
+  html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-board-and-buttons-holder {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--ctux-space-6);
+  }
+  html.ctux ct-dialog.ct-setup-board-dialog .ct-board-holder {
+    flex: none;
+    inline-size: 24rem;
+  }
+  html.ctux ct-dialog.ct-setup-board-dialog .ct-board-accessibility {
+    position: absolute;
+  }
+  html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-pieceButtons {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  html.ctux ct-dialog.ct-setup-board-dialog .ct-setup-piece-selectors {
+    padding-block-start: 0;
+  }
+}
