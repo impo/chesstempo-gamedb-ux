@@ -1,16 +1,27 @@
-// Design tokens. Colors are PROVISIONAL until the Phase 1 recon samples the
-// site's light theme; every fg/bg pair is checked against WCAG AA at build time.
+// Design tokens. Every fg/bg pair is checked against WCAG at build time.
+// Backgrounds are the site's light theme: --background #fffaf5, --surface #fff8f3.
 @use "sass:list";
 @use "functions" as f;
 
 $space: (1: 4px, 2: 8px, 3: 12px, 4: 16px, 6: 24px);
 $font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
 
+$bg: #fffaf5;
+$surface: #fff8f3;
+
 // name: (fg, bg, minimum ratio)
 $pairs: (
-  text:       (#1f2328, #ffffff, 4.5),
-  text-muted: (#57606a, #ffffff, 4.5),
-  link:       (#0a58ca, #ffffff, 4.5),
+  // Brand orange (--primary #ffab40) is 1.82:1 as text; this is its AA shade.
+  primary-text: (#995700, $bg, 4.5),
+  // Replaces --secondary #757575 (4.38:1) and .grey-text #9e9e9e in the header.
+  muted:        (#666666, $surface, 4.5),
+  perf-bad:     (#c62828, $bg, 4.5),
+  // Replaces --tertiary #448aff: white label on it, and it used as text.
+  tertiary:     (#ffffff, #1a66d9, 4.5),
+  tertiary-text: (#1a66d9, $bg, 4.5),
+  // Opening-explorer "draw" bar gradient; white labels sit on both stops.
+  draw-start:   (#ffffff, #737373, 4.5),
+  draw-end:     (#ffffff, #6f6f6f, 4.5),
 );
 
 @each $name, $p in $pairs {

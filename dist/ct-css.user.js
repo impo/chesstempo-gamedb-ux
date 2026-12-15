@@ -5,13 +5,19 @@
 // @description  Contrast, centering and density improvements for chesstempo.com/game-database
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
-// @grant        GM_addStyle
+// @grant        none
 // ==/UserScript==
 
-const CT_CSS = "html.ctux {\n  --ctux-space-1: 4px;\n  --ctux-space-2: 8px;\n  --ctux-space-3: 12px;\n  --ctux-space-4: 16px;\n  --ctux-space-6: 24px;\n  --ctux-fs-sm: 0.8125rem;\n  --ctux-fs-md: 0.875rem;\n  --ctux-fs-lg: 1rem;\n  --ctux-text-fg: #1f2328;\n  --ctux-text-bg: #ffffff;\n  --ctux-text-muted-fg: #57606a;\n  --ctux-text-muted-bg: #ffffff;\n  --ctux-link-fg: #0a58ca;\n  --ctux-link-bg: #ffffff;\n}";
+const CT_CSS = "html.ctux {\n  --ctux-space-1: 4px;\n  --ctux-space-2: 8px;\n  --ctux-space-3: 12px;\n  --ctux-space-4: 16px;\n  --ctux-space-6: 24px;\n  --ctux-fs-sm: 0.8125rem;\n  --ctux-fs-md: 0.875rem;\n  --ctux-fs-lg: 1rem;\n  --ctux-primary-text-fg: #995700;\n  --ctux-primary-text-bg: #fffaf5;\n  --ctux-muted-fg: #666666;\n  --ctux-muted-bg: #fff8f3;\n  --ctux-perf-bad-fg: #c62828;\n  --ctux-perf-bad-bg: #fffaf5;\n  --ctux-tertiary-fg: #ffffff;\n  --ctux-tertiary-bg: #1a66d9;\n  --ctux-tertiary-text-fg: #1a66d9;\n  --ctux-tertiary-text-bg: #fffaf5;\n  --ctux-draw-start-fg: #ffffff;\n  --ctux-draw-start-bg: #737373;\n  --ctux-draw-end-fg: #ffffff;\n  --ctux-draw-end-bg: #6f6f6f;\n}\nhtml.ctux body.ct-beer-theme.light {\n  --secondary: var(--ctux-muted-fg);\n  --tertiary: var(--ctux-tertiary-bg);\n}\nhtml.ctux :is(.ct-gdb-gameslist a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {\n  color: var(--ctux-primary-text-fg);\n}\nhtml.ctux .ct-header .grey-text {\n  color: var(--ctux-muted-fg) !important;\n}\nhtml.ctux .ct-opex-table .ct-opex-bad-perf {\n  color: var(--ctux-perf-bad-fg);\n}\nhtml.ctux .ct-opex-bar [id^=grad-draw] stop:first-child {\n  stop-color: var(--ctux-draw-start-bg);\n}\nhtml.ctux .ct-opex-bar [id^=grad-draw] stop:last-child {\n  stop-color: var(--ctux-draw-end-bg);\n}";
 (() => {
   "use strict";
-  GM_addStyle(CT_CSS);
+  // ChessTempo's CSP blocks inline <style> (so GM_addStyle silently does nothing).
+  // Constructable stylesheets aren't subject to style-src, and adopted sheets
+  // cascade after every document stylesheet, so ours wins specificity ties.
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(CT_CSS);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+
   const root = document.documentElement;
   root.classList.add("ctux");
   // Alt+Shift+C toggles the style for before/after comparison.

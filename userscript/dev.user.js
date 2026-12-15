@@ -4,7 +4,7 @@
 // @version      0.0.0
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
-// @grant        GM_addStyle
+// @grant        none
 // @require      file:///C:/Users/gavin/src/ct-css/dist/ct-css.user.js
 // ==/UserScript==
 // Dev loader: re-reads the local build on every page load. Needs

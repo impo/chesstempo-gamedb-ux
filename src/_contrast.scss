@@ -1,1 +1,34 @@
-// Goal 1: WCAG AA color overrides. Filled in Phase 2.
+// Goal 1: WCAG AA. Fix at the site's theme variables first (BeerCSS / Material 3),
+// and target elements only where a variable is shared with fills that already pass.
+
+// --secondary and --tertiary fail everywhere they're used as text or under white text.
+// The site defines its palette at .ct-beer-theme.light; matching it also keeps these
+// light-theme values out of the dark theme.
+body.ct-beer-theme.light {
+  --secondary: var(--ctux-muted-fg);
+  --tertiary: var(--ctux-tertiary-bg);
+}
+
+// --primary passes as a button fill (dark label) but not as foreground,
+// so only its foreground uses are darkened: game links, focused field label, active tab.
+// The active tab's icon carries its own --primary color rule, hence the `> i`.
+:is(.ct-gdb-gameslist a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i) {
+  color: var(--ctux-primary-text-fg);
+}
+
+// .grey-text is a fixed BeerCSS color (#9e9e9e) used for the header streak icon.
+// !important: BeerCSS color helpers are declared !important.
+.ct-header .grey-text {
+  color: var(--ctux-muted-fg) !important;
+}
+
+.ct-opex-table .ct-opex-bad-perf {
+  color: var(--ctux-perf-bad-fg);
+}
+
+// Draw segment of the opening-explorer bars: SVG gradient stops set via attributes,
+// which any CSS stop-color overrides.
+.ct-opex-bar [id^="grad-draw"] stop {
+  &:first-child { stop-color: var(--ctux-draw-start-bg); }
+  &:last-child { stop-color: var(--ctux-draw-end-bg); }
+}

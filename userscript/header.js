@@ -5,5 +5,5 @@
 // @description  Contrast, centering and density improvements for chesstempo.com/game-database
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
-// @grant        GM_addStyle
+// @grant        none
 // ==/UserScript==

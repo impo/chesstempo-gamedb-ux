@@ -39,7 +39,8 @@ window.ctAudit = ({ content = [], rows = null } = {}) => {
   const seen = new Set();
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement;
-    if (!el || seen.has(el)) continue;
+    // SVG text (opex bars) and the board need manual checks: backgrounds aren't CSS there.
+    if (!el || seen.has(el) || el.closest("svg, chess-board")) continue;
     seen.add(el);
     const cs = getComputedStyle(el);
     const rect = el.getBoundingClientRect();
