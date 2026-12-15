@@ -198,3 +198,43 @@
     }
   }
 }
+
+// Player page Opening Stats tab: two lists of the player's most common
+// openings with explorer bars. The site gives each list a 40px heading and a
+// 300px+ bar, so long opening names wrap to two lines in one list but not the
+// other. Compact heading and rows; the name column takes the free space and
+// the bar is capped, so names stay on one line where there is room.
+player-opening-summary {
+  h3 {
+    font-size: var(--ctux-fs-lg);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-block-end: var(--ctux-space-1);
+  }
+
+  .ct-gdb-opening-summary-opening-out {
+    line-height: 1.35;
+    column-gap: var(--ctux-space-3);
+  }
+
+  .ct-gdb-opening-summary-name-total {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    column-gap: var(--ctux-space-2);
+  }
+
+  .ct-gdb-opening-summary-name {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .ct-gdb-opening-summary-total {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ct-gdb-opening-summary-bar {
+    flex: 0 1 24rem;
+    min-inline-size: 10rem;
+  }
+}

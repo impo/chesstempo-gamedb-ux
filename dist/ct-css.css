@@ -291,3 +291,30 @@ html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data-label {
     margin-inline-start: var(--ctux-space-4);
   }
 }
+html.ctux player-opening-summary h3 {
+  font-size: var(--ctux-fs-lg);
+  font-weight: 500;
+  line-height: 1.5;
+  margin-block-end: var(--ctux-space-1);
+}
+html.ctux player-opening-summary .ct-gdb-opening-summary-opening-out {
+  line-height: 1.35;
+  column-gap: var(--ctux-space-3);
+}
+html.ctux player-opening-summary .ct-gdb-opening-summary-name-total {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  column-gap: var(--ctux-space-2);
+}
+html.ctux player-opening-summary .ct-gdb-opening-summary-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+html.ctux player-opening-summary .ct-gdb-opening-summary-total {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+html.ctux player-opening-summary .ct-gdb-opening-summary-bar {
+  flex: 0 1 24rem;
+  min-inline-size: 10rem;
+}
