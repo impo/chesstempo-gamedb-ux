@@ -314,9 +314,15 @@ html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-e
   box-shadow: none;
   color: inherit;
 }
+html.ctux .ct-gdb-gameslist {
+  margin-block-end: var(--ctux-space-3);
+}
+html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
+  padding-block: var(--ctux-space-3);
+}
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameslist {
-    block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px));
+    block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px) - var(--ctux-space-3));
   }
   html.ctux .ct-gdb-gameslist tfoot {
     display: none;

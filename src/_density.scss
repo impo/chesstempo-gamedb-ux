@@ -140,12 +140,24 @@
   }
 }
 
+// Breathing room under the games list, and around the footer pagers of the
+// openings, players and CT players lists (flush against the last row and the
+// page bottom otherwise).
+.ct-gdb-gameslist {
+  margin-block-end: var(--ctux-space-3);
+}
+
+:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
+  padding-block: var(--ctux-space-3);
+}
+
 // Wide layout: the games list fills the rest of the viewport and scrolls
 // internally under a sticky header, so the board and panels stay in view.
 // --ctux-games-top is the list's page offset, kept current by the userscript.
 @media (min-width: tokens.$three-col-min) {
   .ct-gdb-gameslist {
-    block-size: max(15rem, calc(100dvh - var(--ctux-games-top, 0px)));
+    // Less its bottom margin, so the page itself still doesn't scroll.
+    block-size: max(15rem, calc(100dvh - var(--ctux-games-top, 0px) - var(--ctux-space-3)));
 
     // The sticky header already keeps the pager in view; the footer's copy of
     // it only took space.
