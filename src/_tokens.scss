@@ -16,6 +16,7 @@ $three-col-min: 75em;
 $bg: #fffaf5;
 $surface: #fff8f3;
 $surface-highest: #eee6de; // BeerCSS menus (account menu)
+$surface-container: #f9f1e9; // panels (move list)
 
 // name: (fg, bg, minimum ratio)
 $pairs: (
@@ -26,6 +27,7 @@ $pairs: (
   muted:        (#666666, $surface, 4.5),
   perf-good:    (#008000, $bg, 4.5), // the site's own explorer green
   perf-bad:     (#c62828, $bg, 4.5),
+  perf-bad-panel: (#c62828, $surface-container, 4.5), // move-list result
   // Replaces --tertiary #448aff: white label on it, and it used as text.
   tertiary:     (#ffffff, #1a66d9, 4.5),
   tertiary-text: (#1a66d9, $bg, 4.5),

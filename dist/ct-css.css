@@ -18,6 +18,8 @@ html.ctux {
   --ctux-perf-good-bg: #fffaf5;
   --ctux-perf-bad-fg: #c62828;
   --ctux-perf-bad-bg: #fffaf5;
+  --ctux-perf-bad-panel-fg: #c62828;
+  --ctux-perf-bad-panel-bg: #f9f1e9;
   --ctux-tertiary-fg: #ffffff;
   --ctux-tertiary-bg: #1a66d9;
   --ctux-tertiary-text-fg: #1a66d9;
@@ -40,7 +42,7 @@ html.ctux body.ct-beer-theme.light .primary-text {
 html.ctux .ct-header .grey-text {
   color: var(--ctux-muted-fg) !important;
 }
-html.ctux :is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score) {
+html.ctux :is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score, .ct-move-list-result-resultstring) {
   color: var(--ctux-perf-bad-fg);
 }
 html.ctux .ct-analysis-lines-out .ct-good-score {

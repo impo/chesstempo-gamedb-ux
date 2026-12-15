@@ -34,8 +34,9 @@ body.ct-beer-theme.light .primary-text {
 }
 
 // Good/bad colors share one pair across the explorer's performance column and
-// engine scores (site: #42bc5d at 2.4:1, #ff0001 at 3.9:1).
-:is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score) {
+// engine scores (site: #42bc5d at 2.4:1, #ff0001 at 3.9:1). The move list's
+// result string uses the same red.
+:is(.ct-opex-table .ct-opex-bad-perf, .ct-analysis-lines-out .ct-bad-score, .ct-move-list-result-resultstring) {
   color: var(--ctux-perf-bad-fg);
 }
 
