@@ -46,9 +46,13 @@
 }
 
 // The move list carries its drag-handle height inline; fill the grid area instead.
-// !important: overrides the inline style.
+// !important: overrides the inline style. Its handle no longer does anything, so hide it.
 .ct-gdb-move-list {
   height: auto !important;
+
+  > .ct-resize-handle-b {
+    display: none;
+  }
 }
 
 // Site default stretches this dialog edge to edge. Only the width is set here:

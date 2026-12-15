@@ -1,1 +1,37 @@
-// Goal 3: tighter, consistent spacing. Filled in Phase 4.
+// Goal 3: tighter, consistent spacing.
+
+// Control panels flanking the board: one smaller type size for every control,
+// so the side columns hold them on fewer lines at narrower widths.
+:is(.ct-gdb-quick-search, .ct-gdb-engine) {
+  font-size: var(--ctux-fs-sm);
+
+  :is(input, select, button) {
+    font-size: inherit;
+  }
+
+  // Select arrows are icon glyphs sized in rem; scale them with the text.
+  .field > i {
+    font-size: 1.25em;
+  }
+
+  // An empty field shows its label in place of a value at 1rem; match the text.
+  // (Floated labels keep the site's smaller size.)
+  .field.label > input:placeholder-shown:not(:focus) + label {
+    font-size: 1em;
+  }
+}
+
+// Quick-search filters share one line: no wrapped values (which also made them
+// taller than the search field), ellipsis instead, and a tighter arrow gutter.
+.ct-gdb-quick-search {
+  > ct-select {
+    // !important: BeerCSS .small-margin helper is declared !important.
+    margin-inline: var(--ctux-space-1) !important;
+  }
+
+  select {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-inline: 0.75em 2em;
+  }
+}

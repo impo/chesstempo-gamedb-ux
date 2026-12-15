@@ -65,6 +65,29 @@ html.ctux .ct-gdb-quick-search > ct-select {
 html.ctux .ct-gdb-move-list {
   height: auto !important;
 }
+html.ctux .ct-gdb-move-list > .ct-resize-handle-b {
+  display: none;
+}
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) {
+  font-size: var(--ctux-fs-sm);
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) :is(input, select, button) {
+  font-size: inherit;
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field > i {
+  font-size: 1.25em;
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field.label > input:placeholder-shown:not(:focus) + label {
+  font-size: 1em;
+}
+html.ctux .ct-gdb-quick-search > ct-select {
+  margin-inline: var(--ctux-space-1) !important;
+}
+html.ctux .ct-gdb-quick-search select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline: 0.75em 2em;
 }
