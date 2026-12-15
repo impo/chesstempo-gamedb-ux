@@ -40,6 +40,17 @@
     margin-inline-start: 3.2em;
   }
 
+  // Quick search sits in a narrow side column here. Basis percentages force the wrap:
+  // line 1 = search field + help + Advanced…, line 2 = the three filters sharing the width.
+  // (Narrower layouts give it a full-width row, where the site's own flex fits one line.)
+  .ct-gdb-quick-search-field {
+    flex: 1 1 60%;
+  }
+
+  .ct-gdb-quick-search > ct-select {
+    flex: 1 1 25%;
+  }
+
   // The move list carries its drag-handle height inline; fill the grid area instead.
   // !important: overrides the inline style. Its handle no longer does anything, so hide it.
   .ct-gdb-move-list {
@@ -49,17 +60,6 @@
       display: none;
     }
   }
-}
-
-// Quick search is a wrapping flex row. Basis percentages force the wrap point:
-// line 1 = search field + help + Advanced…, line 2 = the three filters sharing the width.
-.ct-gdb-quick-search-field {
-  flex: 1 1 60%;
-}
-
-.ct-gdb-quick-search > ct-select {
-  flex: 1 1 25%;
-  min-width: 0;
 }
 
 // Site default stretches this dialog edge to edge. Only the width is set here:

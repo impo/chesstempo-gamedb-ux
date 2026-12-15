@@ -9,9 +9,12 @@
     font-size: inherit;
   }
 
-  // Select arrows are icon glyphs sized in rem; scale them with the text.
+  // Select arrows are rem-sized icons in a 1.5rem box, 1rem from the edge; scale
+  // the glyph, box and offset with the text so the select's end padding can shrink.
   .field > i {
     font-size: 1.25em;
+    inline-size: 1.25em;
+    inset-inline-end: 0.5em;
   }
 
   // An empty field shows its label in place of a value at 1rem; match the text.
@@ -25,6 +28,7 @@
 // taller than the search field), ellipsis instead, and a tighter arrow gutter.
 .ct-gdb-quick-search {
   > ct-select {
+    min-width: 0;
     // !important: BeerCSS .small-margin helper is declared !important.
     margin-inline: var(--ctux-space-1) !important;
   }
@@ -32,6 +36,7 @@
   select {
     white-space: nowrap;
     text-overflow: ellipsis;
-    padding-inline: 0.75em 2em;
+    // End padding clears the arrow: 0.5em offset + 1.25em box (in its own font) ≈ 2.1em.
+    padding-inline: 0.75em 2.25em;
   }
 }

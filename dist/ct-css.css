@@ -56,19 +56,18 @@ html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
   html.ctux .ct-gdb-boardmovelist-panel {
     margin-inline-start: 3.2em;
   }
+  html.ctux .ct-gdb-quick-search-field {
+    flex: 1 1 60%;
+  }
+  html.ctux .ct-gdb-quick-search > ct-select {
+    flex: 1 1 25%;
+  }
   html.ctux .ct-gdb-move-list {
     height: auto !important;
   }
   html.ctux .ct-gdb-move-list > .ct-resize-handle-b {
     display: none;
   }
-}
-html.ctux .ct-gdb-quick-search-field {
-  flex: 1 1 60%;
-}
-html.ctux .ct-gdb-quick-search > ct-select {
-  flex: 1 1 25%;
-  min-width: 0;
 }
 html.ctux .ct-game-header-edit-dialog {
   inline-size: min(60rem, 90vw);
@@ -81,15 +80,18 @@ html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) :is(input, select, button) {
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field > i {
   font-size: 1.25em;
+  inline-size: 1.25em;
+  inset-inline-end: 0.5em;
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
 html.ctux .ct-gdb-quick-search > ct-select {
+  min-width: 0;
   margin-inline: var(--ctux-space-1) !important;
 }
 html.ctux .ct-gdb-quick-search select {
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding-inline: 0.75em 2em;
+  padding-inline: 0.75em 2.25em;
 }
