@@ -306,3 +306,45 @@ ct-dialog.ct-help-shortcuts-panel {
     }
   }
 }
+
+// Board details (the Setup Board gear). The side-to-move select is a bare
+// browser select in a stretching flex row, so it took the row's 81px height
+// (fields: 45px) with the browser's grey border. The fields had 18px margins
+// and 12px end padding each, spreading three short values over a 915px
+// dialog.
+.ct-setup-details-fields {
+  align-items: center;
+  gap: var(--ctux-space-4);
+  padding-block: var(--ctux-space-3);
+
+  // Stray line breaks between the fields and the select (no effect in a row
+  // but as gaps).
+  > br {
+    display: none;
+  }
+
+  // Move #, half-move # and the en passant square: short values.
+  // !important: BeerCSS .margin helper is declared !important.
+  > text-field.margin {
+    flex: none;
+    inline-size: 8rem;
+    margin: 0 !important;
+    padding-inline-end: 0;
+
+    > .field {
+      inline-size: 100%;
+    }
+  }
+
+  // Side to move: the fields' height, outline, corners and type; the
+  // browser keeps drawing the arrow.
+  > .ct-setup-to-move {
+    block-size: 2.5rem;
+    padding-inline: var(--ctux-space-3);
+    border: 1px solid var(--outline);
+    border-radius: 0.25rem;
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--ctux-fs-sm);
+  }
+}

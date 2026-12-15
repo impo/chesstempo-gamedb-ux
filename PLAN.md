@@ -66,6 +66,7 @@ Further review rounds (after Phase 4, before Phase 5):
 - **Games list settings dialog:** the same search form as Advanced Search's Game details, so it takes the same column grid (rules now scoped to `game-search-form`), with padding that matches Advanced Search's field insets (35px) and ends a 9px vertical scroll. Dialog fields no longer show a stray second top border at rest. Dialog titles at weight 500 (site: 300).
 - **Setup Board dialog:** stacked as the site has it, at a 26rem panel (site: 425px dialog, 391px board) so the spaced-out palette rows fit under the board; palettes and tools centered under the board, tools directly under the palettes; piece, castling and mode buttons separate (full borders, spaced, never squeezed) instead of overlapping strips; the FEN field spans the panel with room below (the body had clipped its bottom corners); the empty error line collapses while the position is legal. Every dialog opens vertically centered and stays centered as it resizes until dragged (Setup Board: site top 0 → centered).
 - **Keyboard Shortcuts dialog:** section headings 40.5px → 1rem at weight 500 (below the 24px title); shortcut rows, keys included, 18px → the small text size (dialog 508×988 → 427×797).
+- **Board details dialog** (Setup Board gear): the side-to-move select at the fields' 45px height (was stretched to 81px), outline, corners and type; fields 8rem wide on a gap instead of margins (dialog 915×234 → 663×224).
 
 Carried into Phase 5:
 - The PGN viewer's current move has no highlight.

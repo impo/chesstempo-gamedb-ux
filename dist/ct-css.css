@@ -707,3 +707,29 @@ html.ctux ct-dialog.ct-help-shortcuts-panel .ct-help-shortcut {
 html.ctux ct-dialog.ct-help-shortcuts-panel .ct-help-shortcut kbd {
   font-size: inherit;
 }
+html.ctux .ct-setup-details-fields {
+  align-items: center;
+  gap: var(--ctux-space-4);
+  padding-block: var(--ctux-space-3);
+}
+html.ctux .ct-setup-details-fields > br {
+  display: none;
+}
+html.ctux .ct-setup-details-fields > text-field.margin {
+  flex: none;
+  inline-size: 8rem;
+  margin: 0 !important;
+  padding-inline-end: 0;
+}
+html.ctux .ct-setup-details-fields > text-field.margin > .field {
+  inline-size: 100%;
+}
+html.ctux .ct-setup-details-fields > .ct-setup-to-move {
+  block-size: 2.5rem;
+  padding-inline: var(--ctux-space-3);
+  border: 1px solid var(--outline);
+  border-radius: 0.25rem;
+  background-color: transparent;
+  color: inherit;
+  font-size: var(--ctux-fs-sm);
+}
