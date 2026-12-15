@@ -80,3 +80,12 @@ body.ct-beer-theme.light .primary-text {
   &:first-child { stop-color: var(--ctux-draw-start-bg); }
   &:last-child { stop-color: var(--ctux-draw-end-bg); }
 }
+
+// Player summary win/loss/draw percentages (site: #4caf50 2.7:1, #f44336
+// 3.6:1, #bb8c00 3.0:1) in the shared good/bad colors and a dark amber.
+// !important: BeerCSS .green-text/.red-text helpers are declared !important.
+.ct-gdb-player-summary-panel {
+  .green-text { color: var(--ctux-perf-good-fg) !important; }
+  .red-text { color: var(--ctux-perf-bad-fg) !important; }
+  .draw-text { color: var(--ctux-draw-text-fg); }
+}

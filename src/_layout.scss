@@ -11,7 +11,9 @@
 // board-resize handle, and the flanking panels share the rest equally.
 @use "tokens";
 
-:is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
+// The player/opening summary panels sit between the toolbar and the grid on
+// player and opening pages; keep them in the same centered column.
+:is(.ct-gdb-toolbar, .ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel, .ct-gdb-gameview-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
 }

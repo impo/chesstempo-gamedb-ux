@@ -26,6 +26,8 @@ html.ctux {
   --ctux-nag-blunder-bg: #f9f1e9;
   --ctux-nag-dubious-fg: #c2410c;
   --ctux-nag-dubious-bg: #f9f1e9;
+  --ctux-draw-text-fg: #7a5c00;
+  --ctux-draw-text-bg: #fffaf5;
   --ctux-nag-only-fg: #666600;
   --ctux-nag-only-bg: #f9f1e9;
   --ctux-tertiary-fg: #ffffff;
@@ -97,7 +99,16 @@ html.ctux .ct-opex-bar [id^=grad-draw] stop:first-child {
 html.ctux .ct-opex-bar [id^=grad-draw] stop:last-child {
   stop-color: var(--ctux-draw-end-bg);
 }
-html.ctux :is(.ct-gdb-toolbar, .ct-gdb-gameview-container) {
+html.ctux .ct-gdb-player-summary-panel .green-text {
+  color: var(--ctux-perf-good-fg) !important;
+}
+html.ctux .ct-gdb-player-summary-panel .red-text {
+  color: var(--ctux-perf-bad-fg) !important;
+}
+html.ctux .ct-gdb-player-summary-panel .draw-text {
+  color: var(--ctux-draw-text-fg);
+}
+html.ctux :is(.ct-gdb-toolbar, .ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel, .ct-gdb-gameview-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
 }
@@ -215,5 +226,51 @@ html.ctux .ct-gdb-gameslist tbody td {
   }
   html.ctux .ct-gdb-gameslist thead > tr > * {
     background: var(--background);
+  }
+}
+html.ctux .ct-gdb-player-summary-panel .ct-tab-panel {
+  padding: var(--ctux-space-2) var(--ctux-space-3) !important;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-name-header {
+  font-size: 1.75rem;
+  margin: 0;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-image-and-bio {
+  align-items: start;
+  gap: var(--ctux-space-4);
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-image-holder {
+  margin: 0;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-image-holder img {
+  block-size: 9rem;
+  inline-size: auto;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data {
+  margin: 0;
+  flex: 1 1 auto;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tbody {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--ctux-space-4);
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tr {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td {
+  padding-block: var(--ctux-space-1);
+}
+html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data-label {
+  white-space: nowrap;
+  width: auto;
+}
+@media (min-width: 75em) {
+  html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tbody {
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
   }
 }

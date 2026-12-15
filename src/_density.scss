@@ -98,3 +98,69 @@
     }
   }
 }
+
+// Player page summary (Player Info tab): the bio table was stretched to the
+// 391px photo's height, spreading its rows apart. Smaller photo, compact
+// heading and padding, and the bio laid out as label/value pairs on a grid.
+.ct-gdb-player-summary-panel {
+  .ct-tab-panel {
+    // !important: BeerCSS .padding helper is declared !important.
+    padding: var(--ctux-space-2) var(--ctux-space-3) !important;
+  }
+
+  .ct-player-info-name-header {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+
+  .ct-player-image-and-bio {
+    align-items: start;
+    gap: var(--ctux-space-4);
+  }
+
+  .ct-player-image-holder {
+    margin: 0;
+
+    img {
+      block-size: 9rem;
+      inline-size: auto;
+    }
+  }
+
+  .ct-player-info-panel-bio-data {
+    margin: 0;
+    flex: 1 1 auto;
+
+    tbody {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: var(--ctux-space-4);
+    }
+
+    // Each row keeps its label/value pair on the shared columns.
+    tr {
+      display: grid;
+      grid-column: span 2;
+      grid-template-columns: subgrid;
+    }
+
+    td {
+      padding-block: var(--ctux-space-1);
+    }
+  }
+
+  .ct-player-info-panel-bio-data-label {
+    white-space: nowrap;
+    width: auto;
+  }
+}
+
+// Wide layout: two pair columns filled top to bottom, so the results lines
+// stay together on the left and ratings/IDs sit on the right.
+@media (min-width: tokens.$three-col-min) {
+  .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tbody {
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+}
