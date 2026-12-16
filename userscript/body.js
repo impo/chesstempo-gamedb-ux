@@ -13,6 +13,8 @@
   // custom properties on <html>:
   // --ctux-games-top: the games list's page offset (it fills the viewport below).
   // --ctux-movelist-max: room beside the board for the move list, after the engine.
+  // --ctux-tabs-max: half that room, the most the tabs panel below the moves
+  // (engine, related openings...) may take, so the move list keeps the rest.
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
     if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
@@ -31,9 +33,11 @@
       const boardBottom = Math.max(
         ...[...board.children].map((child) => child.getBoundingClientRect().bottom),
       );
+      const room = boardBottom - moves.getBoundingClientRect().top;
+      setVar("--ctux-tabs-max", room / 2);
       setVar(
         "--ctux-movelist-max",
-        boardBottom - moves.getBoundingClientRect().top - engine.getBoundingClientRect().height,
+        room - engine.getBoundingClientRect().height,
       );
       // The board and engine can resize without changing the body's size.
       for (const el of [board, board.querySelector(".ct-gdb-main-board"), engine]) {

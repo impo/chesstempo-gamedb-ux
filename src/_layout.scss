@@ -108,6 +108,28 @@
       display: none;
     }
   }
+
+  // The tabs panel below the moves grew with its content: Related Openings
+  // lists dozens of lines, which left the move list no room at all (0px).
+  // Capped at half the room beside the board (--ctux-tabs-max, measured by
+  // the userscript); the active tab scrolls inside it.
+  .ct-gdb-analysis-tabs {
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--ctux-tabs-max, none);
+
+    > ct-tabs {
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 auto;
+      min-block-size: 0;
+
+      > .ct-tab-panel.active {
+        min-block-size: 0;
+        overflow-y: auto;
+      }
+    }
+  }
 }
 
 // Opening name: overlay it on the explorer's caption row, beside the filter

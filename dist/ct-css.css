@@ -176,6 +176,21 @@ html.ctux .ct-gdb-toolbar {
   html.ctux .ct-gdb-move-list > .ct-resize-handle-b {
     display: none;
   }
+  html.ctux .ct-gdb-analysis-tabs {
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--ctux-tabs-max, none);
+  }
+  html.ctux .ct-gdb-analysis-tabs > ct-tabs {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-block-size: 0;
+  }
+  html.ctux .ct-gdb-analysis-tabs > ct-tabs > .ct-tab-panel.active {
+    min-block-size: 0;
+    overflow-y: auto;
+  }
 }
 html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
   --ctux-opex-head: 1.125rem;
