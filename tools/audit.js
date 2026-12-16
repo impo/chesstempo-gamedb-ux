@@ -21,9 +21,13 @@ window.ctAudit = ({ content = [], rows = null } = {}) => {
     a: 1,
   });
   // Effective background: composite translucent ancestors down to white.
+  // An inline ancestor split around a block child (the move list's current
+  // move around its move number) has no area and paints nothing behind it.
+  const paints = (n) => getComputedStyle(n).display !== "inline" || [...n.getClientRects()].some((r) => r.width && r.height);
   const bgOf = (el) => {
     const layers = [];
     for (let n = el; n; n = n.parentElement) {
+      if (n !== el && !paints(n)) continue;
       const c = parse(getComputedStyle(n).backgroundColor);
       if (c && c.a > 0) { layers.push(c); if (c.a === 1) break; }
     }

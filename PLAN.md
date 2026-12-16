@@ -49,7 +49,7 @@ build.mjs            # sass compile → dist/ct-css.css and dist/ct-css.user.js
 | 2 | Contrast | Done | 414 failing elements → 0 (wordmark fixed later via `.primary-text`) |
 | 3 | Centering | Done | Board center offset −978px → −4px at 2560; three columns from 75em |
 | 4 | Density | Done | Games visible at 2560×1271: 1 → 12, scrolling under a sticky header; stable engine panel |
-| 5 | Consistency pass | Next | Merge duplicate selectors, check hover/focus/active states and visible focus rings, final review, tag v1 |
+| 5 | Consistency pass | Review | Duplicates merged (declarations unchanged); focus visible on every tab stop, rings at 3:1; contrast audit 0 failures on all views; v1 tag awaits sign-off |
 
 Follow-ups after Phase 4 review: square games-list cells, engine lines no longer resize columns or the panel, engine text at regular weight with AA score and game-match colors, plain mode-switcher background, move list sized to its content (since replaced by the fixed 60/40 split with the tabs panel, below).
 
@@ -76,9 +76,15 @@ Further review rounds (after Phase 4, before Phase 5):
 - **Move list and tabs panel** (engine, Related Openings…): one grid area beside the board, split 60/40 by CSS: the move list the top 60%, the tabs panel the bottom 40%, each with `contain: size` so only the board sets the height, each scrolling inside. Neither changes height as moves are played, engine lines are added or tabs are switched (72-move game at 2560: 375 / 250px idle, with 8 engine lines and on Related Openings). History: Related Openings had grown the panel past the board and squeezed the move list to 0px; later a measured cap (half the room, or the engine tab's full height) let more engine lines grow the panel upward over the moves, and the site's fixed 200px Related Openings stopped short of the games list. Related Openings now takes its natural height and the panel scrolls it. Related Openings' hover board (absolute in its cell, so the scrolling panel clipped it) is now fixed and anchor-positioned to its cell (`anchor-scope` per cell) at the site's -160 / -40px offsets; it draws over the panel edge and the games list. Unwrapped engine lines scroll sideways together under one thin, always-shown scrollbar (they ended in an ellipsis), keeping their position as the engine updates. At narrower windows (1284px) the engine's controls wrapped to two rows, hiding its lines below a scroll. Engine controls on one row from there down: icons at 1.125rem (27 → 20px) in icon-wide 2rem boxes, # Lines at 4rem, and the engine select shrinks (with an ellipsis, down to an 8rem engine group) before wrapping; at 1284px the running engine tab needs 189px instead of 258px.
 - **Mode switchers** pinned to the content's left edge (toolbar a flex row spanning the content: switchers and an empty ::after share the spare width, so each mode's actions stay centered); `scrollbar-gutter: stable` on the root, since the list modes scroll the page and the database view doesn't (a 7px shift). DB icon 784px in database mode and ~1145px in CT players before; 180px in all four modes after.
 
-Carried into Phase 5:
-- The PGN viewer's current move has no highlight.
-- Re-check focus visibility where controls were hidden or overlaid: the user-page format names, the hidden "Rows" label, the opening name over the explorer heading.
+Carried into Phase 5 (done):
+- The PGN viewer's current move: its 3px double #f90 ring (two 1px lines, 2:1) is a solid 2px ring in the focus color. Not seen live (no PGN viewer on the DB pages); checked against the site's rule.
+- Focus where controls were hidden or overlaid: the user-page time controls outline (and now underline) on their invisible button's focus; the "Rows" select shows its focused border; the opening name's ring was clipped by its panel's overflow, now `overflow: clip` with a margin.
+
+Phase 5:
+- **Duplicates:** the quick search field, games list frame and game header details each in one block; the three list-view containers named once (`tokens.$list-containers`). Compiled output has the same 621 declarations on the same selectors.
+- **Links:** one rule for the DB view's links (games list, game header, opening name, explorer, the three list views, Opening Stats, the user page's username and time controls): no underline at rest, underlined on hover and keyboard focus. Opening Stats' opening links colored like the rest, with the preview board only over the link, centered above it.
+- **Focus:** BeerCSS draws every focus ring and focused field border in --primary (#ffab40, 1.8:1). All now dark orange (`focus` pairs, 3:1 on the page, panels and dialogs), keeping each ring's width and offset; invalid fields keep their error color. The current mode switcher already wore a ring (--tertiary), so focus changed nothing on it: it keeps that ring and gets a second, outside it. The site's stray green border on the current CT players switcher is gone. A Tab pass over the game page (100 stops) found a visible change at every stop.
+- **Audit:** `tools/audit.js` no longer counts the background of an inline ancestor with no area (the move list's current move, split around its move number). With the style on: 0 failing text elements on the DB view, a loaded game, the openings, players and CT players views, and a user page's Player Info and Opening Stats (26 to 436 with it off).
 
 ## Visual comparison loop (per change)
 1. Claude in Chrome opens the page in a new tab. Window size is whatever the user has set; a maximized window can't be resized by the tools.
