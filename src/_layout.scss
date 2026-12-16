@@ -341,18 +341,11 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
     text-overflow: ellipsis;
   }
 
-  // inline-flex is atomic and would clip without an ellipsis.
-  // No underline at rest: the name stands alone as the explorer's heading, so
-  // it reads as a heading rather than a link in running text (its color still
-  // marks it). The underline returns on hover and keyboard focus.
+  // inline-flex is atomic and would clip without an ellipsis. No underline at
+  // rest, like the other panel links (_contrast.scss).
   a {
     display: inline;
     pointer-events: auto;
-    text-decoration: none;
-
-    &:is(:hover, :focus-visible) {
-      text-decoration: underline;
-    }
   }
 }
 

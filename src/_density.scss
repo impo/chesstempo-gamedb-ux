@@ -631,12 +631,12 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     --_round: 0;
 
     // Problem numbers: inline so the ellipsis can fall mid-number (the
-    // site's inline-flex hides a cut-off one whole). Colored and underlined
-    // like the player links above.
+    // site's inline-flex hides a cut-off one whole). Colored like the player
+    // links above, and like them underlined only on hover and focus
+    // (_contrast.scss).
     a {
       display: inline;
       color: var(--ctux-primary-text-header-fg);
-      text-decoration: underline;
     }
     opacity: 0;
     transform: translateY(0.5rem);

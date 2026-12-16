@@ -26,6 +26,22 @@ body.ct-beer-theme.light {
   color: var(--ctux-primary-text-fg);
 }
 
+// No underline at rest on links in the DB view's panels: the games list, the
+// game header (player names, Problems links), the opening name and the
+// explorer (candidate moves, single-game links). Each stands alone in its
+// cell or line rather than in running text, and its color, distinct from the
+// text around it, marks it. The underline returns on hover and keyboard focus.
+// Weight (0,3,1) with the scope ties the site's explorer rule, the heaviest
+// of its three (`.ct-opening-explorer .ct-opex-table table .ct-opex-cand-move`),
+// and ties go to us (the injected sheet cascades last).
+:is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex) :is(a, .ct-opex-cand-move) {
+  text-decoration: none;
+
+  &:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+}
+
 // BeerCSS .primary-text paints --primary as text (1.8:1 or less): the header
 // wordmark, the account menu's username, sign-in/sign-up form labels and links,
 // the mobile drawer title, spinners. Light theme only, like the palette above.

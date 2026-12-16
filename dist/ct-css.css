@@ -61,6 +61,12 @@ html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-
 html.ctux .ct-opex-table table .ct-opex-cand-current-move {
   color: var(--ctux-primary-text-fg);
 }
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex) :is(a, .ct-opex-cand-move) {
+  text-decoration: none;
+}
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
 html.ctux body.ct-beer-theme.light .primary-text {
   color: var(--ctux-primary-text-fg) !important;
 }
@@ -321,10 +327,6 @@ html.ctux .ct-gdb-opening-name-panel .ct-gdb-opening-name {
 html.ctux .ct-gdb-opening-name-panel a {
   display: inline;
   pointer-events: auto;
-  text-decoration: none;
-}
-html.ctux .ct-gdb-opening-name-panel a:is(:hover, :focus-visible) {
-  text-decoration: underline;
 }
 html.ctux .ct-opex-white-draw-black svg {
   shape-rendering: auto;
@@ -751,7 +753,6 @@ html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-sit
 html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year a {
   display: inline;
   color: var(--ctux-primary-text-header-fg);
-  text-decoration: underline;
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year {
   opacity: 0;
