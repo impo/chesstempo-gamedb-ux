@@ -16,6 +16,12 @@ html.ctux {
   --ctux-primary-text-bg: #fffaf5;
   --ctux-brand-fg: #422d00;
   --ctux-brand-bg: #ffab40;
+  --ctux-switch-thumb-fg: #995700;
+  --ctux-switch-thumb-bg: #ffffff;
+  --ctux-switch-track-fg: #ffffff;
+  --ctux-switch-track-bg: #995700;
+  --ctux-switch-track-dialog-fg: #995700;
+  --ctux-switch-track-dialog-bg: #f3ebe3;
   --ctux-primary-text-menu-fg: #995700;
   --ctux-primary-text-menu-bg: #eee6de;
   --ctux-muted-fg: #666666;
@@ -72,6 +78,9 @@ nav.primary > button,
 .ct-tree-selected,
 .ct-candidate-moves-current) {
   --primary: var(--ctux-brand-bg);
+}
+html.ctux .switch > input:checked + span::before {
+  background-color: var(--ctux-switch-thumb-bg);
 }
 html.ctux :focus-visible {
   outline-color: var(--ctux-focus-fg);

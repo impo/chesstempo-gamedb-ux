@@ -33,6 +33,14 @@ body.ct-beer-theme.light :is(
   --primary: var(--ctux-brand-bg);
 }
 
+// Checked switches: BeerCSS fills the thumb with --on-primary (#422d00) and
+// draws its check in --primary, both on a --primary track: dark on dark once
+// --primary is (about 2:1). The thumb turns white; the check and the track
+// keep the dark orange.
+.switch > input:checked + span::before {
+  background-color: var(--ctux-switch-thumb-bg);
+}
+
 // Those fills' focus rings (BeerCSS: --primary) stay dark.
 :focus-visible {
   outline-color: var(--ctux-focus-fg);
