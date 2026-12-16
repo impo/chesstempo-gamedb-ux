@@ -328,11 +328,14 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
   margin-inline: 4px calc(var(--ctux-opex-head) + var(--ctux-space-2));
   pointer-events: none;
 
+  // clip with a margin rather than hidden: hidden cut off the link's focus
+  // ring (2px at a 4px offset); the ellipsis still ends the text at the edge.
   .ct-gdb-opening-name {
     font-size: var(--ctux-fs-md);
     line-height: var(--ctux-opex-head);
     white-space: nowrap;
-    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: var(--ctux-space-2);
     text-overflow: ellipsis;
   }
 

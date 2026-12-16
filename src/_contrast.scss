@@ -29,6 +29,53 @@ body.ct-beer-theme.light {
   color: var(--ctux-primary-text-fg);
 }
 
+// Focus: BeerCSS draws every keyboard focus ring (buttons, links, chips, tabs,
+// list items, switches, checkboxes, radios, slider thumbs) and focused field
+// borders in --primary, #ffab40 at 1.8:1, below the 3:1 non-text minimum, so
+// focus was hard to find. One dark orange for all of them; outline-color only,
+// so each keeps the site's width and offset, and elements without an outline
+// stay without one. Invalid fields keep their error color.
+:focus-visible,
+:is(.switch, .checkbox, .radio) > :focus-visible + span::before,
+:is(.switch, .checkbox, .radio) > :focus-visible + span::after,
+.slider > input:focus-visible::-webkit-slider-thumb {
+  outline-color: var(--ctux-focus-fg);
+}
+
+.field.border:not(.invalid) > :is(input, textarea, select):focus {
+  border-color: var(--ctux-focus-fg);
+}
+
+// Labeled fields: the label draws the top border's segment after its text.
+.field.label.border:not(.fill, .invalid) > :focus + label::after {
+  border-block-start-color: var(--ctux-focus-fg);
+}
+
+.field:not(.border, [class*="round"], .invalid) > :is(input, textarea, select):focus {
+  border-block-end-color: var(--ctux-focus-fg);
+}
+
+// The current mode's switcher already wears a ring (the site's --tertiary
+// outline), so focus changed nothing on it. Focused, it keeps that ring and
+// gets a second one outside it: a page-colored gap, then the focus color.
+:is(
+  .ct-gdb-view-game-database .ct-gdb-db-view-button,
+  .ct-gdb-view-openings .ct-gdb-openings-view-button,
+  .ct-gdb-view-players .ct-gdb-players-view-button,
+  .ct-gdb-view-ctplayers .ct-gdb-ct-players-view-button
+) button:focus-visible {
+  outline-color: var(--tertiary);
+  box-shadow:
+    0 0 0 0.4rem var(--background),
+    0 0 0 0.525rem var(--ctux-focus-fg);
+}
+
+// The site's rule for the current CT players switcher also adds a green 1px
+// border (the other three modes have none).
+.ct-gdb-view-ctplayers .ct-gdb-ct-players-view-button button {
+  border: 0;
+}
+
 // No underline at rest on links in the DB view's panels: the games list, the
 // game header (player names, Problems links), the opening name, the
 // explorer (candidate moves, single-game links), the openings, players
@@ -60,6 +107,13 @@ body.ct-beer-theme.light .primary-text {
 // !important: BeerCSS color helpers are declared !important.
 .ct-header .grey-text {
   color: var(--ctux-muted-fg) !important;
+}
+
+// PGN viewer (indented move list): the current move keeps the text's colors
+// and is marked only by a 3px double ring, two 1px lines in #f90 (2:1 on the
+// panel), so it barely showed. Now one solid 2px ring in the focus color.
+.ct-pgn-viewer .ct-move-list-style-indented .ct-move .ct-current-move {
+  outline: 2px solid var(--ctux-focus-panel-fg);
 }
 
 // Good/bad colors share one pair across the explorer's performance column and

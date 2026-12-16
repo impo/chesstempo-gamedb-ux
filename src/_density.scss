@@ -545,8 +545,9 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
   }
 
   // Colored like a link, and like the other panel links (_contrast.scss)
-  // underlined only on hover, which lands on the invisible button over it.
-  &:has(button:hover) .ct-player-info-panel-rating-type-name {
+  // underlined only on hover and keyboard focus, both of which land on the
+  // invisible button over it.
+  &:has(button:is(:hover, :focus-visible)) .ct-player-info-panel-rating-type-name {
     text-decoration: underline;
   }
 
