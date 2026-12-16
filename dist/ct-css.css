@@ -145,9 +145,7 @@ html.ctux :is(.ct-gdb-toolbar,
 .ct-gdb-player-summary-panel,
 .ct-gdb-opening-summary-panel,
 .ct-gdb-gameview-container,
-.ct-gdb-openingslist-container,
-.ct-gdb-playerslist-container,
-.ct-gdb-ctplayerslist-container) {
+.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
 }
@@ -197,12 +195,10 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   }
   html.ctux .ct-gdb-quick-search-field {
     flex: 1 1 60%;
+    margin-inline-start: var(--ctux-space-1) !important;
   }
   html.ctux .ct-gdb-quick-search > ct-select {
     flex: 1 1 25%;
-  }
-  html.ctux .ct-gdb-quick-search-field {
-    margin-inline-start: var(--ctux-space-1) !important;
   }
   html.ctux .ct-gdb-quick-search > ct-button:has(+ ct-select) {
     margin-inline-end: var(--ctux-space-1);
@@ -466,6 +462,19 @@ html.ctux .ct-datatable-pagination-row > td {
 html.ctux .ct-datatable-pagination-row button {
   --_size: 2rem;
 }
+html.ctux .ct-gdb-gameslist {
+  margin-block-end: var(--ctux-space-3);
+  border: 1px solid var(--outline-variant);
+}
+html.ctux .ct-gdb-gameslist table.ct-data-table {
+  border: 0;
+}
+html.ctux .ct-gdb-gameslist .ct-datatable-pagination-row > td {
+  border-block-start: 0;
+}
+html.ctux .ct-gdb-gameslist tbody > tr:last-child > td {
+  border-block-end: 0;
+}
 html.ctux .ct-gdb-gameslist th {
   block-size: auto;
   padding-block: var(--ctux-space-1);
@@ -494,19 +503,6 @@ html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-e
   background-color: transparent;
   box-shadow: none;
   color: inherit;
-}
-html.ctux .ct-gdb-gameslist {
-  margin-block-end: var(--ctux-space-3);
-  border: 1px solid var(--outline-variant);
-}
-html.ctux .ct-gdb-gameslist table.ct-data-table {
-  border: 0;
-}
-html.ctux .ct-gdb-gameslist .ct-datatable-pagination-row > td {
-  border-block-start: 0;
-}
-html.ctux .ct-gdb-gameslist tbody > tr:last-child > td {
-  border-block-end: 0;
 }
 html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
   padding-block: var(--ctux-space-3);
@@ -753,15 +749,13 @@ html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-sit
   overflow: hidden;
   text-overflow: ellipsis;
   --_round: 0;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year a {
   display: inline;
   color: var(--ctux-primary-text-header-fg);
-}
-html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year {
-  opacity: 0;
-  transform: translateY(0.5rem);
-  pointer-events: none;
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact:is([data-ctux-details], :has(.ct-game-header-event-site-round-eco-year :focus-visible)):not(:has(.ct-game-header-players-and-result :focus-visible)) > .ct-game-header-players-and-result {
   opacity: 0;

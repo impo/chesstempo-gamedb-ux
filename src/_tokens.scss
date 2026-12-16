@@ -24,6 +24,8 @@ $games-min: 24rem;
 // The openings, players and CT players search forms. Each list view shows one
 // above its table, and its filter dialog reuses it (same classes).
 $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline";
+// The openings, players and CT players views' outer containers.
+$list-containers: ".ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container";
 
 $bg: #fffaf5;
 $surface: #fff8f3;

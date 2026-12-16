@@ -181,6 +181,28 @@ body.ct-body {
 // Games list: shorter header and smaller action icons (27px glyphs set the row
 // height), so more games fit in the same space.
 .ct-gdb-gameslist {
+  // Breathing room under the list.
+  margin-block-end: var(--ctux-space-3);
+  // A frame around the list (its scroll box in the wide layout), in the
+  // theme's container outline. The table's own faint side and bottom borders
+  // (rgba(0, 0, 0, 0.12)) would double it at the sides, and its bottom one
+  // only showed once scrolled to the end.
+  border: 1px solid var(--outline-variant);
+
+  table.ct-data-table {
+    border: 0;
+  }
+
+  // The frame's edges already rule the pager row's top and the last entry's
+  // bottom; their own rules doubled it (the last one once scrolled to the end).
+  .ct-datatable-pagination-row > td {
+    border-block-start: 0;
+  }
+
+  tbody > tr:last-child > td {
+    border-block-end: 0;
+  }
+
   th {
     block-size: auto;
     padding-block: var(--ctux-space-1);
@@ -233,33 +255,9 @@ body.ct-body {
   }
 }
 
-// Breathing room under the games list, and around the footer pagers of the
-// openings, players and CT players lists (flush against the last row and the
-// page bottom otherwise).
-.ct-gdb-gameslist {
-  margin-block-end: var(--ctux-space-3);
-  // A frame around the list (its scroll box in the wide layout), in the
-  // theme's container outline. The table's own faint side and bottom borders
-  // (rgba(0, 0, 0, 0.12)) would double it at the sides, and its bottom one
-  // only showed once scrolled to the end.
-  border: 1px solid var(--outline-variant);
-
-  table.ct-data-table {
-    border: 0;
-  }
-
-  // The frame's edges already rule the pager row's top and the last entry's
-  // bottom; their own rules doubled it (the last one once scrolled to the end).
-  .ct-datatable-pagination-row > td {
-    border-block-start: 0;
-  }
-
-  tbody > tr:last-child > td {
-    border-block-end: 0;
-  }
-}
-
-:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
+// Breathing room around the footer pagers of the openings, players and CT
+// players lists (flush against the last row and the page bottom otherwise).
+:is(#{tokens.$list-containers}) tfoot > tr > td {
   padding-block: var(--ctux-space-3);
 }
 
@@ -634,6 +632,9 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     // with a 2rem radius; once this block clips, that cut an oval out of it
     // and sliced the corners off the first and last letters.
     --_round: 0;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    pointer-events: none;
 
     // Problem numbers: inline so the ellipsis can fall mid-number (the
     // site's inline-flex hides a cut-off one whole). Colored like the player
@@ -643,9 +644,6 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
       display: inline;
       color: var(--ctux-primary-text-header-fg);
     }
-    opacity: 0;
-    transform: translateY(0.5rem);
-    pointer-events: none;
   }
 
   &:is([data-ctux-details], :has(.ct-game-header-event-site-round-eco-year :focus-visible)):not(:has(.ct-game-header-players-and-result :focus-visible)) {
@@ -817,7 +815,7 @@ $lists: "openings-list, players-list, ct-players-list";
 // instead of keeping a fixed width with a ragged gap at the end. The query
 // container is the list view's outer container (a container can't query
 // itself, and the list sets the gap).
-:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
+:is(#{tokens.$list-containers}) {
   container-type: inline-size;
 }
 

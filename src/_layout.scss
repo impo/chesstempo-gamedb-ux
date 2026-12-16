@@ -19,9 +19,7 @@
   .ct-gdb-player-summary-panel,
   .ct-gdb-opening-summary-panel,
   .ct-gdb-gameview-container,
-  .ct-gdb-openingslist-container,
-  .ct-gdb-playerslist-container,
-  .ct-gdb-ctplayerslist-container
+  #{tokens.$list-containers}
 ) {
   max-width: var(--ctux-max-width);
   margin-inline: auto;
@@ -29,7 +27,7 @@
 
 // Their parent is a flex column; auto inline margins stop the stretch, so the
 // list views shrank to their content. Fill the column like the grid does.
-:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
+:is(#{tokens.$list-containers}) {
   inline-size: 100%;
 }
 
@@ -119,20 +117,17 @@
   // Quick search sits in a narrow side column here. Basis percentages force the wrap:
   // line 1 = search field + help + Advanced…, line 2 = the three filters sharing the width.
   // (Narrower layouts give it a full-width row, where the site's own flex fits one line.)
-  .ct-gdb-quick-search-field {
-    flex: 1 1 60%;
-  }
-
-  .ct-gdb-quick-search > ct-select {
-    flex: 1 1 25%;
-  }
-
   // Line 1's outer edges line up with the filters' borders below, which sit
   // var(--ctux-space-1) in (_density.scss). The Advanced… button is the one
   // followed by the first filter.
   // !important: BeerCSS .small-margin helper is declared !important.
   .ct-gdb-quick-search-field {
+    flex: 1 1 60%;
     margin-inline-start: var(--ctux-space-1) !important;
+  }
+
+  .ct-gdb-quick-search > ct-select {
+    flex: 1 1 25%;
   }
 
   .ct-gdb-quick-search > ct-button:has(+ ct-select) {
