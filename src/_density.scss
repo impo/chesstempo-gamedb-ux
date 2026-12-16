@@ -548,3 +548,145 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     }
   }
 }
+
+// List views (openings, players, CT players): the search controls and the
+// Search button share one wrapping row. The site spread the controls across
+// the full width (space-around) with the button on its own line below, at
+// different offsets per view (the CT players button had an extra 8px margin),
+// and its 82px sliders and 3rem fields gave each view a different row height,
+// so the table started 284 / 276 / 292px down. Here every control is at most
+// the 2.5rem field height, so the row (and the table under it) sits at the
+// same place in all three views whenever it fits on one line.
+// The form wrappers are display: contents, so the fields and the button wrap
+// as one flow on narrow viewports instead of the button dropping below a
+// shrunken form box.
+$list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline";
+
+:is(openings-list, players-list, ct-players-list):has(> :is(#{$list-search-forms})) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ctux-space-3) var(--ctux-space-6);
+  font-size: var(--ctux-fs-sm);
+
+  > ct-datatable {
+    // Alone on its line; shrinks to fit beside the site's 8px start margin.
+    flex: 1 1 100%;
+  }
+
+  // The Search button, at the fields' height and the control type size.
+  // !important: BeerCSS margin helpers are declared !important.
+  > ct-button {
+    margin: 0 !important;
+
+    button {
+      --_size: 2.5rem; // BeerCSS button height variable
+      font-size: inherit;
+    }
+  }
+}
+
+:is(#{$list-search-forms}) {
+  &,
+  > ct-form,
+  form {
+    display: contents;
+  }
+
+  form > * {
+    // Grid gaps space the controls. !important: BeerCSS .margin is !important.
+    margin: 0 !important;
+  }
+
+  input {
+    font-size: inherit;
+  }
+
+  text-field {
+    flex: 0 0 auto;
+    inline-size: 12rem;
+    padding-inline-end: 0; // site: 12px, an uneven gap after each field
+
+    > .field {
+      --_input: 2.5rem; // BeerCSS field height (field, label centering)
+      inline-size: 100%;
+    }
+  }
+
+  // An empty field shows its label in place of a value; match the value's
+  // size (floated labels keep the site's smaller size). BeerCSS draws the top
+  // border beside a floated label as its ::after, which at the shorter height
+  // lands a subpixel off the input's own border at rest; hide it until the
+  // label floats.
+  .field.label > input:placeholder-shown:not(:focus) + label {
+    font-size: 1em;
+
+    &::after {
+      border-color: transparent;
+    }
+  }
+
+  // Radio choices on the heading's line ("Gender: o Male o Female o Any").
+  // !important: BeerCSS's sibling-spacing rule gives the nav an !important top margin.
+  radio-group .field {
+    flex-direction: row; // site: column (heading above the choices)
+    align-items: center;
+    gap: var(--ctux-space-3);
+    block-size: auto;
+    margin: 0;
+
+    > nav {
+      margin: 0 !important;
+      padding-inline: 0; // site: 18px each side
+    }
+  }
+
+  .ct-radio-group-label {
+    font-size: inherit;
+  }
+
+  // Range sliders were 82px tall: label, a 35px values line, then the rail.
+  // Label and values now share the first line (label at the start, values at
+  // the end), the rail below. The width stays the site's (inline px, which
+  // its script positions the thumbs from).
+  double-range-slider {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: var(--ctux-space-2);
+    padding-block: 0;
+
+    .ct-range-output-values {
+      font-size: inherit;
+      padding-block-end: var(--ctux-space-1);
+      text-align: end;
+    }
+
+    .ct-range-rail-and-thumbs {
+      grid-column: 1 / -1;
+    }
+
+    .ct-range-slider-accessibility-panel {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Phones: a tighter gap, and fields share the row two up (or fill it alone)
+// instead of keeping a fixed width with a ragged gap at the end. The query
+// container is the list view's outer container (a container can't query
+// itself, and the list sets the gap).
+:is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
+  container-type: inline-size;
+}
+
+@container (max-width: 36rem) {
+  :is(openings-list, players-list, ct-players-list) {
+    column-gap: var(--ctux-space-3);
+  }
+
+  :is(#{$list-search-forms}) text-field {
+    flex: 1 1 9rem;
+    inline-size: auto;
+  }
+}
