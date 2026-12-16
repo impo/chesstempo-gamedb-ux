@@ -1,18 +1,17 @@
-# ChessTempo Game Database UX
+# ChessTempo DB UX overhaul
 
-A userscript that improves the [ChessTempo game database](https://chesstempo.com/game-database/).
+A userscript to improve UX on the [game DB](https://chesstempo.com/game-database/).
 
-> **Light theme only.** It is built and tested against ChessTempo's light theme. On the dark theme, expect wrong colors.
+> **Light theme only.**
 
-## Changes (highlights)
+## Major changes
 
-- **Contrast:** text, links, focus rings and controls meet WCAG AA. Light-orange text and outlines become a darker orange.
-- **Layout:** on wide screens the board is centered, with search and the opening explorer on the left and the move list and engine on the right. The games list fills the rest of the window.
-- **Games list:** denser rows, a sticky header, and long entries end in an ellipsis. The hover popup appears only for entries that are cut off.
-- **Stable panels:** the move list, engine lines and opening explorer no longer resize or push the page around as you play through a game.
-- **Game header:** stays compact. Click its blank space to switch between the players and the event details.
-- **Dialogs:** Advanced Search, Settings, Board Settings and Setup Board are tighter and vertically centered, and they keep one size across tabs.
-- **Opening previews:** the preview board appears just above the opening name's link instead of over the whole cell.
+- **Layout:** Opening explorer, board, notation+engine laid out in three columns above the games list
+- **Games list:** Improved content density and sticky header
+- **Stable panels:** The notation, engine, and opening explorer no longer push the page around.
+- **Dialogs:** Modal dialogs have tighter spacing and render vertically centered.
+- **Contrast:** Many elements recolored to meet accessibility standards for contrast.
+- **Game header:** Click its blank space to switch between the players and the event details.
 
 ## Install
 
