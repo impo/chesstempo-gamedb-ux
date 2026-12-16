@@ -399,6 +399,12 @@ html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field {
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv input {
   padding-inline: 0.5em;
 }
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field.label.border > label {
+  inset-inline-start: 0.5rem;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field.label.border > input:is(:focus, [placeholder]:not(:placeholder-shown), .active) {
+  clip-path: polygon(-2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem, calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%);
+}
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-engine-choice {
   flex: 1 1 0;
   min-inline-size: 8rem;

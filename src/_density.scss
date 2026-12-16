@@ -76,6 +76,23 @@
     input {
       padding-inline: 0.5em; // site: 16.875px
     }
+
+    // The floating label at the text's inset (BeerCSS: 1rem), and the notch
+    // BeerCSS cuts out of the top border for it (from 0.75rem to 1rem short of
+    // the end) moved with it. At 4rem the label ran 1px past the notch's end
+    // and into the border.
+    .field.label.border {
+      > label {
+        inset-inline-start: 0.5rem;
+      }
+
+      > input:is(:focus, [placeholder]:not(:placeholder-shown), .active) {
+        clip-path: polygon(
+          -2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem,
+          calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%
+        );
+      }
+    }
   }
 
   .ct-engine-choice {
