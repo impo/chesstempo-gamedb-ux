@@ -18,9 +18,7 @@
     const board = document.querySelector(".ct-gdb-boardmovelist-panel");
     if (board) {
       // Use the bottom of the board's contents (panel scales w grid area)
-      const boardBottom = Math.max(
-        ...[...board.children].map((child) => child.getBoundingClientRect().bottom),
-      );
+      const boardBottom = Math.max(...[...board.children].map((child) => child.getBoundingClientRect().bottom));
       // The opening explorer gets the room below quick search and aligns to board bottom
       const opex = document.querySelector(".ct-gdb-opex");
       // floor to avoid overshooting board bottom

@@ -16,7 +16,7 @@ function build() {
     writeFileSync(new URL("dist/chesstempo-gamedb-ux.css", import.meta.url), css);
     writeFileSync(
       new URL("dist/chesstempo-gamedb-ux.user.js", import.meta.url),
-      `${header()}\nconst CTUX_CSS = ${JSON.stringify(css)};\n${read("userscript/body.js")}`
+      `${header()}\nconst CTUX_CSS = ${JSON.stringify(css)};\n${read("userscript/body.js")}`,
     );
     console.log(`[${new Date().toLocaleTimeString()}] built ${css.length} bytes`);
   } catch (e) {

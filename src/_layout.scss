@@ -22,7 +22,7 @@
   .ct-gdb-gameview-container,
   #{tokens.$list-containers}
 ) {
-  max-width: var(--ctux-max-width);
+  max-inline-size: var(--ctux-max-width);
   margin-inline: auto;
 }
 
@@ -143,7 +143,7 @@
   .ct-gdb-move-list {
     align-self: start;
     contain: size;
-    height: 60% !important;
+    block-size: 60% !important;
 
     .ct-move-list-container {
       block-size: auto !important;
@@ -242,8 +242,8 @@
 // opening's last move when the site has that move; .ct-position-tooltip wraps either.
 // !important: overrides the inline left/top and visibility.
 body[data-ctux-tip] .ct-tooltip:has(> .ct-position-tooltip) {
-  left: var(--ctux-tip-x) !important;
-  top: var(--ctux-tip-y) !important;
+  inset-inline-start: var(--ctux-tip-x) !important;
+  inset-block-start: var(--ctux-tip-y) !important;
 }
 
 body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
@@ -350,6 +350,8 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
     clip-path: none;
 
     > g:last-child > rect {
+      // An SVG geometry property; inline-size doesn't apply to it.
+      // stylelint-disable-next-line logical-css/require-logical-properties
       width: 100%;
     }
   }
@@ -364,7 +366,7 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
 // Site default stretches this dialog edge to edge. Only the width is set here:
 // the site's script measures the dialog on open and centers it with an inline `left`.
 .ct-game-header-edit-dialog {
-  inline-size: min(60rem, 90vw);
+  inline-size: min(60rem, 90vi);
 }
 
 // Engine panel: hold its size constant while analysis runs, so the board and

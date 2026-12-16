@@ -1,0 +1,6 @@
+# Prettier formats the JS. SCSS is left to Stylelint: Prettier splits Sass
+# maps one value per line and breaks multi-line :is() selectors apart.
+*.scss
+*.md
+dist/
+package-lock.json

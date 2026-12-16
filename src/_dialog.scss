@@ -211,14 +211,14 @@ ct-dialog :is(#{tokens.$list-search-forms}) form {
 ct-dialog.ct-setup-board-dialog {
   // The site's general dialog cap (the viewport less its insets) instead of
   // its 425px cap for this dialog.
-  max-inline-size: calc(100vw - var(--left, 0px) - var(--right, 0px));
+  max-inline-size: calc(100vi - var(--left, 0px) - var(--right, 0px));
 
   // The panel sets the width; the board fills it and redraws to fit (site: the
   // 425px dialog's 391px). 26rem holds a palette row (about 400px) at the
   // site's 16px and 18px root sizes, unless the viewport is narrower.
   board-setup-panel {
     display: block;
-    inline-size: min(26rem, 100vw - 4rem);
+    inline-size: min(26rem, 100vi - 4rem);
   }
 
   // The board fills the panel (the site centers each item, which would size

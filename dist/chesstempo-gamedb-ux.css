@@ -11,20 +11,20 @@ html.ctux {
   --ctux-fs-lg: 1rem;
   --ctux-fs-xl: 1.5rem;
   --ctux-ease: 0.2s ease;
-  --ctux-max-width: max(86vw, 120rem);
+  --ctux-max-width: max(86vi, 120rem);
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
   --ctux-brand-fg: #422d00;
   --ctux-brand-bg: #ffab40;
   --ctux-switch-thumb-fg: #995700;
-  --ctux-switch-thumb-bg: #ffffff;
-  --ctux-switch-track-fg: #ffffff;
+  --ctux-switch-thumb-bg: #fff;
+  --ctux-switch-track-fg: #fff;
   --ctux-switch-track-bg: #995700;
   --ctux-switch-track-dialog-fg: #995700;
   --ctux-switch-track-dialog-bg: #f3ebe3;
   --ctux-primary-text-menu-fg: #995700;
   --ctux-primary-text-menu-bg: #eee6de;
-  --ctux-muted-fg: #666666;
+  --ctux-muted-fg: #666;
   --ctux-muted-bg: #fff8f3;
   --ctux-perf-good-fg: #008000;
   --ctux-perf-good-bg: #fffaf5;
@@ -44,9 +44,9 @@ html.ctux {
   --ctux-nag-dubious-bg: #f9f1e9;
   --ctux-draw-text-fg: #7a5c00;
   --ctux-draw-text-bg: #fffaf5;
-  --ctux-nag-only-fg: #666600;
+  --ctux-nag-only-fg: #660;
   --ctux-nag-only-bg: #f9f1e9;
-  --ctux-tertiary-fg: #ffffff;
+  --ctux-tertiary-fg: #fff;
   --ctux-tertiary-bg: #1a66d9;
   --ctux-tertiary-text-fg: #1a66d9;
   --ctux-tertiary-text-bg: #fffaf5;
@@ -58,11 +58,11 @@ html.ctux {
   --ctux-focus-dialog-bg: #f3ebe3;
   --ctux-focus-panel-fg: #995700;
   --ctux-focus-panel-bg: #f9f1e9;
-  --ctux-setup-button-border-fg: #000000;
+  --ctux-setup-button-border-fg: #000;
   --ctux-setup-button-border-bg: #e4e4e4;
-  --ctux-draw-start-fg: #ffffff;
+  --ctux-draw-start-fg: #fff;
   --ctux-draw-start-bg: #737373;
-  --ctux-draw-end-fg: #ffffff;
+  --ctux-draw-end-fg: #fff;
   --ctux-draw-end-bg: #6f6f6f;
 }
 html.ctux body.ct-beer-theme.light {
@@ -183,7 +183,7 @@ html.ctux :is(.ct-gdb-toolbar,
 .ct-gdb-opening-summary-panel,
 .ct-gdb-gameview-container,
 .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
-  max-width: var(--ctux-max-width);
+  max-inline-size: var(--ctux-max-width);
   margin-inline: auto;
 }
 html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
@@ -243,7 +243,7 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   html.ctux .ct-gdb-move-list {
     align-self: start;
     contain: size;
-    height: 60% !important;
+    block-size: 60% !important;
   }
   html.ctux .ct-gdb-move-list .ct-move-list-container {
     block-size: auto !important;
@@ -303,8 +303,8 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   }
 }
 html.ctux body[data-ctux-tip] .ct-tooltip:has(> .ct-position-tooltip) {
-  left: var(--ctux-tip-x) !important;
-  top: var(--ctux-tip-y) !important;
+  inset-inline-start: var(--ctux-tip-x) !important;
+  inset-block-start: var(--ctux-tip-y) !important;
 }
 html.ctux body[data-ctux-tip=cell] .ct-tooltip:has(> .ct-position-tooltip) {
   visibility: hidden !important;
@@ -377,7 +377,7 @@ html.ctux .ct-opex-white-draw-black:has(> .ct-db-explorer-terminal-game-link) {
   text-align: center;
 }
 html.ctux .ct-game-header-edit-dialog {
-  inline-size: min(60rem, 90vw);
+  inline-size: min(60rem, 90vi);
 }
 html.ctux .ct-gdb-engine .ct-analysis-status {
   flex-basis: 100%;
@@ -474,7 +474,7 @@ html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector {
   margin: 0 0 0 var(--ctux-space-1) !important;
 }
 html.ctux .ct-gdb-quick-search > ct-select {
-  min-width: 0;
+  min-inline-size: 0;
   margin-inline: var(--ctux-space-1) !important;
 }
 html.ctux .ct-dt-page-per {
@@ -608,7 +608,7 @@ html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td {
 }
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data-label {
   white-space: nowrap;
-  width: auto;
+  inline-size: auto;
 }
 @media (min-width: 75em) {
   html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tbody {
@@ -658,8 +658,7 @@ html.ctux opening-info-panel tbody {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--ctux-space-6);
-  row-gap: var(--ctux-space-1);
+  gap: var(--ctux-space-1) var(--ctux-space-6);
 }
 html.ctux opening-info-panel tr {
   display: flex;
@@ -681,8 +680,7 @@ html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--ctux-space-6);
-  row-gap: var(--ctux-space-1);
+  gap: var(--ctux-space-1) var(--ctux-space-6);
 }
 html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > .ct-gdb-user-games-username-link {
   flex-basis: 100%;
@@ -756,7 +754,7 @@ html.ctux .ct-player-info-panel-rating-type .ct-player-info-panel-rating-type-de
   cursor: pointer;
 }
 html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player-info-panel-rating-type-name {
-  outline: 2px solid currentColor;
+  outline: 2px solid currentcolor;
   outline-offset: 2px;
 }
 html.ctux .ct-fab-menu-item-label {
@@ -1026,11 +1024,11 @@ html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-player
   }
 }
 html.ctux ct-dialog.ct-setup-board-dialog {
-  max-inline-size: calc(100vw - var(--left, 0px) - var(--right, 0px));
+  max-inline-size: calc(100vi - var(--left, 0px) - var(--right, 0px));
 }
 html.ctux ct-dialog.ct-setup-board-dialog board-setup-panel {
   display: block;
-  inline-size: min(26rem, 100vw - 4rem);
+  inline-size: min(26rem, 100vi - 4rem);
 }
 html.ctux ct-dialog.ct-setup-board-dialog .ct-board-setup-board-and-buttons-holder {
   align-items: stretch;

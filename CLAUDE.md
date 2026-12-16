@@ -7,6 +7,7 @@ ChessTempo Game Database UX: a userscript that improves UX for https://chesstemp
 ## Commands
 - `npm run build`: compiles `src/main.scss` → `dist/chesstempo-gamedb-ux.css` and `dist/chesstempo-gamedb-ux.user.js` (header + CSS string + body). The version lives in `package.json`; the build stamps it into the header's `@version`. Exits non-zero on Sass errors, including failed contrast assertions.
 - `npm run watch`: rebuilds on changes to `src/` or `userscript/`.
+- `npm run check`: Stylelint on `src/` (`stylelint.config.mjs`: no raw colors outside `_tokens.scss`, custom properties in the `--ctux-` namespace or on the config's list of site variables, logical properties and units) plus a Prettier check. `npm run lint` and `npm run format` run them separately; Prettier formats the JS only (`.prettierignore`). Run `check` before committing. For a deliberate exception, use `// stylelint-disable-next-line <rule>` with a comment explaining why.
 - New PowerShell sessions may need PATH refreshed before `node`/`git` resolve. Git Bash has no `npm`/`node` on PATH; use `"/c/Program Files/nodejs/node.exe" build.mjs`.
 
 ## Architecture

@@ -132,7 +132,7 @@ body.ct-body {
 // Quick-search filters share one line: no wrapped values (which also made them
 // taller than the search field); they end in an ellipsis (control rows, above).
 .ct-gdb-quick-search > ct-select {
-  min-width: 0;
+  min-inline-size: 0;
   @include mixins.beer-margin(var(--ctux-space-1), inline); // .small-margin
 }
 
@@ -339,7 +339,7 @@ body.ct-body {
 
   .ct-player-info-panel-bio-data-label {
     white-space: nowrap;
-    width: auto;
+    inline-size: auto;
   }
 }
 
@@ -419,8 +419,7 @@ opening-info-panel {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: var(--ctux-space-6);
-    row-gap: var(--ctux-space-1);
+    gap: var(--ctux-space-1) var(--ctux-space-6);
   }
 
   tr {
@@ -455,8 +454,7 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--ctux-space-6);
-  row-gap: var(--ctux-space-1);
+  gap: var(--ctux-space-1) var(--ctux-space-6);
 
   > .ct-gdb-user-games-username-link {
     flex-basis: 100%;
@@ -557,7 +555,7 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
 
   // The button is invisible, so show its keyboard focus on the name.
   &:has(button:focus-visible) .ct-player-info-panel-rating-type-name {
-    outline: 2px solid currentColor;
+    outline: 2px solid currentcolor;
     outline-offset: 2px;
   }
 }

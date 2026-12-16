@@ -11,7 +11,7 @@ $space: (1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 6: 1.5rem);
 $font-size: (xs: 0.6875rem, sm: 0.8125rem, md: 0.875rem, lg: 1rem, xl: 1.5rem);
 $motion: (ease: 0.2s ease); // short UI transitions
 // Content width: 86% of the viewport on wide screens, full width below ~120rem.
-$layout: (max-width: max(86vw, 120rem));
+$layout: (max-width: max(86vi, 120rem));
 // Narrowest viewport for the three-column layout: two side panels at the explorer's
 // min-content (~21.5rem each) + a typical board column (~27rem) + gaps.
 // Below it the site's own responsive layout (≤740px / ≤550px) takes over.
@@ -48,7 +48,7 @@ $brand-orange: #ffab40; // the site's --primary, kept for fills
 $red: #c62828;
 $green: #008000; // the site's own explorer green
 $blue: #1a66d9; // replaces --tertiary #448aff
-$white: #ffffff;
+$white: #fff;
 
 // name: (fg, bg, minimum ratio)
 $pairs: (
@@ -64,7 +64,7 @@ $pairs: (
   switch-track-dialog: ($orange-aa, $surface-container-high, 3),
   primary-text-menu: ($orange-aa, $surface-highest, 4.5), // same orange on menus
   // Replaces --secondary #757575 (4.38:1) and .grey-text #9e9e9e in the header.
-  muted:        (#666666, $surface, 4.5),
+  muted:        (#666, $surface, 4.5),
   perf-good:    ($green, $bg, 4.5),
   perf-bad:     ($red, $bg, 4.5),
   perf-bad-panel: ($red, $surface-container, 4.5), // move-list result, mistake (?)
@@ -80,7 +80,7 @@ $pairs: (
   // "Only move" (site: olive #808000, ~3.9:1); performance stats only.
   // Player summary draw percentage (site: #bb8c00, 2.95:1).
   draw-text:    (#7a5c00, $bg, 4.5),
-  nag-only:     (#666600, $surface-container, 4.5),
+  nag-only:     (#660, $surface-container, 4.5),
   // Replaces --tertiary #448aff: white label on it, and it used as text.
   tertiary:     ($white, $blue, 4.5),
   tertiary-text: ($blue, $bg, 4.5),
@@ -93,7 +93,7 @@ $pairs: (
   focus-panel:  ($orange-aa, $surface-container, 3),
   // Setup Board piece, castling and mode buttons: the site's black border on
   // its #e4e4e4 button fill (non-text UI, 3:1).
-  setup-button-border: (#000000, #e4e4e4, 3),
+  setup-button-border: (#000, #e4e4e4, 3),
   // Opening-explorer "draw" bar gradient; white labels sit on both stops.
   draw-start:   ($white, #737373, 4.5),
   draw-end:     ($white, #6f6f6f, 4.5),

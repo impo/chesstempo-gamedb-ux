@@ -6,9 +6,17 @@
   "description": "Userscript that improves UX for the ChessTempo game database: contrast, centering and density (Sass + Tampermonkey)",
   "scripts": {
     "build": "node build.mjs",
-    "watch": "node build.mjs --watch"
+    "watch": "node build.mjs --watch",
+    "lint": "stylelint \"src/**/*.scss\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check"
   },
   "devDependencies": {
-    "sass": "^1.109.0"
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-plugin-logical-css": "^2.1.1"
   }
 }
