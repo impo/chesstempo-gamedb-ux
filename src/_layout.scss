@@ -162,8 +162,10 @@
 
   // The tabs panel below the moves grew with its content: Related Openings
   // lists dozens of lines, which left the move list no room at all (0px).
-  // Capped at half the room beside the board (--ctux-tabs-max, measured by
-  // the userscript); the active tab scrolls inside it.
+  // Capped at half the room beside the board, or the engine tab's full height
+  // if more (--ctux-tabs-max, measured by the userscript; narrow windows wrap
+  // the engine controls, which hid its lines below a scroll); the active tab
+  // scrolls inside it.
   .ct-gdb-analysis-tabs {
     display: flex;
     flex-direction: column;

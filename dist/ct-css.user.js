@@ -23,14 +23,32 @@ const CT_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.25
   // The wide layout sizes three panels from live measurements, published as
   // custom properties on <html>:
   // --ctux-movelist-max: room beside the board for the move list, after the engine.
-  // --ctux-tabs-max: half that room, the most the tabs panel below the moves
-  // (engine, related openings...) may take, so the move list keeps the rest.
+  // --ctux-tabs-max: the most the tabs panel below the moves (engine, related
+  // openings...) may take: half that room, so the move list keeps the rest,
+  // but at least the engine tab's full height (up to the whole room), so the
+  // engine's lines never hide below a scroll (narrow windows wrap its controls).
   // --ctux-opex-max: room for the opening explorer, from its top to the board's.
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
     if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
   };
   const observed = new WeakSet();
+  // The engine tab's full height (tab strip included), from the bottom of its
+  // contents, so a capped (scrolling) pane still reports what it needs. Kept
+  // from the last time the engine tab showed, so the cap doesn't change as
+  // other tabs are picked.
+  let engineNeed = 0;
+  const measureEngine = (tabs) => {
+    const pane = tabs.querySelector(".ct-gdb-engine");
+    if (!pane?.offsetParent) return;
+    const top = pane.getBoundingClientRect().top - pane.scrollTop;
+    const bottom = Math.max(...[...pane.children].map((child) => child.getBoundingClientRect().bottom));
+    const tabsBox = tabs.getBoundingClientRect();
+    const paneBox = pane.getBoundingClientRect();
+    engineNeed =
+      paneBox.top - tabsBox.top + (bottom - top) +
+      parseFloat(getComputedStyle(pane).paddingBlockEnd) + (tabsBox.bottom - paneBox.bottom);
+  };
   const measure = () => {
     const board = document.querySelector(".ct-gdb-boardmovelist-panel");
     const moves = document.querySelector(".ct-gdb-move-list");
@@ -48,7 +66,8 @@ const CT_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.25
       // Floored: rounding up could overshoot the board by a pixel.
       if (opex) setVar("--ctux-opex-max", Math.floor(boardBottom - opex.getBoundingClientRect().top));
       const room = boardBottom - moves.getBoundingClientRect().top;
-      setVar("--ctux-tabs-max", room / 2);
+      measureEngine(engine);
+      setVar("--ctux-tabs-max", Math.min(room, Math.max(room / 2, Math.ceil(engineNeed))));
       setVar(
         "--ctux-movelist-max",
         room - engine.getBoundingClientRect().height,
@@ -68,6 +87,8 @@ const CT_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.25
     ".ct-gdb-toolbar",
     ".ct-gdb-player-summary-panel",
     ".ct-gdb-quick-search",
+    // The engine pane keeps its capped size as lines appear; its lines don't.
+    ".ct-gdb-engine .ct-analysis-lines-out",
   ];
   const watchPanels = () => {
     for (const selector of panels) {
