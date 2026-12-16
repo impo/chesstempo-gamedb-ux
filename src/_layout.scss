@@ -296,13 +296,15 @@
 // Explorer White/Draw/Black bars: the SVG clips its segments to a 2px-rounded
 // rect (#clip-rounded-*) inside the span's square border, and anti-aliases
 // its fractional right edge, so light pixels showed at the corners and right
-// side. Edges are drawn pixel-snapped, and the clip is dropped: even squared
-// (rx/ry are CSS properties on SVG rects), it ended at the bar's fractional
-// width while the SVG box is painted on whole pixels, so at some widths
-// (1228px: 192.375px from x 228.406) the last pixel column before the border
-// stayed empty and showed white after the black segment. The last segment
-// now runs past the end (width is a CSS property on SVG rects) and the SVG
-// box's own overflow clip, on the pixel grid, ends it.
+// side. The clip is dropped: even squared (rx/ry are CSS properties on SVG
+// rects), it ended at the bar's fractional width while the SVG box is painted
+// on whole pixels, so at some widths (1228px: 192.375px from x 228.406) the
+// last pixel column before the border stayed empty and showed white after the
+// black segment. The last segment now runs past the end (width is a CSS
+// property on SVG rects) and the SVG box's own overflow clip, on the pixel
+// grid, ends it. Rendering stays anti-aliased (auto): crispEdges snapped each
+// segment's edges separately, which at some widths still left a wrong last
+// column (white on the all-black bar, dark on the all-white one).
 .ct-opex-white-draw-black svg {
   shape-rendering: auto;
 
