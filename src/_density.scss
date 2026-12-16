@@ -158,7 +158,7 @@
 @media (min-width: tokens.$three-col-min) {
   .ct-gdb-gameslist {
     contain: size;
-    min-block-size: 15rem;
+    min-block-size: tokens.$games-min;
 
     // The sticky header already keeps the pager in view; the footer's copy of
     // it only took space.

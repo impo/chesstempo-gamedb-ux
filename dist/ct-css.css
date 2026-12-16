@@ -178,7 +178,7 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   }
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    grid-template-rows: auto auto auto auto auto auto minmax(15rem, 1fr);
+    grid-template-rows: auto auto auto auto auto auto minmax(24rem, 1fr);
     grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  ." "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
@@ -440,7 +440,7 @@ html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameslist {
     contain: size;
-    min-block-size: 15rem;
+    min-block-size: 24rem;
   }
   html.ctux .ct-gdb-gameslist tfoot {
     display: none;

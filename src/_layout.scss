@@ -64,7 +64,7 @@
   // the site's app shell already gives main the viewport less the header;
   // each wrapper down to the panel grid grows into it (flex: 1 0 auto, so a
   // tall player summary still grows the page), and the grid's last row
-  // (minmax(15rem, 1fr), above) takes what the panels leave. Measuring the
+  // (minmax(tokens.$games-min, 1fr), above) takes what the panels leave. Measuring the
   // list's offset in script missed changes above it that didn't resize the
   // page (a player summary going away left the list cut off).
   main.ct-main:has(> .Apage > .body-holder > game-database) {
@@ -100,7 +100,7 @@
     // not 1fr: the games list's row takes the rest of the viewport (below), and
     // a second flexible row would share it (or, at a small fr, give the board
     // no room at all).
-    grid-template-rows: auto auto auto auto auto auto minmax(15rem, 1fr);
+    grid-template-rows: auto auto auto auto auto auto minmax(tokens.$games-min, 1fr);
     grid-template-areas:
       "playersummary  playersummary  playersummary"
       "openingsummary openingsummary openingsummary"
