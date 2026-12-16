@@ -130,6 +130,24 @@
       }
     }
   }
+
+  // Related Openings shows a small board when a line's moves are hovered:
+  // absolutely positioned in the moves cell, so the scrolling panel clipped
+  // it. Fixed escapes the clip; anchoring to its own cell (scoped per cell,
+  // as every row has one) keeps the site's offsets.
+  // !important: the offsets are inline styles (top: -40px; left: -160px).
+  related-openings td:has(> .ct-gdbro-engine-move-board) {
+    anchor-name: --ctux-ro-move;
+    anchor-scope: --ctux-ro-move;
+  }
+
+  .ct-gdbro-engine-move-board {
+    position: fixed;
+    position-anchor: --ctux-ro-move;
+    inset-block-start: calc(anchor(top) - 40px) !important;
+    inset-inline-start: calc(anchor(left) - 160px) !important;
+    z-index: 20; // over the tab strip (11) and the games list below
+  }
 }
 
 // Opening name: overlay it on the explorer's caption row, beside the filter

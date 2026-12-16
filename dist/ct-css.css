@@ -191,6 +191,17 @@ html.ctux .ct-gdb-toolbar {
     min-block-size: 0;
     overflow-y: auto;
   }
+  html.ctux related-openings td:has(> .ct-gdbro-engine-move-board) {
+    anchor-name: --ctux-ro-move;
+    anchor-scope: --ctux-ro-move;
+  }
+  html.ctux .ct-gdbro-engine-move-board {
+    position: fixed;
+    position-anchor: --ctux-ro-move;
+    inset-block-start: calc(anchor(top) - 40px) !important;
+    inset-inline-start: calc(anchor(left) - 160px) !important;
+    z-index: 20;
+  }
 }
 html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
   --ctux-opex-head: 1.125rem;
