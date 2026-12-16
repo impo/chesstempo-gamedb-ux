@@ -194,11 +194,17 @@
 
 // Opening preview boards: the site centers the hover board over the whole
 // opening cell (fixed, inline left/top). While the pointer is over an opening
-// cell, body.js publishes a spot just above the pointer; follow it.
-// !important: overrides the inline left/top.
+// cell, body.js publishes a spot just above the pointer; follow it. The site
+// shows the board anywhere over the cell, which spans the column far past the
+// name; only the name's link shows it (body.js sets "cell" off the link).
+// !important: overrides the inline left/top and visibility.
 body[data-ctux-tip] .ct-tooltip:has(fen-board) {
   left: var(--ctux-tip-x) !important;
   top: var(--ctux-tip-y) !important;
+}
+
+body[data-ctux-tip="cell"] .ct-tooltip:has(fen-board) {
+  visibility: hidden !important;
 }
 
 // Opening name: overlay it on the explorer's caption row, beside the filter

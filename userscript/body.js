@@ -81,6 +81,9 @@
   // pointer is over such a cell, publish where the board should go (centered
   // just above the pointer, kept in the viewport, below the pointer when
   // there's no room above); the style applies it under body[data-ctux-tip].
+  // The site shows the board anywhere over the cell; the attribute's value
+  // says whether the pointer is on the name's link ("link") or only on the
+  // cell ("cell"), where the style hides the board.
   const tipGap = 12;
   document.addEventListener(
     "mousemove",
@@ -98,7 +101,8 @@
       if (y < 4) y = e.clientY + 2 * tipGap; // clear the pointer below it
       setVar("--ctux-tip-x", x);
       setVar("--ctux-tip-y", y);
-      document.body.setAttribute("data-ctux-tip", "");
+      const on = e.target.closest(".ct-game-list-game-opening-cell a") ? "link" : "cell";
+      if (document.body.getAttribute("data-ctux-tip") !== on) document.body.setAttribute("data-ctux-tip", on);
     },
     { passive: true },
   );
