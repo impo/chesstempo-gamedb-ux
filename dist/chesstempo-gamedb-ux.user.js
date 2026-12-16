@@ -195,21 +195,4 @@ const CTUX_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.
     const cell = e.target.closest?.(clippable);
     if (cell) cell.toggleAttribute("data-ctux-clipped", cell.scrollWidth > cell.clientWidth);
   });
-
-  // Alt+Shift+C toggles the style
-  const isToggle = (e) => e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyC";
-  const consume = (e) => {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-  };
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (!isToggle(e)) return;
-      consume(e);
-      if (!e.repeat) root.classList.toggle("ctux");
-    },
-    true,
-  );
-  window.addEventListener("keyup", (e) => isToggle(e) && consume(e), true);
 })();
