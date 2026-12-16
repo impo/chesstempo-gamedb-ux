@@ -379,7 +379,7 @@ html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row
   padding-inline: 0.5em 2em;
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field.label > label {
-  inset-inline-start: 0.5rem;
+  inset-inline: 0.5rem 0.4375rem;
 }
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field:where(.label.border:not(.fill)) > :is(input:is(:focus, [placeholder]:not(:placeholder-shown), .active), select) {
   clip-path: polygon(-2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem, calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%);

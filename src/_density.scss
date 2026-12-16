@@ -43,8 +43,10 @@
       padding-inline: 0.5em 2em;
     }
 
+    // The label draws the border line after its text up to its own end, which
+    // BeerCSS sets 1px past the notch's end (0.9375rem vs 1rem); keep that.
     &.label > label {
-      inset-inline-start: 0.5rem;
+      inset-inline: 0.5rem 0.4375rem;
     }
 
     // :where: as weak as BeerCSS's own rule, so the pager's no-notch rule wins.
