@@ -19,6 +19,13 @@ body.ct-beer-theme.light {
   color: var(--ctux-primary-text-fg);
 }
 
+// The explorer marks the game's next move in --primary's #ffab40 (1.8:1).
+// Its own selector: the site's rule is (0,3,1), and inside the :is() above
+// that weight would carry over to every other item.
+.ct-opex-table table .ct-opex-cand-current-move {
+  color: var(--ctux-primary-text-fg);
+}
+
 // BeerCSS .primary-text paints --primary as text (1.8:1 or less): the header
 // wordmark, the account menu's username, sign-in/sign-up form labels and links,
 // the mobile drawer title, spinners. Light theme only, like the palette above.

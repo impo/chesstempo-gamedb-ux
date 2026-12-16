@@ -56,6 +56,9 @@ html.ctux body.ct-beer-theme.light {
 html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
 }
+html.ctux .ct-opex-table table .ct-opex-cand-current-move {
+  color: var(--ctux-primary-text-fg);
+}
 html.ctux body.ct-beer-theme.light .primary-text {
   color: var(--ctux-primary-text-fg) !important;
 }
