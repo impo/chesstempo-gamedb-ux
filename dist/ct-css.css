@@ -569,7 +569,7 @@ html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-sit
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-inline: var(--ctux-space-1);
+  --_round: 0;
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year a {
   display: inline;

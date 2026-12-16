@@ -510,9 +510,10 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    // Chrome painted a clipped line's first glyph a few px past the start
-    // edge (the T of "Titled" lost its left half); a small inset keeps it.
-    padding-inline: var(--ctux-space-1);
+    // BeerCSS rounds any class containing "-round" ("...-site-round-...")
+    // with a 2rem radius; once this block clips, that cut an oval out of it
+    // and sliced the corners off the first and last letters.
+    --_round: 0;
 
     // Problem numbers: inline so the ellipsis can fall mid-number (the
     // site's inline-flex hides a cut-off one whole). Colored and underlined
