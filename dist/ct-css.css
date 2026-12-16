@@ -319,11 +319,12 @@ html.ctux .ct-gdb-engine .ct-analysis-lines-out {
   min-block-size: calc(1lh + 1px);
 }
 html.ctux .ct-gdb-engine .ct-eng-lines-unwrapped {
-  overflow-x: hidden;
+  overflow-x: scroll;
+  scrollbar-width: thin;
 }
 html.ctux .ct-gdb-engine .ct-eng-lines-unwrapped .ct-engine-line {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 html.ctux .ct-gdb-engine .ct-engine-waiting-eval {
   margin-block: 0 !important;

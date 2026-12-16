@@ -364,14 +364,18 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
     min-block-size: calc(1lh + 1px);
   }
 
-  // Unwrapped lines toggled a horizontal scrollbar as they grew past the panel.
-  // Truncate instead; the panel's wrap toggle shows full lines.
+  // Unwrapped lines: scroll them sideways together, under one thin scrollbar
+  // that is always shown (it toggled on and off as lines grew past the panel,
+  // moving what's below). The lines are kept as elements across updates, so
+  // the scroll position holds while the engine runs. Each line is as wide as
+  // its moves, at least the panel's width.
   .ct-eng-lines-unwrapped {
-    overflow-x: hidden;
+    overflow-x: scroll;
+    scrollbar-width: thin;
 
     .ct-engine-line {
-      overflow: hidden;
-      text-overflow: ellipsis;
+      inline-size: max-content;
+      min-inline-size: 100%;
     }
   }
 
