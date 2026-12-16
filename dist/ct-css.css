@@ -7,6 +7,7 @@ html.ctux {
   --ctux-fs-sm: 0.8125rem;
   --ctux-fs-md: 0.875rem;
   --ctux-fs-lg: 1rem;
+  --ctux-ease: 0.2s ease;
   --ctux-max-width: max(86vw, 120rem);
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
@@ -543,6 +544,43 @@ html.ctux .ct-player-info-panel-rating-type:has(button:focus-visible) .ct-player
 }
 html.ctux .ct-fab-menu-item-label {
   font-size: var(--ctux-fs-sm);
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact {
+  display: grid;
+  align-items: center;
+  font-size: var(--ctux-fs-sm);
+  line-height: 1.4;
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact > :is(.ct-game-header-players-and-result, .ct-game-header-event-site-round-eco-year) {
+  grid-area: 1/1;
+  transition: opacity var(--ctux-ease), transform var(--ctux-ease);
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact .ct-game-header-players {
+  font-size: var(--ctux-fs-md);
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact .ct-game-header-result {
+  display: block;
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year {
+  display: block;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact:is(:hover, :has(.ct-game-header-event-site-round-eco-year :focus-visible)) > .ct-game-header-players-and-result {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  pointer-events: none;
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact:is(:hover, :has(.ct-game-header-event-site-round-eco-year :focus-visible)) > .ct-game-header-event-site-round-eco-year {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ctux .ct-gdb-game-header.ct-game-header-compact > :is(.ct-game-header-players-and-result, .ct-game-header-event-site-round-eco-year) {
+    transform: none !important;
+  }
 }
 html.ctux ct-dialog .ct-dialog-header .ct-card-title-text {
   font-weight: 500;
