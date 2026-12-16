@@ -1,4 +1,5 @@
 html.ctux {
+  scrollbar-gutter: stable;
   --ctux-space-1: 0.25rem;
   --ctux-space-2: 0.5rem;
   --ctux-space-3: 0.75rem;
@@ -142,6 +143,18 @@ html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct
 }
 html.ctux .ct-gdb-toolbar {
   margin-block-end: var(--ctux-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  inline-size: 100%;
+}
+html.ctux .ct-gdb-toolbar::after {
+  content: "";
+  flex: 1 1 0;
+}
+html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
+  flex: 1 1 0;
+  text-align: start;
 }
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameview-container {

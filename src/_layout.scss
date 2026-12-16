@@ -36,6 +36,25 @@
 // A little air between the toolbar buttons and the panels below.
 .ct-gdb-toolbar {
   margin-block-end: var(--ctux-space-3);
+
+  // Mode switchers pinned to the content's left edge, the mode's actions
+  // centered. The site centered the whole row, so the switchers moved
+  // whenever a mode brought different actions. The switchers and an empty
+  // ::after share the spare width equally, which keeps the actions centered.
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  inline-size: 100%;
+
+  &::after {
+    content: "";
+    flex: 1 1 0;
+  }
+
+  > .ct-gdb-toolbar-mode-switchers {
+    flex: 1 1 0;
+    text-align: start;
+  }
 }
 
 // Only where three columns fit; narrower viewports keep the site's own

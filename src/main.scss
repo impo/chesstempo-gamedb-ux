@@ -4,6 +4,11 @@
 @use "tokens";
 
 html.ctux {
+  // Reserve the scrollbar's width: the list modes scroll the page and the
+  // database view doesn't, so the centered content (and the mode switchers)
+  // shifted 7px when switching between them.
+  scrollbar-gutter: stable;
+
   @include tokens.custom-properties;
   @include meta.load-css("contrast");
   @include meta.load-css("layout");
