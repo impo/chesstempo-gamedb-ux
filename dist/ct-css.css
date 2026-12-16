@@ -498,6 +498,12 @@ html.ctux .ct-gdb-gameslist {
 html.ctux .ct-gdb-gameslist table.ct-data-table {
   border: 0;
 }
+html.ctux .ct-gdb-gameslist .ct-datatable-pagination-row > td {
+  border-block-start: 0;
+}
+html.ctux .ct-gdb-gameslist tbody > tr:last-child > td {
+  border-block-end: 0;
+}
 html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
   padding-block: var(--ctux-space-3);
 }

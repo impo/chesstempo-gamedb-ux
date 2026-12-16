@@ -247,6 +247,16 @@ body.ct-body {
   table.ct-data-table {
     border: 0;
   }
+
+  // The frame's edges already rule the pager row's top and the last entry's
+  // bottom; their own rules doubled it (the last one once scrolled to the end).
+  .ct-datatable-pagination-row > td {
+    border-block-start: 0;
+  }
+
+  tbody > tr:last-child > td {
+    border-block-end: 0;
+  }
 }
 
 :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
