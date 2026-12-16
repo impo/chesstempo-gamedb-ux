@@ -258,7 +258,7 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
 // The panel lets clicks through to the icon; only the link takes them.
 // Shared by the two siblings: icon size and the name's line box.
 :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
-  --ctux-opex-head: 1.125rem;
+  --ctux-opex-head: #{tokens.$icon-sm};
 }
 
 .ct-gdb-opex {
@@ -291,28 +291,12 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
     background: var(--background);
   }
 
+  // Below the caption: the icon's line box plus its bottom rule.
   thead {
-    position: sticky;
-    // Below the caption: the icon's line box plus its bottom rule.
-    inset-block-start: calc(var(--ctux-opex-head) + 1px);
-    z-index: 2;
-
-    > tr > * {
-      background: var(--background);
-    }
+    @include mixins.sticky-head(calc(var(--ctux-opex-head) + 1px));
   }
 
-  // Separate borders: collapsed ones belong to the table, not the pinned
-  // cells, so the headings' bottom rule scrolled away and rows painted
-  // through it. Drop each cell's top border so rules stay 1px.
-  table {
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  tbody td {
-    border-block-start: 0;
-  }
+  @include mixins.separate-borders;
 
   .ct-datatable-action i {
     --_size: var(--ctux-opex-head); // BeerCSS icon size variable

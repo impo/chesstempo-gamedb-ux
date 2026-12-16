@@ -524,11 +524,11 @@ html.ctux .ct-gdb-gameslist table {
   border-collapse: separate;
   border-spacing: 0;
 }
-html.ctux .ct-gdb-gameslist :is(th, td) {
-  border-radius: 0 !important;
-}
 html.ctux .ct-gdb-gameslist tbody td {
   border-block-start: 0;
+}
+html.ctux .ct-gdb-gameslist :is(th, td) {
+  border-radius: 0 !important;
 }
 html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site) {
   min-inline-size: 100%;
@@ -605,9 +605,6 @@ html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data tr {
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td {
   padding-block: 0;
   line-height: inherit;
-}
-html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data td > * {
-  vertical-align: baseline;
 }
 html.ctux .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data-label {
   white-space: nowrap;
@@ -712,7 +709,8 @@ html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div > tab
   inline-size: auto;
   white-space: nowrap;
 }
-html.ctux player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table td > * {
+html.ctux :is(.ct-gdb-player-summary-panel .ct-player-info-panel-bio-data,
+player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table) td > * {
   vertical-align: baseline;
 }
 html.ctux .ct-player-info-panel-rating-type {

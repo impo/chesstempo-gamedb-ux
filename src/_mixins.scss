@@ -1,15 +1,23 @@
 // Declaration groups shared by rules that can't merge into one selector
 // (different partials, breakpoints or nesting).
 
-// BeerCSS margin helpers (.margin, .small-margin, .tiny-margin…) are
+// BeerCSS margin and padding helpers (.margin, .small-margin, .padding…) are
 // declared !important, so overriding one takes !important too. $side:
 // block, inline, block-start…; omitted for the shorthand.
-@mixin beer-margin($value, $side: null) {
+@mixin _beer-helper($property, $value, $side) {
   @if $side {
-    margin-#{$side}: $value !important;
+    #{$property}-#{$side}: $value !important;
   } @else {
-    margin: $value !important;
+    #{$property}: $value !important;
   }
+}
+
+@mixin beer-margin($value, $side: null) {
+  @include _beer-helper(margin, $value, $side);
+}
+
+@mixin beer-padding($value, $side: null) {
+  @include _beer-helper(padding, $value, $side);
 }
 
 // A text field that fills its text-field box: the site's 12px end padding
@@ -19,5 +27,33 @@
 
   > .field {
     inline-size: 100%;
+  }
+}
+
+// Tables with a sticky header (games list, opening explorer). Separate
+// borders: collapsed ones belong to the table, not the pinned cells, so
+// Chrome painted scrolled rows through the header and its bottom rule
+// scrolled away. Each body cell drops its top border so rules stay 1px.
+// Include in the table's container.
+@mixin separate-borders {
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  tbody td {
+    border-block-start: 0;
+  }
+}
+
+// Include in the thead: pinned at $top, opaque, above the rows (and the
+// games list's hover popup, z-index 1).
+@mixin sticky-head($top: 0) {
+  position: sticky;
+  inset-block-start: $top;
+  z-index: 2;
+
+  > tr > * {
+    background: var(--background);
   }
 }

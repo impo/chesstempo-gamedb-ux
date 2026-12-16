@@ -84,21 +84,21 @@ body.ct-body {
     gap: var(--ctux-space-1);
 
     ct-button > button.transparent {
-      --_size: 2rem; // BeerCSS button height variable
+      --_size: #{tokens.$control-block-sm}; // BeerCSS button height variable
       --_padding: 0 !important;
       @include mixins.beer-margin(0); // .tiny-margin, .bottom-margin
       padding: 0 0.125rem;
     }
 
     :is(ct-button, ct-checkbox) i {
-      --_size: 1.125rem; // BeerCSS icon size variable
+      --_size: #{tokens.$icon-sm}; // BeerCSS icon size variable
     }
 
     // The analysis-chip button's icon is an image.
     ct-button img {
-      inline-size: 1.125rem;
+      inline-size: tokens.$icon-sm;
       min-inline-size: 0;
-      block-size: 1.125rem;
+      block-size: tokens.$icon-sm;
     }
   }
 
@@ -145,7 +145,7 @@ body.ct-body {
   @include mixins.beer-margin(0, block); // .margin: 18px above and below
 
   .field {
-    --_input: 2rem;
+    --_input: #{tokens.$control-block-sm};
 
     // BeerCSS clips a notch out of the select's top border for the floating
     // label; with the label hidden that notch was a gap in the border.
@@ -172,7 +172,7 @@ body.ct-body {
   }
 
   button {
-    --_size: 2rem; // BeerCSS button height variable
+    --_size: #{tokens.$control-block-sm}; // BeerCSS button height variable
   }
 }
 
@@ -207,25 +207,17 @@ body.ct-body {
   }
 
   td i {
-    --_size: 1.125rem; // BeerCSS icon size variable
+    --_size: #{tokens.$icon-sm}; // BeerCSS icon size variable
   }
 
-  // Separate borders: with collapsed borders Chrome paints scrolled rows through
-  // the sticky header. Drop each cell's top border so rules stay 1px, and the
-  // site's 36px radius on the last visible cell (inert while collapsed), which
-  // would otherwise curve each row's rule at the end.
-  table {
-    border-collapse: separate;
-    border-spacing: 0;
-  }
+  // Separate borders for the sticky header (wide layout, below). The site's
+  // 36px radius on the last visible cell (inert while collapsed) would then
+  // curve each row's rule at the end.
+  @include mixins.separate-borders;
 
   :is(th, td) {
     // !important: the site's radius rule is declared !important.
     border-radius: 0 !important;
-  }
-
-  tbody td {
-    border-block-start: 0;
   }
 
   // Opening, event and site are capped at 160px and ellipsized however wide
@@ -275,15 +267,7 @@ body.ct-body {
     }
 
     thead {
-      position: sticky;
-      inset-block-start: 0;
-      // Above the site's hover popup (z-index 1), which otherwise paints the
-      // entry under the pointer over the header while the list scrolls.
-      z-index: 2;
-
-      > tr > * {
-        background: var(--background);
-      }
+      @include mixins.sticky-head;
     }
   }
 }
@@ -294,8 +278,7 @@ body.ct-body {
 // it wrap below) and laid out as label/value pairs on a grid.
 // Player and opening summary panels: compact tab padding.
 :is(.ct-gdb-player-summary-panel, .ct-gdb-opening-summary-panel) .ct-tab-panel {
-  // !important: BeerCSS .padding helper is declared !important.
-  padding: var(--ctux-space-2) var(--ctux-space-3) !important;
+  @include mixins.beer-padding(var(--ctux-space-2) var(--ctux-space-3)); // .padding
 }
 
 .ct-gdb-player-summary-panel {
@@ -333,7 +316,7 @@ body.ct-body {
     flex: 1 1 0;
     min-inline-size: 0;
     font-size: var(--ctux-fs-sm);
-    line-height: 1.35;
+    line-height: tokens.$line-height-tight;
 
     tbody {
       display: grid;
@@ -351,12 +334,6 @@ body.ct-body {
     td {
       padding-block: 0;
       line-height: inherit;
-    }
-
-    // BeerCSS sets :is(th, td) > * { vertical-align: middle }, which drops
-    // the colored percentage spans ~1.5px below the surrounding text.
-    td > * {
-      vertical-align: baseline;
     }
   }
 
@@ -402,7 +379,7 @@ player-opening-summary {
   }
 
   .ct-gdb-opening-summary-opening-out {
-    line-height: 1.35;
+    line-height: tokens.$line-height-tight;
     column-gap: var(--ctux-space-3);
   }
 
@@ -502,21 +479,25 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     > table {
       inline-size: auto;
       font-size: var(--ctux-fs-sm);
-      line-height: 1.35;
+      line-height: tokens.$line-height-tight;
     }
 
     > table td {
       padding: 0 var(--ctux-space-3) 0 0;
       inline-size: auto;
       white-space: nowrap;
-
-      // BeerCSS :is(th, td) > * { vertical-align: middle } drops the colored
-      // percentages below the text.
-      > * {
-        vertical-align: baseline;
-      }
     }
   }
+}
+
+// Player bio and user-page results: BeerCSS sets :is(th, td) > *
+// { vertical-align: middle }, which dropped the colored percentages ~1.5px
+// below the surrounding text.
+:is(
+  .ct-gdb-player-summary-panel .ct-player-info-panel-bio-data,
+  player-info-panel:has(> .ct-player-info-panel-rating-type) > div > table
+) td > * {
+  vertical-align: baseline;
 }
 
 .ct-player-info-panel-rating-type {
@@ -838,12 +819,12 @@ $lists: "openings-list, players-list, ct-players-list";
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: tokens.$control-block-sm;
+  block-size: tokens.$control-block-sm;
   padding: 0;
 
   i {
-    --_size: 1.125rem; // BeerCSS icon size variable
+    --_size: #{tokens.$icon-sm}; // BeerCSS icon size variable
   }
 }
 

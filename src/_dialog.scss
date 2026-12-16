@@ -85,7 +85,7 @@ ct-dialog game-search-form {
       position: static;
       visibility: hidden;
       block-size: 0;
-      padding-block: 0 !important; // BeerCSS .padding helper is !important
+      @include mixins.beer-padding(0, block); // .padding
       overflow: hidden;
     }
 
@@ -448,7 +448,7 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
       // !important: BeerCSS's sibling spacing gives .field an !important
       // top margin.
       margin-block-start: 0 !important;
-      --_input: 2rem; // BeerCSS field height
+      --_input: #{tokens.$control-block-sm}; // BeerCSS field height
 
       > nav {
         block-size: 100%;
