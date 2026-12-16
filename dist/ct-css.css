@@ -227,13 +227,34 @@ html.ctux .ct-gdb-opex caption {
   border-inline: 0;
   border-block-end: 1px solid var(--outline);
 }
+html.ctux .ct-gdb-opex caption {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background: var(--background);
+}
+html.ctux .ct-gdb-opex thead {
+  position: sticky;
+  inset-block-start: calc(var(--ctux-opex-head) + 1px);
+  z-index: 2;
+}
+html.ctux .ct-gdb-opex thead > tr > * {
+  background: var(--background);
+}
+html.ctux .ct-gdb-opex table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html.ctux .ct-gdb-opex tbody td {
+  border-block-start: 0;
+}
 html.ctux .ct-gdb-opex .ct-datatable-action i {
   --_size: var(--ctux-opex-head);
 }
 html.ctux .ct-gdb-opening-name-panel {
   grid-area: opex;
   align-self: start;
-  z-index: 1;
+  z-index: 4;
   inline-size: auto;
   margin-inline: 4px calc(var(--ctux-opex-head) + var(--ctux-space-2));
   pointer-events: none;

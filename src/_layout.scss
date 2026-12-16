@@ -194,6 +194,41 @@
     border-block-end: 1px solid var(--outline);
   }
 
+  // The opening name stays put over the caption row while the table scrolls,
+  // so the caption scrolled away under it and the column headings (the
+  // site's z-index 2) slid over the name, the moves under it. The caption
+  // and headings now stay pinned at the top, opaque, in the stacking order
+  // name > caption > headings > rows, as in the games list.
+  caption {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    background: var(--background);
+  }
+
+  thead {
+    position: sticky;
+    // Below the caption: the icon's line box plus its bottom rule.
+    inset-block-start: calc(var(--ctux-opex-head) + 1px);
+    z-index: 2;
+
+    > tr > * {
+      background: var(--background);
+    }
+  }
+
+  // Separate borders: collapsed ones belong to the table, not the pinned
+  // cells, so the headings' bottom rule scrolled away and rows painted
+  // through it. Drop each cell's top border so rules stay 1px.
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  tbody td {
+    border-block-start: 0;
+  }
+
   .ct-datatable-action i {
     --_size: var(--ctux-opex-head); // BeerCSS icon size variable
   }
@@ -202,7 +237,7 @@
 .ct-gdb-opening-name-panel {
   grid-area: opex;
   align-self: start;
-  z-index: 1;
+  z-index: 4; // over the explorer's pinned caption (3) and headings (2)
   inline-size: auto;
   // Start: the explorer's 4px left padding. End: clear the icon.
   margin-inline: 4px calc(var(--ctux-opex-head) + var(--ctux-space-2));
