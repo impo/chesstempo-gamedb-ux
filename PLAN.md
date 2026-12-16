@@ -15,7 +15,7 @@ A userscript that improves UX for the ChessTempo game database (https://chesstem
 ## Delivery
 - **Default: a Tampermonkey userscript.** It uses `@match https://chesstempo.com/game-database*` and `@grant none`. ChessTempo's CSP blocks inline `<style>` (so `GM_addStyle` does nothing); the script adopts a constructable stylesheet instead. The build writes the CSS into `dist/chesstempo-gamedb-ux.user.js`.
 - **Ceiling: a Chrome MV3 extension.** It would contain only a `manifest.json` with a `content_scripts.css` entry. We only build it if Tampermonkey turns out to be a blocker.
-- **Toggle:** the userscript adds `html.ctux` to the page, and every rule is scoped under that class. Alt+Shift+C flips the class, so before/after screenshots come from the same tab and the same game state.
+- **Scope:** the userscript adds `html.ctux` to the page, and every rule is scoped under that class. Flipping the class from the console (no shortcut since 1.0.0) gives before/after screenshots from the same tab and the same game state.
 
 ## Layout
 ```
@@ -28,7 +28,7 @@ src/
   _density.scss      # control sizing, games list compaction (goal 3)
 userscript/
   header.js          # Tampermonkey metadata
-  body.js            # adopts the stylesheet, toggle, live layout measurements, small behaviors CSS can't do
+  body.js            # adopts the stylesheet, live layout measurements, small behaviors CSS can't do
   dev.user.js        # dev loader that @requires the local build
 tools/audit.js       # in-page snippet: contrast audit, layout metrics
 build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/chesstempo-gamedb-ux.user.js
@@ -44,7 +44,7 @@ build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/c
 ## Phases (each ends at a human checkpoint)
 | # | Phase | Status | Result |
 |---|-------|--------|--------|
-| 0 | Tooling | Done | Sass build, userscript with toggle, dev loader |
+| 0 | Tooling | Done | Sass build, userscript with toggle (removed after 1.0.0), dev loader |
 | 1 | Recon | Done | Ranking: games list/density, centering, contrast, controls; board coordinates dropped |
 | 2 | Contrast | Done | 414 failing elements → 0 (wordmark fixed later via `.primary-text`) |
 | 3 | Centering | Done | Board center offset −978px → −4px at 2560; three columns from 75em |
@@ -88,7 +88,7 @@ Phase 5:
 
 ## Visual comparison loop (per change)
 1. Claude in Chrome opens the page in a new tab. Window size is whatever the user has set; a maximized window can't be resized by the tools.
-2. Screenshot with the toggle off, then on.
+2. Screenshot with `html.ctux` removed, then restored (JS tool).
 3. Measure with the JS tool: contrast failures, center offset, visible row count, panel overlaps, and layout stability over time where relevant.
 4. Show the user the pair and the numbers, iterate on feedback, then commit.
 

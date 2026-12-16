@@ -1,17 +1,14 @@
 (() => {
   "use strict";
-  // ChessTempo's CSP blocks inline <style> (so GM_addStyle silently does nothing).
-  // Constructable stylesheets aren't subject to style-src, and adopted sheets
-  // cascade after every document stylesheet, so ours wins specificity ties.
+  // Construct stylesheet to load despite CSP blocking <style>
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(CTUX_CSS);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
   const root = document.documentElement;
   root.classList.add("ctux");
-  // The wide layout caps the opening explorer from a live measurement,
-  // published on <html>:
-  // --ctux-opex-max: room for the opening explorer, from its top to the board's.
+  // Wide layout published on <html>
+  // --ctux-opex-max: room for the opening explorer
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
     if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
@@ -20,24 +17,18 @@
   const measure = () => {
     const board = document.querySelector(".ct-gdb-boardmovelist-panel");
     if (board) {
-      // Use the bottom of the board's contents: the panel itself stretches with
-      // its grid area, which a long move list would otherwise inflate.
+      // Use the bottom of the board's contents (panel scales w grid area)
       const boardBottom = Math.max(
         ...[...board.children].map((child) => child.getBoundingClientRect().bottom),
       );
-      // The opening explorer gets the room below the quick search, down to
-      // the same line, so no column outgrows the board and pushes the games
-      // list down.
+      // The opening explorer gets the room below quick search and aligns to board bottom
       const opex = document.querySelector(".ct-gdb-opex");
-      // Floored: rounding up could overshoot the board by a pixel.
+      // floor to avoid overshooting board bottom
       if (opex) setVar("--ctux-opex-max", Math.floor(boardBottom - opex.getBoundingClientRect().top));
     }
   };
-  // Measure whenever something that moves these lines resizes: the board
-  // and what sits above the panels (toolbar, player summary,
-  // quick search). Not the page: the games list fills the viewport, so the
-  // page keeps its size through all of these. Each is watched as soon as it
-  // appears (observing also measures once).
+
+  // Set observer for panel resizes
   const observer = new ResizeObserver(measure);
   const panels = [
     ".ct-gdb-boardmovelist-panel",
@@ -56,14 +47,13 @@
     }
   };
 
-  // User page rating formats: one details section open at a time. After a
-  // user's click (or Enter/Space) on a format's Details toggle, press the
-  // toggle of every other open section. Only trusted events act, so our own
-  // clicks don't cascade; nothing happens with the style toggled off.
+  // User page rating formats
   document.addEventListener("click", (e) => {
     if (!e.isTrusted || !root.classList.contains("ctux")) return;
     const format = e.target.closest?.(".ct-player-info-panel-rating-type");
     if (!format || !e.target.closest(".ct-gdb-toggle-player-info-details")) return;
+
+    // Time control details open with mutual exclusivity
     for (const other of format.parentElement.querySelectorAll(":scope > .ct-player-info-panel-rating-type")) {
       const details = other.nextElementSibling;
       if (other === format || !details || details.classList.contains("ct-hidden")) continue;
@@ -71,16 +61,11 @@
     }
   });
 
-  // Opening preview boards (opening cells in the openings list and the games
-  // list, opening names in a player's Opening Stats): the site centers the
-  // hover board over the whole cell, about 900px wide in the openings list
-  // (the name's span in Opening Stats, about 580px), so it showed at one x
-  // whatever was hovered, and shows it anywhere over the cell. While the pointer is over such a
-  // cell, body[data-ctux-tip] says whether it is on the name's link ("link")
-  // or only on the cell ("cell", where the style hides the board). On the
-  // link, publish where the board goes: centered above the link's visible
-  // part (the games list cuts long names off with an ellipsis), kept in the
-  // viewport, below the link when there's no room above.
+  // Opening theory previews
+
+  // body[data-ctux-tip] says whether it is on the opening's link or cell.
+  // Link: preview centered above the link's visible part
+  // Cell: do not render preview
   const tipGap = 8;
   const tipCell = ".ct-game-list-game-opening-cell, .ct-gdb-opening-summary-name";
   document.addEventListener(
@@ -110,11 +95,8 @@
     },
     { passive: true },
   );
-  // The site starts the preview (and, when it has the opening's last move,
-  // the move's animation 250ms later) once the pointer rests anywhere over
-  // the cell, so off the link the animation could play out unseen. Keep the
-  // site's pointerover off the blank part of the cell: the preview then
-  // starts only once the pointer is on the link.
+
+  // Make sure opening preview animation works
   window.addEventListener(
     "pointerover",
     (e) => {
@@ -126,10 +108,7 @@
     true,
   );
 
-  // Game header: a click on its blank space (anything but a link or the
-  // edit icon) toggles the event/site/date details in place of the player
-  // names (the style crossfades on data-ctux-details). A click that ends a
-  // text selection leaves it alone, so the details can still be copied.
+  // Game header toggle for event details on clicking blank space
   document.addEventListener("click", (e) => {
     if (!root.classList.contains("ctux")) return;
     const header = e.target.closest?.(".ct-gdb-game-header.ct-game-header-compact");
@@ -138,13 +117,8 @@
     header.toggleAttribute("data-ctux-details");
   });
 
-  // Dialogs: the site opens some at the top edge (Setup Board) and never
-  // re-centers one whose content grows (Advanced Search's Material Search
-  // tab, which ran off the bottom). Center each dialog vertically whenever it
-  // opens or resizes, until it is dragged by its header (the site's drag
-  // handle) during this opening. A dragged dialog that grows past the bottom
-  // of the viewport (less a 1rem margin) moves up just enough to fit, never
-  // above the top edge, as dragging it back would.
+  // Center each dialog vertically whenever it opens/resizes
+  // A dragged dialog that grows past the bottom should scale to fit in viewport
   const dragged = new WeakSet();
   document.addEventListener(
     "pointerdown",
@@ -178,6 +152,7 @@
       }
     }
   });
+
   // Some dialogs (Settings) are positioned by the site after their last
   // resize, at top 0: center again when the site rewrites the position.
   const moved = new MutationObserver((records) => {
@@ -203,31 +178,10 @@
     watchPanels();
   }).observe(document.documentElement, { childList: true, subtree: true });
 
-  // Games list opening/event/site: the site's hover popup shows on every entry.
-  // Mark entries that are actually cut off as the pointer enters, so the style
-  // can keep the popup for those only. Set before the hover paints, so no flash.
+  // Games list opening/event/site: only render hover box on cut-off entries
   const clippable = ".ct-game-list-game-opening, .ct-game-list-game-event, .ct-game-list-game-site";
   document.addEventListener("mouseover", (e) => {
     const cell = e.target.closest?.(clippable);
     if (cell) cell.toggleAttribute("data-ctux-clipped", cell.scrollWidth > cell.clientWidth);
   });
-
-  // Alt+Shift+C toggles the style for before/after comparison. The key is
-  // consumed (capture phase, default prevented, propagation stopped, key-up
-  // included) so neither the site's keyboard shortcuts nor the browser also act on it.
-  const isToggle = (e) => e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === "KeyC";
-  const consume = (e) => {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-  };
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (!isToggle(e)) return;
-      consume(e);
-      if (!e.repeat) root.classList.toggle("ctux");
-    },
-    true,
-  );
-  window.addEventListener("keyup", (e) => isToggle(e) && consume(e), true);
 })();

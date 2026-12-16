@@ -2,6 +2,7 @@
   "name": "chesstempo-gamedb-ux",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Userscript that improves UX for the ChessTempo game database: contrast, centering and density (Sass + Tampermonkey)",
   "scripts": {
     "build": "node build.mjs",
