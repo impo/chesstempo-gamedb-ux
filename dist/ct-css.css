@@ -181,7 +181,7 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
     grid-template-rows: auto auto auto auto auto auto minmax(24rem, 1fr);
-    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  analysis" "gameslist      gameslist      gameslist";
+    grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  movelist" "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
   html.ctux .ct-gdb-boardmovelist-panel {
@@ -200,7 +200,9 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     margin-inline-end: var(--ctux-space-1);
   }
   html.ctux .ct-gdb-move-list {
-    height: var(--ctux-movelist-max, auto) !important;
+    align-self: start;
+    contain: size;
+    height: 60% !important;
   }
   html.ctux .ct-gdb-move-list .ct-move-list-container {
     block-size: auto !important;
@@ -210,10 +212,12 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     display: none;
   }
   html.ctux .ct-gdb-analysis-tabs {
+    grid-area: movelist;
+    align-self: end;
+    block-size: 40%;
     display: flex;
     flex-direction: column;
     contain: size;
-    min-block-size: var(--ctux-tabs-min, 12rem);
   }
   html.ctux .ct-gdb-analysis-tabs > ct-tabs {
     display: flex;

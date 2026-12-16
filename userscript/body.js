@@ -9,40 +9,17 @@
 
   const root = document.documentElement;
   root.classList.add("ctux");
-  // The wide layout sizes three panels from live measurements, published as
-  // custom properties on <html>:
-  // --ctux-movelist-max: room beside the board for the move list, less that floor.
-  // --ctux-tabs-min: the floor of the tabs panel below the moves (engine,
-  // related openings...), which fills whatever the move list leaves (CSS):
-  // the engine tab's full height, so its lines never hide below a scroll,
-  // but at most half that room, so the move list always keeps half.
+  // The wide layout caps the opening explorer from a live measurement,
+  // published on <html>:
   // --ctux-opex-max: room for the opening explorer, from its top to the board's.
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
     if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
   };
   const observed = new WeakSet();
-  // The engine tab's full height (tab strip included), from the bottom of its
-  // contents, so a capped (scrolling) pane still reports what it needs. Kept
-  // from the last time the engine tab showed, so the cap doesn't change as
-  // other tabs are picked.
-  let engineNeed = 0;
-  const measureEngine = (tabs) => {
-    const pane = tabs.querySelector(".ct-gdb-engine");
-    if (!pane?.offsetParent) return;
-    const top = pane.getBoundingClientRect().top - pane.scrollTop;
-    const bottom = Math.max(...[...pane.children].map((child) => child.getBoundingClientRect().bottom));
-    const tabsBox = tabs.getBoundingClientRect();
-    const paneBox = pane.getBoundingClientRect();
-    engineNeed =
-      paneBox.top - tabsBox.top + (bottom - top) +
-      parseFloat(getComputedStyle(pane).paddingBlockEnd) + (tabsBox.bottom - paneBox.bottom);
-  };
   const measure = () => {
     const board = document.querySelector(".ct-gdb-boardmovelist-panel");
-    const moves = document.querySelector(".ct-gdb-move-list");
-    const engine = document.querySelector(".ct-gdb-analysis-tabs");
-    if (board && moves && engine) {
+    if (board) {
       // Use the bottom of the board's contents: the panel itself stretches with
       // its grid area, which a long move list would otherwise inflate.
       const boardBottom = Math.max(
@@ -54,15 +31,10 @@
       const opex = document.querySelector(".ct-gdb-opex");
       // Floored: rounding up could overshoot the board by a pixel.
       if (opex) setVar("--ctux-opex-max", Math.floor(boardBottom - opex.getBoundingClientRect().top));
-      const room = boardBottom - moves.getBoundingClientRect().top;
-      measureEngine(engine);
-      const tabsMin = Math.min(room / 2, Math.ceil(engineNeed) || room / 2);
-      setVar("--ctux-tabs-min", tabsMin);
-      setVar("--ctux-movelist-max", room - tabsMin);
     }
   };
-  // Measure whenever something that moves these lines resizes: the board,
-  // the engine tabs, and what sits above the panels (toolbar, player summary,
+  // Measure whenever something that moves these lines resizes: the board
+  // and what sits above the panels (toolbar, player summary,
   // quick search). Not the page: the games list fills the viewport, so the
   // page keeps its size through all of these. Each is watched as soon as it
   // appears (observing also measures once).
@@ -70,12 +42,9 @@
   const panels = [
     ".ct-gdb-boardmovelist-panel",
     ".ct-gdb-main-board",
-    ".ct-gdb-analysis-tabs",
     ".ct-gdb-toolbar",
     ".ct-gdb-player-summary-panel",
     ".ct-gdb-quick-search",
-    // The engine pane keeps its capped size as lines appear; its lines don't.
-    ".ct-gdb-engine .ct-analysis-lines-out",
   ];
   const watchPanels = () => {
     for (const selector of panels) {

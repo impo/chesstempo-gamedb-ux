@@ -92,12 +92,10 @@
     // min-content floor: if the board is resized very large, overflow scrolls
     // instead of the side panels collapsing under the board.
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    // The move list spans the search row plus its own auto row, so a longer
-    // list only grows that row (the search row is already at its content size).
+    // The right column is one area for the move list and the tabs panel under
+    // it, split 60/40 (below); neither sizes the rows, so the board does.
     // The opening name has no row: it sits on the explorer's caption (below).
-    // The board's spare height lands in the empty row under the engine, so the
-    // engine follows the moves instead of the board's foot. That row is auto,
-    // not 1fr: the games list's row takes the rest of the viewport (below), and
+    // The rows are auto, not 1fr: the games list's row takes the rest of the viewport (below), and
     // a second flexible row would share it (or, at a small fr, give the board
     // no room at all).
     grid-template-rows: auto auto auto auto auto auto minmax(tokens.$games-min, 1fr);
@@ -106,8 +104,8 @@
       "openingsummary openingsummary openingsummary"
       "quicksearch    boardmovelist  movelist"
       "opex           boardmovelist  movelist"
-      "opex           boardmovelist  analysis"
-      "opex           boardmovelist  analysis"
+      "opex           boardmovelist  movelist"
+      "opex           boardmovelist  movelist"
       "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
@@ -142,13 +140,15 @@
   }
 
   // The move list and its scroll container carry the drag handle's saved height
-  // inline; instead it keeps one height whatever the number of moves: the room
-  // beside the board less the tabs panel's floor (--ctux-movelist-max,
-  // measured by the userscript), and scrolls.
+  // inline; instead it keeps one height whatever the number of moves: 60% of
+  // the column beside the board, and scrolls. contain: size keeps the moves
+  // from sizing the rows, so the board sets the column's height.
   // !important: overrides the inline styles. The handle no longer does anything,
   // so hide it.
   .ct-gdb-move-list {
-    height: var(--ctux-movelist-max, auto) !important;
+    align-self: start;
+    contain: size;
+    height: 60% !important;
 
     .ct-move-list-container {
       block-size: auto !important;
@@ -160,19 +160,18 @@
     }
   }
 
-  // The tabs panel below the moves (engine, Related Openings...) fills what
-  // the move list leaves, down to the board's foot: its area spans the rows
-  // under the engine, where the board's spare height lands, and contain: size
-  // keeps its content (Related Openings lists dozens of lines) from sizing
-  // the rows. The move list comes first: it keeps the room beside the
-  // board less this panel's floor (--ctux-tabs-min: the
-  // engine tab's full height, at most half the room; both measured by the
-  // userscript). The active tab scrolls inside the panel.
+  // The tabs panel below the moves (engine, Related Openings...) shares the
+  // move list's area: the other 40%, down to the board's foot, however many
+  // engine lines or related openings it shows (it grew upward over the moves
+  // with more engine lines); contain: size keeps its content from sizing the
+  // rows, and the active tab scrolls inside it.
   .ct-gdb-analysis-tabs {
+    grid-area: movelist;
+    align-self: end;
+    block-size: 40%;
     display: flex;
     flex-direction: column;
     contain: size;
-    min-block-size: var(--ctux-tabs-min, 12rem);
 
     > ct-tabs {
       display: flex;
