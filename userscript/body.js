@@ -75,6 +75,18 @@
     }
   });
 
+  // Game header: a click on its blank space (anything but a link or the
+  // edit icon) toggles the event/site/date details in place of the player
+  // names (the style crossfades on data-ctux-details). A click that ends a
+  // text selection leaves it alone, so the details can still be copied.
+  document.addEventListener("click", (e) => {
+    if (!root.classList.contains("ctux")) return;
+    const header = e.target.closest?.(".ct-gdb-game-header.ct-game-header-compact");
+    if (!header || e.target.closest("a, button, input, select, textarea, ct-icon, [role=button]")) return;
+    if (!getSelection().isCollapsed) return;
+    header.toggleAttribute("data-ctux-details");
+  });
+
   // Dialogs: the site opens some at the top edge (Setup Board) and never
   // re-centers one whose content grows (Advanced Search's Material Search
   // tab, which ran off the bottom). Center each dialog vertically whenever it

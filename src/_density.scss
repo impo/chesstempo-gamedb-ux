@@ -478,15 +478,19 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
 // bold and wrapped, with the result trailing on their line; hovering
 // appended the event, site, round, date and Problems link below, growing
 // the header and pushing the board down. Now smaller, the result on its own
-// line, and the details share the names' grid cell: hover (or focus on the
-// Problems link) crossfades the names out and the details in, so the
-// header keeps one height. The hidden block takes no pointer events.
+// line, and the details share the names' grid cell: a click on the header's
+// blank space (body.js sets data-ctux-details; a second click clears it), or
+// keyboard focus on a Problems link, crossfades the names out and the
+// details in, so the header keeps one height. Hover did this at first, which
+// hid the player links as the pointer reached them. Keyboard focus on a
+// player link brings the names back. The hidden block takes no pointer events.
 .ct-gdb-game-header.ct-game-header-compact {
   display: grid;
   grid-template-columns: minmax(0, 1fr); // not wider than the header, so the details can truncate
   align-items: center;
   font-size: var(--ctux-fs-sm);
   line-height: 1.4;
+  cursor: pointer; // the blank space toggles the details
 
   > :is(.ct-game-header-players-and-result, .ct-game-header-event-site-round-eco-year) {
     grid-area: 1 / 1;
@@ -528,7 +532,7 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
     pointer-events: none;
   }
 
-  &:is(:hover, :has(.ct-game-header-event-site-round-eco-year :focus-visible)) {
+  &:is([data-ctux-details], :has(.ct-game-header-event-site-round-eco-year :focus-visible)):not(:has(.ct-game-header-players-and-result :focus-visible)) {
     > .ct-game-header-players-and-result {
       opacity: 0;
       transform: translateY(-0.5rem);
