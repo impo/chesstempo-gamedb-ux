@@ -86,16 +86,16 @@ const CT_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.25
     }
   });
 
-  // Opening preview boards (opening cells in the openings list): the site
-  // centers the hover board over the whole cell, about 900px wide, so it
-  // showed at one x however far along the name the pointer was. While the
-  // pointer is over such a cell, publish where the board should go (centered
-  // just above the pointer, kept in the viewport, below the pointer when
-  // there's no room above); the style applies it under body[data-ctux-tip].
-  // The site shows the board anywhere over the cell; the attribute's value
-  // says whether the pointer is on the name's link ("link") or only on the
-  // cell ("cell"), where the style hides the board.
-  const tipGap = 12;
+  // Opening preview boards (opening cells in the openings list and the games
+  // list): the site centers the hover board over the whole cell, about 900px
+  // wide in the openings list, so it showed at one x whatever was hovered,
+  // and shows it anywhere over the cell. While the pointer is over such a
+  // cell, body[data-ctux-tip] says whether it is on the name's link ("link")
+  // or only on the cell ("cell", where the style hides the board). On the
+  // link, publish where the board goes: centered above the link's visible
+  // part (the games list cuts long names off with an ellipsis), kept in the
+  // viewport, below the link when there's no room above.
+  const tipGap = 8;
   document.addEventListener(
     "mousemove",
     (e) => {
@@ -104,15 +104,21 @@ const CT_CSS = "html.ctux {\n  scrollbar-gutter: stable;\n  --ctux-space-1: 0.25
         if (document.body.hasAttribute("data-ctux-tip")) document.body.removeAttribute("data-ctux-tip");
         return;
       }
-      const tip = document.querySelector(".ct-tooltip.is-active:has(> .ct-position-tooltip)");
-      const w = tip?.offsetWidth || 166;
-      const h = tip?.offsetHeight || 166;
-      const x = Math.min(Math.max(e.clientX - w / 2, 4), window.innerWidth - w - 4);
-      let y = e.clientY - h - tipGap;
-      if (y < 4) y = e.clientY + 2 * tipGap; // clear the pointer below it
-      setVar("--ctux-tip-x", x);
-      setVar("--ctux-tip-y", y);
-      const on = e.target.closest(".ct-game-list-game-opening-cell a") ? "link" : "cell";
+      const link = e.target.closest(".ct-game-list-game-opening-cell a");
+      if (link) {
+        const tip = document.querySelector(".ct-tooltip.is-active:has(> .ct-position-tooltip)");
+        const w = tip?.offsetWidth || 166;
+        const h = tip?.offsetHeight || 166;
+        const box = (link.parentElement.closest(".ct-game-list-game-opening") || cell).getBoundingClientRect();
+        const r = link.getClientRects()[0] || link.getBoundingClientRect();
+        const center = (Math.max(r.left, box.left) + Math.min(r.right, box.right)) / 2;
+        const x = Math.min(Math.max(center - w / 2, 4), window.innerWidth - w - 4);
+        let y = r.top - h - tipGap;
+        if (y < 4) y = r.bottom + tipGap;
+        setVar("--ctux-tip-x", x);
+        setVar("--ctux-tip-y", y);
+      }
+      const on = link ? "link" : "cell";
       if (document.body.getAttribute("data-ctux-tip") !== on) document.body.setAttribute("data-ctux-tip", on);
     },
     { passive: true },

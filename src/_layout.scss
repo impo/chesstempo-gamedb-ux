@@ -194,7 +194,7 @@
 
 // Opening preview boards: the site centers the hover board over the whole
 // opening cell (fixed, inline left/top). While the pointer is over an opening
-// cell, body.js publishes a spot just above the pointer; follow it. The site
+// cell, body.js publishes a spot centered just above the name's link. The site
 // shows the board anywhere over the cell, which spans the column far past the
 // name; only the name's link shows it (body.js sets "cell" off the link).
 // Both kinds of preview: a static fen-board, or a chess-board that plays the
