@@ -544,6 +544,11 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
   td.ct-player-info-panel-rating-type-name {
     grid-area: 1 / 1;
     inline-size: auto;
+  }
+
+  // Colored like a link, and like the other panel links (_contrast.scss)
+  // underlined only on hover, which lands on the invisible button over it.
+  &:has(button:hover) .ct-player-info-panel-rating-type-name {
     text-decoration: underline;
   }
 
