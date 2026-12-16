@@ -692,11 +692,13 @@ html.ctux :is(openings-list, players-list, ct-players-list):has(> :is(.ct-gdb-op
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--ctux-space-3) var(--ctux-space-6);
   font-size: var(--ctux-fs-sm);
 }
 html.ctux :is(openings-list, players-list, ct-players-list):has(> :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline)) > ct-datatable {
   flex: 1 1 100%;
+  margin-inline: 0;
   max-inline-size: 64rem;
 }
 html.ctux :is(openings-list, players-list, ct-players-list):has(> :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline)) > ct-button {

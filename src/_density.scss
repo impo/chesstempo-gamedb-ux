@@ -571,12 +571,17 @@ $lists: "openings-list, players-list, ct-players-list";
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  // Centered: the search row's lines and the table under it (the view
+  // selector is in the page toolbar above, so it stays put).
+  justify-content: center;
   gap: var(--ctux-space-3) var(--ctux-space-6);
   font-size: var(--ctux-fs-sm);
 
   > ct-datatable {
-    // Alone on its line; shrinks to fit beside the site's 8px start margin.
+    // Alone on its line, centered (without the site's 8px start margin,
+    // which put it off center).
     flex: 1 1 100%;
+    margin-inline: 0;
     // One width for all three tables, about the openings table's natural
     // width (1085px at 2560: names plus 305px result bars; players 585px,
     // CT players 770px). The site stretched each to the view (2181px),
