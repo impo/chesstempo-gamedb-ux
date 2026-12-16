@@ -197,13 +197,15 @@
 // cell, body.js publishes a spot just above the pointer; follow it. The site
 // shows the board anywhere over the cell, which spans the column far past the
 // name; only the name's link shows it (body.js sets "cell" off the link).
+// Both kinds of preview: a static fen-board, or a chess-board that plays the
+// opening's last move when the site has that move; .ct-position-tooltip wraps either.
 // !important: overrides the inline left/top and visibility.
-body[data-ctux-tip] .ct-tooltip:has(fen-board) {
+body[data-ctux-tip] .ct-tooltip:has(> .ct-position-tooltip) {
   left: var(--ctux-tip-x) !important;
   top: var(--ctux-tip-y) !important;
 }
 
-body[data-ctux-tip="cell"] .ct-tooltip:has(fen-board) {
+body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
   visibility: hidden !important;
 }
 

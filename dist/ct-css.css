@@ -230,11 +230,11 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     z-index: 20;
   }
 }
-html.ctux body[data-ctux-tip] .ct-tooltip:has(fen-board) {
+html.ctux body[data-ctux-tip] .ct-tooltip:has(> .ct-position-tooltip) {
   left: var(--ctux-tip-x) !important;
   top: var(--ctux-tip-y) !important;
 }
-html.ctux body[data-ctux-tip=cell] .ct-tooltip:has(fen-board) {
+html.ctux body[data-ctux-tip=cell] .ct-tooltip:has(> .ct-position-tooltip) {
   visibility: hidden !important;
 }
 html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {

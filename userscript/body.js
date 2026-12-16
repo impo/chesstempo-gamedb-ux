@@ -93,7 +93,7 @@
         if (document.body.hasAttribute("data-ctux-tip")) document.body.removeAttribute("data-ctux-tip");
         return;
       }
-      const tip = document.querySelector(".ct-tooltip.is-active:has(fen-board)");
+      const tip = document.querySelector(".ct-tooltip.is-active:has(> .ct-position-tooltip)");
       const w = tip?.offsetWidth || 166;
       const h = tip?.offsetHeight || 166;
       const x = Math.min(Math.max(e.clientX - w / 2, 4), window.innerWidth - w - 4);
@@ -105,6 +105,21 @@
       if (document.body.getAttribute("data-ctux-tip") !== on) document.body.setAttribute("data-ctux-tip", on);
     },
     { passive: true },
+  );
+  // The site starts the preview (and, when it has the opening's last move,
+  // the move's animation 250ms later) once the pointer rests anywhere over
+  // the cell, so off the link the animation could play out unseen. Keep the
+  // site's pointerover off the blank part of the cell: the preview then
+  // starts only once the pointer is on the link.
+  window.addEventListener(
+    "pointerover",
+    (e) => {
+      if (!root.classList.contains("ctux")) return;
+      if (e.target.closest?.(".ct-game-list-game-opening-cell") && !e.target.closest("a")) {
+        e.stopPropagation();
+      }
+    },
+    true,
   );
 
   // Game header: a click on its blank space (anything but a link or the
