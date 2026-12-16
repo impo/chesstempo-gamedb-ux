@@ -227,7 +227,7 @@ html.ctux .ct-gdb-opex caption {
   border-inline: 0;
   border-block-end: 1px solid var(--outline);
 }
-html.ctux .ct-gdb-opex caption {
+html.ctux .ct-gdb-opex ct-datatable.ct-opex-table caption.ct-datatable-heading {
   position: sticky;
   inset-block-start: 0;
   z-index: 3;

@@ -199,7 +199,11 @@
   // site's z-index 2) slid over the name, the moves under it. The caption
   // and headings now stay pinned at the top, opaque, in the stacking order
   // name > caption > headings > rows, as in the games list.
-  caption {
+  // Selector: the site clears the caption's background with
+  // `.ct-opening-explorer ct-datatable.ct-datatable-has-heading.ct-opex-table
+  // .ct-datatable-heading` (0,4,1), so rows showed through it once scrolled
+  // past its height (1.d4 Nf6); this outranks it without !important.
+  ct-datatable.ct-opex-table caption.ct-datatable-heading {
     position: sticky;
     inset-block-start: 0;
     z-index: 3;
