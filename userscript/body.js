@@ -11,11 +11,11 @@
   root.classList.add("ctux");
   // The wide layout sizes three panels from live measurements, published as
   // custom properties on <html>:
-  // --ctux-movelist-max: room beside the board for the move list, after the engine.
-  // --ctux-tabs-max: the most the tabs panel below the moves (engine, related
-  // openings...) may take: half that room, so the move list keeps the rest,
-  // but at least the engine tab's full height (up to the whole room), so the
-  // engine's lines never hide below a scroll (narrow windows wrap its controls).
+  // --ctux-movelist-max: room beside the board for the move list, less that floor.
+  // --ctux-tabs-min: the floor of the tabs panel below the moves (engine,
+  // related openings...), which fills whatever the move list leaves (CSS):
+  // the engine tab's full height, so its lines never hide below a scroll,
+  // but at most half that room, so the move list always keeps half.
   // --ctux-opex-max: room for the opening explorer, from its top to the board's.
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
@@ -56,11 +56,9 @@
       if (opex) setVar("--ctux-opex-max", Math.floor(boardBottom - opex.getBoundingClientRect().top));
       const room = boardBottom - moves.getBoundingClientRect().top;
       measureEngine(engine);
-      setVar("--ctux-tabs-max", Math.min(room, Math.max(room / 2, Math.ceil(engineNeed))));
-      setVar(
-        "--ctux-movelist-max",
-        room - engine.getBoundingClientRect().height,
-      );
+      const tabsMin = Math.min(room / 2, Math.ceil(engineNeed) || room / 2);
+      setVar("--ctux-tabs-min", tabsMin);
+      setVar("--ctux-movelist-max", room - tabsMin);
     }
   };
   // Measure whenever something that moves these lines resizes: the board,

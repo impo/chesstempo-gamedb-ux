@@ -107,7 +107,7 @@
       "quicksearch    boardmovelist  movelist"
       "opex           boardmovelist  movelist"
       "opex           boardmovelist  analysis"
-      "opex           boardmovelist  ."
+      "opex           boardmovelist  analysis"
       "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
@@ -160,27 +160,40 @@
     }
   }
 
-  // The tabs panel below the moves grew with its content: Related Openings
-  // lists dozens of lines, which left the move list no room at all (0px).
-  // Capped at half the room beside the board, or the engine tab's full height
-  // if more (--ctux-tabs-max, measured by the userscript; narrow windows wrap
-  // the engine controls, which hid its lines below a scroll); the active tab
-  // scrolls inside it.
+  // The tabs panel below the moves (engine, Related Openings...) fills what
+  // the move list leaves, down to the board's foot: its area spans the rows
+  // under the engine, where the board's spare height lands, and contain: size
+  // keeps its content (Related Openings lists dozens of lines) from sizing
+  // the rows. The move list comes first: it grows with the moves up to the
+  // room beside the board less this panel's floor (--ctux-tabs-min: the
+  // engine tab's full height, at most half the room; both measured by the
+  // userscript), then scrolls. The active tab scrolls inside the panel.
   .ct-gdb-analysis-tabs {
     display: flex;
     flex-direction: column;
-    max-block-size: var(--ctux-tabs-max, none);
+    contain: size;
+    min-block-size: var(--ctux-tabs-min, 12rem);
 
     > ct-tabs {
       display: flex;
       flex-direction: column;
-      flex: 0 1 auto;
+      flex: 1 1 0;
       min-block-size: 0;
 
       > .ct-tab-panel.active {
+        flex: 1 1 0;
         min-block-size: 0;
         overflow-y: auto;
       }
+    }
+
+    // Related Openings: the site fixes it at 200px with its own scroll, so in
+    // a taller panel it stopped short and in a shorter one it scrolled
+    // inside the panel's scroll. Its natural height; the panel scrolls.
+    related-openings {
+      align-self: flex-start; // not stretched to the panel (a flex row)
+      block-size: auto;
+      overflow-y: visible;
     }
   }
 
