@@ -14,6 +14,8 @@ html.ctux {
   --ctux-max-width: max(86vw, 120rem);
   --ctux-primary-text-fg: #995700;
   --ctux-primary-text-bg: #fffaf5;
+  --ctux-brand-fg: #422d00;
+  --ctux-brand-bg: #ffab40;
   --ctux-primary-text-menu-fg: #995700;
   --ctux-primary-text-menu-bg: #eee6de;
   --ctux-muted-fg: #666666;
@@ -58,29 +60,27 @@ html.ctux {
   --ctux-draw-end-bg: #6f6f6f;
 }
 html.ctux body.ct-beer-theme.light {
+  --primary: var(--ctux-primary-text-fg);
   --secondary: var(--ctux-muted-fg);
   --tertiary: var(--ctux-tertiary-bg);
 }
-html.ctux :is(a.ct-route-link, .ct-gdb-opening-summary-name a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
+html.ctux body.ct-beer-theme.light :is(:is(.button, button):not(.border, .transparent),
+.primary,
+nav.primary-container :is(button, a, li).active,
+nav.primary > button,
+.ct-fab-menu-item,
+.ct-tree-selected,
+.ct-candidate-moves-current) {
+  --primary: var(--ctux-brand-bg);
+}
+html.ctux :focus-visible {
+  outline-color: var(--ctux-focus-fg);
+}
+html.ctux :is(.ct-matches-parent-line, .ct-gdb-opening-summary-name a) {
   color: var(--ctux-primary-text-fg);
 }
 html.ctux .ct-opex-table table .ct-opex-cand-current-move {
   color: var(--ctux-primary-text-fg);
-}
-html.ctux :focus-visible,
-html.ctux :is(.switch, .checkbox, .radio) > :focus-visible + span::before,
-html.ctux :is(.switch, .checkbox, .radio) > :focus-visible + span::after,
-html.ctux .slider > input:focus-visible::-webkit-slider-thumb {
-  outline-color: var(--ctux-focus-fg);
-}
-html.ctux .field.border:not(.invalid) > :is(input, textarea, select):focus {
-  border-color: var(--ctux-focus-fg);
-}
-html.ctux .field.label.border:not(.fill, .invalid) > :focus + label::after {
-  border-block-start-color: var(--ctux-focus-fg);
-}
-html.ctux .field:not(.border, [class*=round], .invalid) > :is(input, textarea, select):focus {
-  border-block-end-color: var(--ctux-focus-fg);
 }
 html.ctux :is(.ct-gdb-view-game-database .ct-gdb-db-view-button,
 .ct-gdb-view-openings .ct-gdb-openings-view-button,
@@ -99,9 +99,6 @@ html.ctux .ct-gdb-user-games-username-link {
 html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container, .ct-gdb-opening-summary-name) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible),
 html.ctux .ct-gdb-user-games-username-link:is(:hover, :focus-visible) {
   text-decoration: underline;
-}
-html.ctux body.ct-beer-theme.light .primary-text {
-  color: var(--ctux-primary-text-fg) !important;
 }
 html.ctux .ct-header .grey-text {
   color: var(--ctux-muted-fg) !important;
@@ -162,9 +159,6 @@ html.ctux .ct-gdb-player-summary-panel .red-text {
 }
 html.ctux .ct-gdb-player-summary-panel .draw-text {
   color: var(--ctux-draw-text-fg);
-}
-html.ctux :is(.ct-gdb-user-games-username-link, .ct-player-info-panel-rating-type td.ct-player-info-panel-rating-type-name) {
-  color: var(--ctux-primary-text-fg);
 }
 html.ctux .ct-data-table tbody .ct-gdgl-player-result-won .ct-gdbgl-result-column-td a {
   color: var(--ctux-perf-good-fg);

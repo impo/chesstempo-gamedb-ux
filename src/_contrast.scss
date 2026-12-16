@@ -6,53 +6,49 @@
 // --secondary and --tertiary fail everywhere they're used as text or under white text.
 // The site defines its palette at .ct-beer-theme.light; matching it also keeps these
 // light-theme values out of the dark theme.
+// --primary, the brand orange #ffab40, is 1.8:1 on the page: it failed as text
+// (links, focused field labels, the active tab, .primary-text), as non-text UI
+// (focus rings, focused field borders, the active tab's bar, checked
+// checkboxes and radios, switches, sliders) and wherever else the site uses
+// it. One AA shade for all of them; the fills below keep the brand orange.
 body.ct-beer-theme.light {
+  --primary: var(--ctux-primary-text-fg);
   --secondary: var(--ctux-muted-fg);
   --tertiary: var(--ctux-tertiary-bg);
 }
 
-// --primary passes as a button fill (dark label) but not as foreground,
-// so only its foreground uses are darkened: route links (games list, opening name,
-// explorer game links), focused field label, active tab. Opening Stats' opening
-// links (body text color on the site) take the same color as the other links.
-// The active tab's icon carries its own --primary color rule, hence the `> i`.
-// Engine moves that match the game's continuation use a near-identical #f90
-// (2:1); the same dark orange keeps that cue legible.
-:is(a.ct-route-link, .ct-gdb-opening-summary-name a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
-  color: var(--ctux-primary-text-fg);
+// Fills: the brand orange under its dark label (--on-primary, the `brand`
+// pair): filled buttons, the .primary helper, the active item of a primary
+// nav, the board menu's hovered item, the selected tree item. Set on the
+// element, so its own fill rule reads the brand orange.
+body.ct-beer-theme.light :is(
+  :is(.button, button):not(.border, .transparent),
+  .primary,
+  nav.primary-container :is(button, a, li).active,
+  nav.primary > button,
+  .ct-fab-menu-item,
+  .ct-tree-selected,
+  .ct-candidate-moves-current
+) {
+  --primary: var(--ctux-brand-bg);
 }
 
-// The explorer marks the game's next move in --primary's #ffab40 (1.8:1).
-// Its own selector: the site's rule is (0,3,1), and inside the :is() above
-// that weight would carry over to every other item.
-.ct-opex-table table .ct-opex-cand-current-move {
-  color: var(--ctux-primary-text-fg);
-}
-
-// Focus: BeerCSS draws every keyboard focus ring (buttons, links, chips, tabs,
-// list items, switches, checkboxes, radios, slider thumbs) and focused field
-// borders in --primary, #ffab40 at 1.8:1, below the 3:1 non-text minimum, so
-// focus was hard to find. One dark orange for all of them; outline-color only,
-// so each keeps the site's width and offset, and elements without an outline
-// stay without one. Invalid fields keep their error color.
-:focus-visible,
-:is(.switch, .checkbox, .radio) > :focus-visible + span::before,
-:is(.switch, .checkbox, .radio) > :focus-visible + span::after,
-.slider > input:focus-visible::-webkit-slider-thumb {
+// Those fills' focus rings (BeerCSS: --primary) stay dark.
+:focus-visible {
   outline-color: var(--ctux-focus-fg);
 }
 
-.field.border:not(.invalid) > :is(input, textarea, select):focus {
-  border-color: var(--ctux-focus-fg);
+// Colors the site sets outright rather than through --primary: engine moves
+// that match the game's continuation (#f90, 2:1), Opening Stats' opening links
+// (body text color), which take the link color, and the explorer's next move
+// (#ffab40, 1.8:1). The last has its own rule: the site's is (0,3,1), and
+// inside the :is() that weight would carry over to the others.
+:is(.ct-matches-parent-line, .ct-gdb-opening-summary-name a) {
+  color: var(--ctux-primary-text-fg);
 }
 
-// Labeled fields: the label draws the top border's segment after its text.
-.field.label.border:not(.fill, .invalid) > :focus + label::after {
-  border-block-start-color: var(--ctux-focus-fg);
-}
-
-.field:not(.border, [class*="round"], .invalid) > :is(input, textarea, select):focus {
-  border-block-end-color: var(--ctux-focus-fg);
+.ct-opex-table table .ct-opex-cand-current-move {
+  color: var(--ctux-primary-text-fg);
 }
 
 // The current mode's switcher already wears a ring (the site's --tertiary
@@ -93,14 +89,6 @@ body.ct-beer-theme.light {
   &:is(:hover, :focus-visible) {
     text-decoration: underline;
   }
-}
-
-// BeerCSS .primary-text paints --primary as text (1.8:1 or less): the header
-// wordmark, the account menu's username, sign-in/sign-up form labels and links,
-// the mobile drawer title, spinners. Light theme only, like the palette above.
-// !important: BeerCSS color helpers are declared !important.
-body.ct-beer-theme.light .primary-text {
-  color: var(--ctux-primary-text-fg) !important;
 }
 
 // .grey-text is a fixed BeerCSS color (#9e9e9e) used for the header streak icon.
@@ -171,12 +159,6 @@ body.ct-beer-theme.light .primary-text {
   .green-text { color: var(--ctux-perf-good-fg) !important; }
   .red-text { color: var(--ctux-perf-bad-fg) !important; }
   .draw-text { color: var(--ctux-draw-text-fg); }
-}
-
-// User/player info panel: the username heading and rating-type labels use
-// --primary (#ffab40, 1.8:1).
-:is(.ct-gdb-user-games-username-link, .ct-player-info-panel-rating-type td.ct-player-info-panel-rating-type-name) {
-  color: var(--ctux-primary-text-fg);
 }
 
 // Games list on player/user pages colors the result by the player's outcome

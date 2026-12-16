@@ -35,8 +35,11 @@ $surface-container-high: #f3ebe3; // dialogs
 
 // name: (fg, bg, minimum ratio)
 $pairs: (
-  // Brand orange (--primary #ffab40) is 1.82:1 as text; this is its AA shade.
+  // Brand orange (--primary #ffab40) is 1.82:1 as text; this is its AA shade,
+  // and --primary itself (_contrast.scss). The brand orange stays as a fill
+  // under its dark label (BeerCSS --on-primary).
   primary-text: (#995700, $bg, 4.5),
+  brand:        (#422d00, #ffab40, 4.5),
   primary-text-menu: (#995700, $surface-highest, 4.5), // same orange on menus
   // Replaces --secondary #757575 (4.38:1) and .grey-text #9e9e9e in the header.
   muted:        (#666666, $surface, 4.5),
