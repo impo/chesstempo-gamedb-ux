@@ -25,6 +25,36 @@
   .field.label > input:placeholder-shown:not(:focus) + label {
     font-size: 1em;
   }
+
+  // Text 0.5em from the field's edges (BeerCSS: 1rem; the selects had
+  // 0.75em 2.25em), selects keeping 2em at the end to clear the arrow, and
+  // floating labels at about the text's inset (BeerCSS: 1rem). BeerCSS cuts
+  // the label's notch out of the top border from 0.75rem to 1rem short of
+  // the end; it moves with the label (a 4rem field's label had run past it
+  // into the border).
+  .field {
+    > input {
+      padding-inline: 0.5em;
+    }
+
+    > select {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      padding-inline: 0.5em 2em;
+    }
+
+    &.label > label {
+      inset-inline-start: 0.5rem;
+    }
+
+    // :where: as weak as BeerCSS's own rule, so the pager's no-notch rule wins.
+    &:where(.label.border:not(.fill)) > :is(input:is(:focus, [placeholder]:not(:placeholder-shown), .active), select) {
+      clip-path: polygon(
+        -2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem,
+        calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%
+      );
+    }
+  }
 }
 
 // Engine controls: one row down to narrow three-column windows. At 1284px the
@@ -73,26 +103,6 @@
       min-inline-size: 0;
     }
 
-    input {
-      padding-inline: 0.5em; // site: 16.875px
-    }
-
-    // The floating label at the text's inset (BeerCSS: 1rem), and the notch
-    // BeerCSS cuts out of the top border for it (from 0.75rem to 1rem short of
-    // the end) moved with it. At 4rem the label ran 1px past the notch's end
-    // and into the border.
-    .field.label.border {
-      > label {
-        inset-inline-start: 0.5rem;
-      }
-
-      > input:is(:focus, [placeholder]:not(:placeholder-shown), .active) {
-        clip-path: polygon(
-          -2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem,
-          calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%
-        );
-      }
-    }
   }
 
   .ct-engine-choice {
@@ -105,31 +115,15 @@
     flex: 0 1 auto;
     min-inline-size: 0;
     margin: 0 0 0 var(--ctux-space-1) !important; // its .small-margin helper
-
-    select {
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      // Text close to the edge; 2em at the end clears the arrow.
-      padding-inline: 0.5em 2em;
-    }
   }
 }
 
 // Quick-search filters share one line: no wrapped values (which also made them
-// taller than the search field), ellipsis instead, and a tighter arrow gutter.
+// taller than the search field); they end in an ellipsis (control rows, above).
 .ct-gdb-quick-search > ct-select {
   min-width: 0;
   // !important: BeerCSS .small-margin helper is declared !important.
   margin-inline: var(--ctux-space-1) !important;
-}
-
-:is(.ct-gdb-quick-search, .ct-data-table .ct-paging) {
-  select {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    // End padding clears the arrow: 0.5em offset + 1.25em box (in its own font) ≈ 2.1em.
-    padding-inline: 0.75em 2.25em;
-  }
 }
 
 // Data-table toolbars and pagers: every control at the pager arrows' 2rem, so
@@ -146,7 +140,7 @@
 
     // BeerCSS clips a notch out of the select's top border for the floating
     // label; with the label hidden that notch was a gap in the border.
-    &.label.border > select {
+    &.label.border:not(.fill) > select {
       clip-path: none;
     }
 

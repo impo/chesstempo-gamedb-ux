@@ -370,6 +370,20 @@ html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field > input {
+  padding-inline: 0.5em;
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field > select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline: 0.5em 2em;
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field.label > label {
+  inset-inline-start: 0.5rem;
+}
+html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field:where(.label.border:not(.fill)) > :is(input:is(:focus, [placeholder]:not(:placeholder-shown), .active), select) {
+  clip-path: polygon(-2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem, calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%);
+}
 html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-choice) {
   align-items: center;
   gap: var(--ctux-space-1);
@@ -396,15 +410,6 @@ html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field {
   inline-size: 4rem;
   min-inline-size: 0;
 }
-html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv input {
-  padding-inline: 0.5em;
-}
-html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field.label.border > label {
-  inset-inline-start: 0.5rem;
-}
-html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field.label.border > input:is(:focus, [placeholder]:not(:placeholder-shown), .active) {
-  clip-path: polygon(-2% -2%, 0.25rem -2%, 0.25rem 0.5rem, calc(100% - 0.5rem) 0.5rem, calc(100% - 0.5rem) -2%, 102% -2%, 102% 102%, -2% 102%);
-}
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-engine-choice {
   flex: 1 1 0;
   min-inline-size: 8rem;
@@ -415,19 +420,9 @@ html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector {
   min-inline-size: 0;
   margin: 0 0 0 var(--ctux-space-1) !important;
 }
-html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector select {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  padding-inline: 0.5em 2em;
-}
 html.ctux .ct-gdb-quick-search > ct-select {
   min-width: 0;
   margin-inline: var(--ctux-space-1) !important;
-}
-html.ctux :is(.ct-gdb-quick-search, .ct-data-table .ct-paging) select {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  padding-inline: 0.75em 2.25em;
 }
 html.ctux .ct-dt-page-per {
   margin-block: 0 !important;
@@ -435,7 +430,7 @@ html.ctux .ct-dt-page-per {
 html.ctux .ct-dt-page-per .field {
   --_input: 2rem;
 }
-html.ctux .ct-dt-page-per .field.label.border > select {
+html.ctux .ct-dt-page-per .field.label.border:not(.fill) > select {
   clip-path: none;
 }
 html.ctux .ct-dt-page-per .field > label {
