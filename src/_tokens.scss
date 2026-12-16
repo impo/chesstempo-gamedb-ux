@@ -32,6 +32,8 @@ $pairs: (
   perf-bad-panel: (#c62828, $surface-container, 4.5), // move-list result, mistake (?)
   // Same red in dialogs: Setup Board's illegal-position message (site: red, 3.4:1).
   perf-bad-dialog: (#c62828, $surface-container-high, 4.5),
+  // Game header Problems links (site: body text color, no underline).
+  primary-text-header: (#995700, $surface-container-high, 4.5),
   // Move list (panel background): the site's comment green, good-move (!) mark.
   perf-good-panel: (#008000, $surface-container, 4.5),
   // Annotation severity reds: blunder (??) darkest, dubious (?!) orange-red.

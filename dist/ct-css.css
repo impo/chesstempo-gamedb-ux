@@ -23,6 +23,8 @@ html.ctux {
   --ctux-perf-bad-panel-bg: #f9f1e9;
   --ctux-perf-bad-dialog-fg: #c62828;
   --ctux-perf-bad-dialog-bg: #f3ebe3;
+  --ctux-primary-text-header-fg: #995700;
+  --ctux-primary-text-header-bg: #f3ebe3;
   --ctux-perf-good-panel-fg: #008000;
   --ctux-perf-good-panel-bg: #f9f1e9;
   --ctux-nag-blunder-fg: #a8071a;
@@ -547,6 +549,7 @@ html.ctux .ct-fab-menu-item-label {
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   font-size: var(--ctux-fs-sm);
   line-height: 1.4;
@@ -563,6 +566,17 @@ html.ctux .ct-gdb-game-header.ct-game-header-compact .ct-game-header-result {
 }
 html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year {
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: var(--ctux-space-1);
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year a {
+  display: inline;
+  color: var(--ctux-primary-text-header-fg);
+  text-decoration: underline;
+}
+html.ctux .ct-gdb-game-header.ct-game-header-compact > .ct-game-header-event-site-round-eco-year {
   opacity: 0;
   transform: translateY(0.5rem);
   pointer-events: none;

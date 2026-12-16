@@ -483,6 +483,7 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
 // header keeps one height. The hidden block takes no pointer events.
 .ct-gdb-game-header.ct-game-header-compact {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // not wider than the header, so the details can truncate
   align-items: center;
   font-size: var(--ctux-fs-sm);
   line-height: 1.4;
@@ -504,6 +505,23 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
 
   > .ct-game-header-event-site-round-eco-year {
     display: block; // site: none until hover
+    // One line each (event, then Problems), ending in an ellipsis when they
+    // run past the header rather than wrapping or overflowing.
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    // Chrome painted a clipped line's first glyph a few px past the start
+    // edge (the T of "Titled" lost its left half); a small inset keeps it.
+    padding-inline: var(--ctux-space-1);
+
+    // Problem numbers: inline so the ellipsis can fall mid-number (the
+    // site's inline-flex hides a cut-off one whole). Colored and underlined
+    // like the player links above.
+    a {
+      display: inline;
+      color: var(--ctux-primary-text-header-fg);
+      text-decoration: underline;
+    }
     opacity: 0;
     transform: translateY(0.5rem);
     pointer-events: none;
