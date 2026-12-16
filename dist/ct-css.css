@@ -230,6 +230,10 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     z-index: 20;
   }
 }
+html.ctux body[data-ctux-tip] .ct-tooltip:has(fen-board) {
+  left: var(--ctux-tip-x) !important;
+  top: var(--ctux-tip-y) !important;
+}
 html.ctux :is(.ct-gdb-opex, .ct-gdb-opening-name-panel) {
   --ctux-opex-head: 1.125rem;
 }

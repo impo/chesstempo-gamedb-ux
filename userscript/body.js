@@ -75,6 +75,34 @@
     }
   });
 
+  // Opening preview boards (opening cells in the openings list): the site
+  // centers the hover board over the whole cell, about 900px wide, so it
+  // showed at one x however far along the name the pointer was. While the
+  // pointer is over such a cell, publish where the board should go (centered
+  // just above the pointer, kept in the viewport, below the pointer when
+  // there's no room above); the style applies it under body[data-ctux-tip].
+  const tipGap = 12;
+  document.addEventListener(
+    "mousemove",
+    (e) => {
+      const cell = e.target.closest?.(".ct-game-list-game-opening-cell");
+      if (!cell) {
+        if (document.body.hasAttribute("data-ctux-tip")) document.body.removeAttribute("data-ctux-tip");
+        return;
+      }
+      const tip = document.querySelector(".ct-tooltip.is-active:has(fen-board)");
+      const w = tip?.offsetWidth || 166;
+      const h = tip?.offsetHeight || 166;
+      const x = Math.min(Math.max(e.clientX - w / 2, 4), window.innerWidth - w - 4);
+      let y = e.clientY - h - tipGap;
+      if (y < 4) y = e.clientY + 2 * tipGap; // clear the pointer below it
+      setVar("--ctux-tip-x", x);
+      setVar("--ctux-tip-y", y);
+      document.body.setAttribute("data-ctux-tip", "");
+    },
+    { passive: true },
+  );
+
   // Game header: a click on its blank space (anything but a link or the
   // edit icon) toggles the event/site/date details in place of the player
   // names (the style crossfades on data-ctux-details). A click that ends a
