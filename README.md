@@ -4,6 +4,9 @@ A userscript to improve UX on the [game DB](https://chesstempo.com/game-database
 
 > **Light theme only.**
 
+## Sample screenshot
+<img width="1280" height="635" alt="CT database picture" src="https://github.com/user-attachments/assets/046e5fd4-3973-4431-938d-680bf3c75a11" />
+
 ## Major changes
 
 - **Layout:** Opening explorer, board, notation+engine laid out in three columns above the games list
