@@ -204,6 +204,20 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     min-block-size: 0;
     overflow-y: auto;
   }
+  html.ctux .ct-gdb-opex {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-block-size: var(--ctux-opex-max, 500px);
+  }
+  html.ctux .ct-gdb-opex > opening-explorer {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  html.ctux .ct-gdb-opex > opening-explorer > ct-datatable {
+    min-block-size: 0;
+  }
   html.ctux related-openings td:has(> .ct-gdbro-engine-move-board) {
     anchor-name: --ctux-ro-move;
     anchor-scope: --ctux-ro-move;
@@ -275,7 +289,7 @@ html.ctux .ct-gdb-opening-name-panel a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 html.ctux .ct-opex-white-draw-black svg {
-  shape-rendering: crispEdges;
+  shape-rendering: auto;
 }
 html.ctux .ct-opex-white-draw-black svg g[clip-path] {
   clip-path: none;

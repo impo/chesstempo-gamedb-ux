@@ -9,12 +9,13 @@
 
   const root = document.documentElement;
   root.classList.add("ctux");
-  // The wide layout sizes two panels from live measurements, published as
+  // The wide layout sizes three panels from live measurements, published as
   // custom properties on <html>:
   // --ctux-games-top: the games list's page offset (it fills the viewport below).
   // --ctux-movelist-max: room beside the board for the move list, after the engine.
   // --ctux-tabs-max: half that room, the most the tabs panel below the moves
   // (engine, related openings...) may take, so the move list keeps the rest.
+  // --ctux-opex-max: room for the opening explorer, from its top to the board's.
   const setVar = (name, px) => {
     const value = `${Math.max(0, Math.round(px))}px`;
     if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
@@ -33,6 +34,12 @@
       const boardBottom = Math.max(
         ...[...board.children].map((child) => child.getBoundingClientRect().bottom),
       );
+      // The opening explorer gets the room below the quick search, down to
+      // the same line, so no column outgrows the board and pushes the games
+      // list down.
+      const opex = document.querySelector(".ct-gdb-opex");
+      // Floored: rounding up could overshoot the board by a pixel.
+      if (opex) setVar("--ctux-opex-max", Math.floor(boardBottom - opex.getBoundingClientRect().top));
       const room = boardBottom - moves.getBoundingClientRect().top;
       setVar("--ctux-tabs-max", room / 2);
       setVar(

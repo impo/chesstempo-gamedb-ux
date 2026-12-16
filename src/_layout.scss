@@ -150,6 +150,29 @@
     }
   }
 
+  // The opening explorer grew with its candidate moves up to the site's 500px
+  // cap, past the board's foot: after 1.e4 c5 (28 moves) it ended 44px below
+  // the board and pushed the games list down, by 2px even with 20 moves.
+  // Capped at the room down to the board's foot (--ctux-opex-max, measured
+  // by the userscript), so all three columns end on that line; the moves
+  // scroll inside the table (its caption and headings stay pinned).
+  .ct-gdb-opex {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-block-size: var(--ctux-opex-max, 500px);
+
+    > opening-explorer {
+      display: flex;
+      flex-direction: column;
+      min-block-size: 0;
+
+      > ct-datatable {
+        min-block-size: 0;
+      }
+    }
+  }
+
   // Related Openings shows a small board when a line's moves are hovered:
   // absolutely positioned in the moves cell, so the scrolling panel clipped
   // it. Fixed escapes the clip; anchoring to its own cell (scoped per cell,
@@ -281,7 +304,7 @@
 // now runs past the end (width is a CSS property on SVG rects) and the SVG
 // box's own overflow clip, on the pixel grid, ends it.
 .ct-opex-white-draw-black svg {
-  shape-rendering: crispEdges;
+  shape-rendering: auto;
 
   g[clip-path] {
     clip-path: none;
