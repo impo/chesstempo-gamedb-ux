@@ -142,13 +142,13 @@
   }
 
   // The move list and its scroll container carry the drag handle's saved height
-  // inline; size to the moves instead, up to the room left beside the board
-  // (--ctux-movelist-max, measured by the userscript), then scroll.
+  // inline; instead it keeps one height whatever the number of moves: the room
+  // beside the board less the tabs panel's floor (--ctux-movelist-max,
+  // measured by the userscript), and scrolls.
   // !important: overrides the inline styles. The handle no longer does anything,
   // so hide it.
   .ct-gdb-move-list {
-    height: auto !important;
-    max-block-size: var(--ctux-movelist-max, none);
+    height: var(--ctux-movelist-max, auto) !important;
 
     .ct-move-list-container {
       block-size: auto !important;
@@ -164,10 +164,10 @@
   // the move list leaves, down to the board's foot: its area spans the rows
   // under the engine, where the board's spare height lands, and contain: size
   // keeps its content (Related Openings lists dozens of lines) from sizing
-  // the rows. The move list comes first: it grows with the moves up to the
-  // room beside the board less this panel's floor (--ctux-tabs-min: the
+  // the rows. The move list comes first: it keeps the room beside the
+  // board less this panel's floor (--ctux-tabs-min: the
   // engine tab's full height, at most half the room; both measured by the
-  // userscript), then scrolls. The active tab scrolls inside the panel.
+  // userscript). The active tab scrolls inside the panel.
   .ct-gdb-analysis-tabs {
     display: flex;
     flex-direction: column;

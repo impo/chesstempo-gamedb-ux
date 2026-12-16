@@ -200,8 +200,7 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
     margin-inline-end: var(--ctux-space-1);
   }
   html.ctux .ct-gdb-move-list {
-    height: auto !important;
-    max-block-size: var(--ctux-movelist-max, none);
+    height: var(--ctux-movelist-max, auto) !important;
   }
   html.ctux .ct-gdb-move-list .ct-move-list-container {
     block-size: auto !important;
