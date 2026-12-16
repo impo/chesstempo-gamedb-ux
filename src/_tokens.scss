@@ -5,7 +5,10 @@
 
 // Relative units only, so the layout adapts to other displays and font settings.
 $space: (1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 6: 1.5rem);
-$font-size: (sm: 0.8125rem, md: 0.875rem, lg: 1rem);
+// Type sizes. The root is 18px here (the site's), so: xs 12.4px (captions),
+// sm 14.6px (body text and controls), md 15.75px (names and titles inside
+// panels), lg 18px (section headings), xl 27px (page headings).
+$font-size: (xs: 0.6875rem, sm: 0.8125rem, md: 0.875rem, lg: 1rem, xl: 1.5rem);
 $motion: (ease: 0.2s ease); // short UI transitions
 // Content width: 86% of the viewport on wide screens, full width below ~120rem.
 $layout: (max-width: max(86vw, 120rem));

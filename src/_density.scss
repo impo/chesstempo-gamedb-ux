@@ -2,6 +2,15 @@
 
 // Goal 3: tighter, consistent spacing.
 
+// Body text at the small size (site: 1rem, 18px). Little of the page inherits
+// it (the site sizes most text itself: moves and buttons 16px, tables 13px),
+// but what does (Advanced Search's material labels, player bios, dialog
+// group headings, the game header) was the largest text around it. Rules
+// that only restated this size are gone; the token list is in _tokens.scss.
+body.ct-body {
+  font-size: var(--ctux-fs-sm);
+}
+
 // Control rows (quick search, engine, data-table toolbars and pagers on the
 // games, openings and players lists): one smaller type size
 // for every control, so they hold on fewer, shorter lines.
@@ -285,7 +294,7 @@
 
 .ct-gdb-player-summary-panel {
   .ct-player-info-name-header {
-    font-size: 1.5rem;
+    font-size: var(--ctux-fs-xl);
     margin: 0;
   }
 
@@ -308,7 +317,7 @@
   }
 
   .ct-player-image-attribution {
-    font-size: 0.6875rem;
+    font-size: var(--ctux-fs-xs);
   }
 
   // Zero basis and min size: the table shrinks into the room beside the photo
@@ -335,7 +344,6 @@
 
     td {
       padding-block: 0;
-      font-size: inherit;
       line-height: inherit;
     }
 
@@ -443,7 +451,7 @@ opening-info-panel {
   }
 
   h1 {
-    font-size: 1.5rem;
+    font-size: var(--ctux-fs-xl);
     line-height: 1.3;
   }
 
@@ -470,7 +478,7 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
   > .ct-gdb-user-games-username-link {
     flex-basis: 100%;
     justify-content: flex-start;
-    font-size: 1.5rem;
+    font-size: var(--ctux-fs-xl);
   }
 
   // Details sections: after all the formats, full width, results beside graph.
@@ -582,7 +590,6 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
   display: grid;
   grid-template-columns: minmax(0, 1fr); // not wider than the header, so the details can truncate
   align-items: center;
-  font-size: var(--ctux-fs-sm);
   line-height: 1.4;
   cursor: pointer; // the blank space toggles the details
 
@@ -669,7 +676,6 @@ $lists: "openings-list, players-list, ct-players-list";
   // selector is in the page toolbar above, so it stays put).
   justify-content: center;
   gap: var(--ctux-space-3) var(--ctux-space-6);
-  font-size: var(--ctux-fs-sm);
 
   > ct-datatable {
     // Alone on its line, centered (without the site's 8px start margin,

@@ -45,14 +45,11 @@ ct-dialog {
     }
   }
 
-  // Fieldset headings ("Player Material") and radio-group headings
-  // ("Bishop Colour") were 18px, larger than anything they head.
+  // Fieldset headings ("Player Material") were 18px, larger than anything
+  // they head. (Radio-group headings, "Bishop Colour", were too; they now
+  // take the body size.)
   legend .ct-form-label {
     font-size: var(--ctux-fs-md);
-  }
-
-  .ct-radio-group-label {
-    font-size: var(--ctux-fs-sm);
   }
 
   // Radio choices on the heading's line ("Bishop Colour: o Don't care ...").
