@@ -577,6 +577,12 @@ $lists: "openings-list, players-list, ct-players-list";
   > ct-datatable {
     // Alone on its line; shrinks to fit beside the site's 8px start margin.
     flex: 1 1 100%;
+    // One width for all three tables, about the openings table's natural
+    // width (1085px at 2560: names plus 305px result bars; players 585px,
+    // CT players 770px). The site stretched each to the view (2181px),
+    // leaving columns far apart. Only the table: the search row above stays
+    // full width, so it wraps (and the table starts) as before in each view.
+    max-inline-size: 64rem;
   }
 
   // The Search button, at the fields' height and the control type size.
