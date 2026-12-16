@@ -145,6 +145,15 @@
 // page bottom otherwise).
 .ct-gdb-gameslist {
   margin-block-end: var(--ctux-space-3);
+  // A frame around the list (its scroll box in the wide layout), in the
+  // theme's container outline. The table's own faint side and bottom borders
+  // (rgba(0, 0, 0, 0.12)) would double it at the sides, and its bottom one
+  // only showed once scrolled to the end.
+  border: 1px solid var(--outline-variant);
+
+  table.ct-data-table {
+    border: 0;
+  }
 }
 
 :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {

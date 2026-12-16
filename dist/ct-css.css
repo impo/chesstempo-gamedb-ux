@@ -433,6 +433,10 @@ html.ctux .ct-gdb-gameslist :is(.ct-game-list-game-opening, .ct-game-list-game-e
 }
 html.ctux .ct-gdb-gameslist {
   margin-block-end: var(--ctux-space-3);
+  border: 1px solid var(--outline-variant);
+}
+html.ctux .ct-gdb-gameslist table.ct-data-table {
+  border: 0;
 }
 html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) tfoot > tr > td {
   padding-block: var(--ctux-space-3);
