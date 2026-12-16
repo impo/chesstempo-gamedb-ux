@@ -11,11 +11,12 @@ body.ct-beer-theme.light {
 
 // --primary passes as a button fill (dark label) but not as foreground,
 // so only its foreground uses are darkened: route links (games list, opening name,
-// explorer game links), focused field label, active tab.
+// explorer game links), focused field label, active tab. Opening Stats' opening
+// links (body text color on the site) take the same color as the other links.
 // The active tab's icon carries its own --primary color rule, hence the `> i`.
 // Engine moves that match the game's continuation use a near-identical #f90
 // (2:1); the same dark orange keeps that cue legible.
-:is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
+:is(a.ct-route-link, .ct-gdb-opening-summary-name a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
 }
 
@@ -29,14 +30,14 @@ body.ct-beer-theme.light {
 // No underline at rest on links in the DB view's panels: the games list, the
 // game header (player names, Problems links), the opening name, the
 // explorer (candidate moves, single-game links), the openings, players
-// and CT players lists, and the user page's username heading (the time
+// and CT players lists, Opening Stats' openings, and the user page's username heading (the time
 // controls under it follow in _density.scss). Each stands alone in its
 // cell or line rather than in running text, and its color, distinct from the
 // text around it, marks it. The underline returns on hover and keyboard focus.
 // Weight (0,3,1) with the scope ties the site's explorer rule, the heaviest
 // of its three (`.ct-opening-explorer .ct-opex-table table .ct-opex-cand-move`),
 // and ties go to us (the injected sheet cascades last).
-:is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) :is(a, .ct-opex-cand-move),
+:is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container, .ct-gdb-opening-summary-name) :is(a, .ct-opex-cand-move),
 .ct-gdb-user-games-username-link {
   text-decoration: none;
 

@@ -55,17 +55,17 @@ html.ctux body.ct-beer-theme.light {
   --secondary: var(--ctux-muted-fg);
   --tertiary: var(--ctux-tertiary-bg);
 }
-html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
+html.ctux :is(a.ct-route-link, .ct-gdb-opening-summary-name a, .field:focus-within > label, .ct-tab.active, .ct-tab.active > i, .ct-matches-parent-line) {
   color: var(--ctux-primary-text-fg);
 }
 html.ctux .ct-opex-table table .ct-opex-cand-current-move {
   color: var(--ctux-primary-text-fg);
 }
-html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) :is(a, .ct-opex-cand-move),
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container, .ct-gdb-opening-summary-name) :is(a, .ct-opex-cand-move),
 html.ctux .ct-gdb-user-games-username-link {
   text-decoration: none;
 }
-html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible),
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container, .ct-gdb-opening-summary-name) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible),
 html.ctux .ct-gdb-user-games-username-link:is(:hover, :focus-visible) {
   text-decoration: underline;
 }

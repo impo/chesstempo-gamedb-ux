@@ -72,24 +72,26 @@
   });
 
   // Opening preview boards (opening cells in the openings list and the games
-  // list): the site centers the hover board over the whole cell, about 900px
-  // wide in the openings list, so it showed at one x whatever was hovered,
-  // and shows it anywhere over the cell. While the pointer is over such a
+  // list, opening names in a player's Opening Stats): the site centers the
+  // hover board over the whole cell, about 900px wide in the openings list
+  // (the name's span in Opening Stats, about 580px), so it showed at one x
+  // whatever was hovered, and shows it anywhere over the cell. While the pointer is over such a
   // cell, body[data-ctux-tip] says whether it is on the name's link ("link")
   // or only on the cell ("cell", where the style hides the board). On the
   // link, publish where the board goes: centered above the link's visible
   // part (the games list cuts long names off with an ellipsis), kept in the
   // viewport, below the link when there's no room above.
   const tipGap = 8;
+  const tipCell = ".ct-game-list-game-opening-cell, .ct-gdb-opening-summary-name";
   document.addEventListener(
     "mousemove",
     (e) => {
-      const cell = e.target.closest?.(".ct-game-list-game-opening-cell");
+      const cell = e.target.closest?.(tipCell);
       if (!cell) {
         if (document.body.hasAttribute("data-ctux-tip")) document.body.removeAttribute("data-ctux-tip");
         return;
       }
-      const link = e.target.closest(".ct-game-list-game-opening-cell a");
+      const link = e.target.closest("a");
       if (link) {
         const tip = document.querySelector(".ct-tooltip.is-active:has(> .ct-position-tooltip)");
         const w = tip?.offsetWidth || 166;
@@ -117,7 +119,7 @@
     "pointerover",
     (e) => {
       if (!root.classList.contains("ctux")) return;
-      if (e.target.closest?.(".ct-game-list-game-opening-cell") && !e.target.closest("a")) {
+      if (e.target.closest?.(tipCell) && !e.target.closest("a")) {
         e.stopPropagation();
       }
     },
