@@ -49,7 +49,7 @@ build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/c
 | 2 | Contrast | Done | 414 failing elements → 0 (wordmark fixed later via `.primary-text`) |
 | 3 | Centering | Done | Board center offset −978px → −4px at 2560; three columns from 75em |
 | 4 | Density | Done | Games visible at 2560×1271: 1 → 12, scrolling under a sticky header; stable engine panel |
-| 5 | Consistency pass | Review | Duplicates merged (declarations unchanged); focus visible on every tab stop, rings at 3:1; contrast audit 0 failures on all views; v1 tag awaits sign-off |
+| 5 | Consistency pass | Done | Duplicates merged (declarations unchanged); focus visible on every tab stop, rings at 3:1; contrast audit 0 failures on all views; tagged v1.0.0 |
 
 Follow-ups after Phase 4 review: square games-list cells, engine lines no longer resize columns or the panel, engine text at regular weight with AA score and game-match colors, plain mode-switcher background, move list sized to its content (since replaced by the fixed 60/40 split with the tabs panel, below).
 

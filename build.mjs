@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync, watch } from "node:fs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+// package.json holds the version; the build stamps it into the userscript header.
+const header = () =>
+  read("userscript/header.js").replace(/^(\/\/ @version\s+).*$/m, `$1${JSON.parse(read("package.json")).version}`);
 
 function build() {
   try {
@@ -13,7 +16,7 @@ function build() {
     writeFileSync(new URL("dist/chesstempo-gamedb-ux.css", import.meta.url), css);
     writeFileSync(
       new URL("dist/chesstempo-gamedb-ux.user.js", import.meta.url),
-      `${read("userscript/header.js")}\nconst CTUX_CSS = ${JSON.stringify(css)};\n${read("userscript/body.js")}`
+      `${header()}\nconst CTUX_CSS = ${JSON.stringify(css)};\n${read("userscript/body.js")}`
     );
     console.log(`[${new Date().toLocaleTimeString()}] built ${css.length} bytes`);
   } catch (e) {

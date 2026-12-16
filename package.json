@@ -1,6 +1,6 @@
 {
   "name": "chesstempo-gamedb-ux",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Userscript that improves UX for the ChessTempo game database: contrast, centering and density (Sass + Tampermonkey)",
   "scripts": {

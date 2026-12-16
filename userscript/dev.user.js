@@ -5,7 +5,7 @@
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
 // @grant        none
-// @require      file:///C:/Users/gavin/src/ct-css/dist/chesstempo-gamedb-ux.user.js
+// @require      file:///C:/Users/gavin/src/chesstempo-gamedb-ux/dist/chesstempo-gamedb-ux.user.js
 // ==/UserScript==
 // Dev loader: re-reads the local build on every page load. Needs
 // chrome://extensions → Tampermonkey → "Allow access to file URLs".

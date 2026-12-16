@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ChessTempo Game Database UX: a userscript that improves UX for https://chesstempo.com/game-database/ (light theme, logged in). The user's main screen is maximized Chrome on 2560×1440 (viewport 2560×1271), but the package is shared, so layout must use relative units and work at any width. Sass is compiled and injected by a Tampermonkey userscript. Scope is capped at a Chrome extension. The phased plan, status and human checkpoints are in `PLAN.md`.
 
 ## Commands
-- `npm run build`: compiles `src/main.scss` → `dist/chesstempo-gamedb-ux.css` and `dist/chesstempo-gamedb-ux.user.js` (header + CSS string + body). Exits non-zero on Sass errors, including failed contrast assertions.
+- `npm run build`: compiles `src/main.scss` → `dist/chesstempo-gamedb-ux.css` and `dist/chesstempo-gamedb-ux.user.js` (header + CSS string + body). The version lives in `package.json`; the build stamps it into the header's `@version`. Exits non-zero on Sass errors, including failed contrast assertions.
 - `npm run watch`: rebuilds on changes to `src/` or `userscript/`.
 - New PowerShell sessions may need PATH refreshed before `node`/`git` resolve. Git Bash has no `npm`/`node` on PATH; use `"/c/Program Files/nodejs/node.exe" build.mjs`.
 
