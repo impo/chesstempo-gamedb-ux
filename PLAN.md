@@ -29,9 +29,8 @@ src/
 userscript/
   header.js          # Tampermonkey metadata
   body.js            # adopts the stylesheet, live layout measurements, small behaviors CSS can't do
-  dev.user.js        # dev loader that @requires the local build
 tools/audit.js       # in-page snippet: contrast audit, layout metrics
-build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/chesstempo-gamedb-ux.user.js
+build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/chesstempo-gamedb-ux.user.js; writes dev.user.js (git-ignored dev loader that @requires the local build)
 ```
 
 ## Selector and code rules

@@ -23,7 +23,11 @@ A userscript to improve UX on the [game DB](https://chesstempo.com/game-database
 ```sh
 npm install
 npm run build   # src/*.scss → dist/
+npm run watch   # rebuild on changes
+npm run check   # Stylelint + Prettier
 ```
+
+For development, install the generated `dev.user.js` in Tampermonkey instead of the release script (turn on "Allow access to file URLs" in its extension details). It loads this checkout's `dist/` build, so a rebuild plus a page reload shows changes.
 
 ## License
 

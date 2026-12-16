@@ -1,5 +1,5 @@
-// Entry point. Every rule is scoped under html.ctux so the userscript
-// toggle (Alt+Shift+C) switches the whole style off for before/after shots.
+// Entry point. Every rule is scoped under html.ctux (the class userscript/body.js
+// adds), so the style never applies outside it.
 @use "sass:meta";
 @use "tokens";
 
