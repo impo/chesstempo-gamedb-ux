@@ -151,13 +151,14 @@
   padding-block: var(--ctux-space-3);
 }
 
-// Wide layout: the games list fills the rest of the viewport and scrolls
-// internally under a sticky header, so the board and panels stay in view.
-// --ctux-games-top is the list's page offset, kept current by the userscript.
+// Wide layout: the games list fills the rest of the viewport (its grid row,
+// _layout.scss) and scrolls internally under a sticky header, so the board
+// and panels stay in view. contain: size keeps its rows out of the grid's
+// sizing, so the row sets its height instead of the 100 entries.
 @media (min-width: tokens.$three-col-min) {
   .ct-gdb-gameslist {
-    // Less its bottom margin, so the page itself still doesn't scroll.
-    block-size: max(15rem, calc(100dvh - var(--ctux-games-top, 0px) - var(--ctux-space-3)));
+    contain: size;
+    min-block-size: 15rem;
 
     // The sticky header already keeps the pager in view; the footer's copy of
     // it only took space.

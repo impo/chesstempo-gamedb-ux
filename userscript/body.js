@@ -11,7 +11,6 @@
   root.classList.add("ctux");
   // The wide layout sizes three panels from live measurements, published as
   // custom properties on <html>:
-  // --ctux-games-top: the games list's page offset (it fills the viewport below).
   // --ctux-movelist-max: room beside the board for the move list, after the engine.
   // --ctux-tabs-max: half that room, the most the tabs panel below the moves
   // (engine, related openings...) may take, so the move list keeps the rest.
@@ -22,9 +21,6 @@
   };
   const observed = new WeakSet();
   const measure = () => {
-    const games = document.querySelector(".ct-gdb-gameslist");
-    if (games) setVar("--ctux-games-top", games.getBoundingClientRect().top + window.scrollY);
-
     const board = document.querySelector(".ct-gdb-boardmovelist-panel");
     const moves = document.querySelector(".ct-gdb-move-list");
     const engine = document.querySelector(".ct-gdb-analysis-tabs");
@@ -46,19 +42,31 @@
         "--ctux-movelist-max",
         room - engine.getBoundingClientRect().height,
       );
-      // The board and engine can resize without changing the body's size.
-      for (const el of [board, board.querySelector(".ct-gdb-main-board"), engine]) {
-        if (el && !observed.has(el)) {
-          observed.add(el);
-          observer.observe(el);
-        }
+    }
+  };
+  // Measure whenever something that moves these lines resizes: the board,
+  // the engine tabs, and what sits above the panels (toolbar, player summary,
+  // quick search). Not the page: the games list fills the viewport, so the
+  // page keeps its size through all of these. Each is watched as soon as it
+  // appears (observing also measures once).
+  const observer = new ResizeObserver(measure);
+  const panels = [
+    ".ct-gdb-boardmovelist-panel",
+    ".ct-gdb-main-board",
+    ".ct-gdb-analysis-tabs",
+    ".ct-gdb-toolbar",
+    ".ct-gdb-player-summary-panel",
+    ".ct-gdb-quick-search",
+  ];
+  const watchPanels = () => {
+    for (const selector of panels) {
+      const el = document.querySelector(selector);
+      if (el && !observed.has(el)) {
+        observed.add(el);
+        observer.observe(el);
       }
     }
   };
-  const observer = new ResizeObserver(measure);
-  const start = () => observer.observe(document.body);
-  if (document.body) start();
-  else document.addEventListener("DOMContentLoaded", start);
 
   // User page rating formats: one details section open at a time. After a
   // user's click (or Enter/Space) on a format's Details toggle, press the
@@ -202,6 +210,7 @@
   };
   new MutationObserver((records) => {
     for (const record of records) record.addedNodes.forEach(watchDialogs);
+    watchPanels();
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   // Games list opening/event/site: the site's hover popup shows on every entry.

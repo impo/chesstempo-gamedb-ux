@@ -160,9 +160,25 @@ html.ctux .ct-gdb-toolbar > .ct-gdb-toolbar-mode-switchers {
   text-align: start;
 }
 @media (min-width: 75em) {
+  html.ctux main.ct-main:has(> .Apage > .body-holder > game-database) {
+    display: flex;
+    flex-direction: column;
+  }
+  html.ctux main.ct-main:has(> .Apage > .body-holder > game-database) > .Apage,
+  html.ctux main.ct-main:has(> .Apage > .body-holder > game-database) > .Apage > .body-holder {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  html.ctux main.ct-main:has(> .Apage > .body-holder > game-database) > .Apage > .body-holder > game-database {
+    flex: 1 0 auto;
+  }
+  html.ctux main.ct-main:has(> .Apage > .body-holder > game-database) > .Apage > .body-holder > game-database > .ct-gdb-gameview-container {
+    flex: 1 0 auto;
+  }
   html.ctux .ct-gdb-gameview-container {
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
-    grid-template-rows: auto auto auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto auto auto minmax(15rem, 1fr);
     grid-template-areas: "playersummary  playersummary  playersummary" "openingsummary openingsummary openingsummary" "quicksearch    boardmovelist  movelist" "opex           boardmovelist  movelist" "opex           boardmovelist  analysis" "opex           boardmovelist  ." "gameslist      gameslist      gameslist";
     column-gap: var(--ctux-space-4);
   }
@@ -423,7 +439,8 @@ html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct
 }
 @media (min-width: 75em) {
   html.ctux .ct-gdb-gameslist {
-    block-size: max(15rem, 100dvh - var(--ctux-games-top, 0px) - var(--ctux-space-3));
+    contain: size;
+    min-block-size: 15rem;
   }
   html.ctux .ct-gdb-gameslist tfoot {
     display: none;

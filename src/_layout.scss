@@ -60,15 +60,47 @@
 // Only where three columns fit; narrower viewports keep the site's own
 // one- and two-column layouts.
 @media (min-width: tokens.$three-col-min) {
+  // The games list fills the rest of the viewport, laid out by the browser:
+  // the site's app shell already gives main the viewport less the header;
+  // each wrapper down to the panel grid grows into it (flex: 1 0 auto, so a
+  // tall player summary still grows the page), and the grid's last row
+  // (minmax(15rem, 1fr), above) takes what the panels leave. Measuring the
+  // list's offset in script missed changes above it that didn't resize the
+  // page (a player summary going away left the list cut off).
+  main.ct-main:has(> .Apage > .body-holder > game-database) {
+    display: flex;
+    flex-direction: column;
+
+    > .Apage,
+    > .Apage > .body-holder {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+    }
+
+    // game-database is already a flex column (toolbar, player summary, grid).
+    > .Apage > .body-holder > game-database {
+      flex: 1 0 auto;
+
+      > .ct-gdb-gameview-container {
+        flex: 1 0 auto;
+      }
+    }
+  }
+
   .ct-gdb-gameview-container {
     // min-content floor: if the board is resized very large, overflow scrolls
     // instead of the side panels collapsing under the board.
     grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
     // The move list spans the search row plus its own auto row, so a longer
     // list only grows that row (the search row is already at its content size).
-    // The opening name has no row: it sits on the explorer's caption (below). The board's spare height lands in the flexible row
-    // under the engine, so the engine follows the moves instead of the board's foot.
-    grid-template-rows: auto auto auto auto auto 1fr auto;
+    // The opening name has no row: it sits on the explorer's caption (below).
+    // The board's spare height lands in the empty row under the engine, so the
+    // engine follows the moves instead of the board's foot. That row is auto,
+    // not 1fr: the games list's row takes the rest of the viewport (below), and
+    // a second flexible row would share it (or, at a small fr, give the board
+    // no room at all).
+    grid-template-rows: auto auto auto auto auto auto minmax(15rem, 1fr);
     grid-template-areas:
       "playersummary  playersummary  playersummary"
       "openingsummary openingsummary openingsummary"
