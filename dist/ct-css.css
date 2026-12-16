@@ -370,6 +370,42 @@ html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row
 html.ctux :is(.ct-gdb-quick-search, .ct-gdb-engine, .ct-datatable-pagination-row, .ct-data-table .ct-paging) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
+html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-choice) {
+  align-items: center;
+  gap: var(--ctux-space-1);
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-choice) ct-button > button.transparent {
+  --_size: 2rem;
+  --_padding: 0 !important;
+  margin: 0 !important;
+  padding: 0 0.125rem;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-choice) :is(ct-button, ct-checkbox) i {
+  --_size: 1.125rem;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-choice) ct-button img {
+  inline-size: 1.125rem;
+  min-inline-size: 0;
+  block-size: 1.125rem;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv {
+  inline-size: 4rem;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-engine-choice {
+  flex: 1 1 0;
+  min-inline-size: 8rem;
+  margin: 0 !important;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin: 0 0 0 var(--ctux-space-1) !important;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline: 0.75em 2.25em;
+}
 html.ctux .ct-gdb-quick-search > ct-select {
   min-width: 0;
   margin-inline: var(--ctux-space-1) !important;
