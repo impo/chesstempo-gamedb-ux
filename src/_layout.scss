@@ -271,15 +271,24 @@
 }
 
 // Explorer White/Draw/Black bars: the SVG clips its segments to a 2px-rounded
-// rect inside the span's square border, and anti-aliases its fractional right
-// edge, so light pixels showed at the corners and right side. Square the clip
-// (rx/ry are CSS properties on SVG rects) and draw edges pixel-snapped.
+// rect (#clip-rounded-*) inside the span's square border, and anti-aliases
+// its fractional right edge, so light pixels showed at the corners and right
+// side. Edges are drawn pixel-snapped, and the clip is dropped: even squared
+// (rx/ry are CSS properties on SVG rects), it ended at the bar's fractional
+// width while the SVG box is painted on whole pixels, so at some widths
+// (1228px: 192.375px from x 228.406) the last pixel column before the border
+// stayed empty and showed white after the black segment. The last segment
+// now runs past the end (width is a CSS property on SVG rects) and the SVG
+// box's own overflow clip, on the pixel grid, ends it.
 .ct-opex-white-draw-black svg {
   shape-rendering: crispEdges;
 
-  clipPath rect {
-    rx: 0;
-    ry: 0;
+  g[clip-path] {
+    clip-path: none;
+
+    > g:last-child > rect {
+      width: 100%;
+    }
   }
 }
 

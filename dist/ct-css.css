@@ -277,9 +277,11 @@ html.ctux .ct-gdb-opening-name-panel a:is(:hover, :focus-visible) {
 html.ctux .ct-opex-white-draw-black svg {
   shape-rendering: crispEdges;
 }
-html.ctux .ct-opex-white-draw-black svg clipPath rect {
-  rx: 0;
-  ry: 0;
+html.ctux .ct-opex-white-draw-black svg g[clip-path] {
+  clip-path: none;
+}
+html.ctux .ct-opex-white-draw-black svg g[clip-path] > g:last-child > rect {
+  width: 100%;
 }
 html.ctux .ct-opex-white-draw-black:has(> .ct-db-explorer-terminal-game-link) {
   text-align: center;
