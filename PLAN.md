@@ -1,6 +1,6 @@
-# ct-css: project plan
+# ChessTempo Game Database UX: project plan
 
-A userstyle for https://chesstempo.com/game-database/. It's written in Sass, compiled to CSS and injected by a Tampermonkey userscript.
+A userscript that improves UX for the ChessTempo game database (https://chesstempo.com/game-database/). Its styles are written in Sass, compiled to CSS and injected by the script.
 
 ## Goals
 1. **Contrast:** every text and UI-component pair meets WCAG 2.2 AA (4.5:1 for body text, 3:1 for large text and non-text UI).
@@ -13,7 +13,7 @@ A userstyle for https://chesstempo.com/game-database/. It's written in Sass, com
 - Nothing on the page is off-limits. Only the logo image is exempt from contrast; the "ChessTempo" wordmark is not.
 
 ## Delivery
-- **Default: a Tampermonkey userscript.** It uses `@match https://chesstempo.com/game-database*` and `@grant none`. ChessTempo's CSP blocks inline `<style>` (so `GM_addStyle` does nothing); the script adopts a constructable stylesheet instead. The build writes the CSS into `dist/ct-css.user.js`.
+- **Default: a Tampermonkey userscript.** It uses `@match https://chesstempo.com/game-database*` and `@grant none`. ChessTempo's CSP blocks inline `<style>` (so `GM_addStyle` does nothing); the script adopts a constructable stylesheet instead. The build writes the CSS into `dist/chesstempo-gamedb-ux.user.js`.
 - **Ceiling: a Chrome MV3 extension.** It would contain only a `manifest.json` with a `content_scripts.css` entry. We only build it if Tampermonkey turns out to be a blocker.
 - **Toggle:** the userscript adds `html.ctux` to the page, and every rule is scoped under that class. Alt+Shift+C flips the class, so before/after screenshots come from the same tab and the same game state.
 
@@ -31,7 +31,7 @@ userscript/
   body.js            # adopts the stylesheet, toggle, live layout measurements, small behaviors CSS can't do
   dev.user.js        # dev loader that @requires the local build
 tools/audit.js       # in-page snippet: contrast audit, layout metrics
-build.mjs            # sass compile → dist/ct-css.css and dist/ct-css.user.js
+build.mjs            # sass compile → dist/chesstempo-gamedb-ux.css and dist/chesstempo-gamedb-ux.user.js
 ```
 
 ## Selector and code rules

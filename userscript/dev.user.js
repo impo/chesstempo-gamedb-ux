@@ -1,12 +1,12 @@
 // ==UserScript==
-// @name         ct-css (dev)
-// @namespace    ct-css-dev
+// @name         ChessTempo Game Database UX (dev)
+// @namespace    chesstempo-gamedb-ux-dev
 // @version      0.0.0
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
 // @grant        none
-// @require      file:///C:/Users/gavin/src/ct-css/dist/ct-css.user.js
+// @require      file:///C:/Users/gavin/src/ct-css/dist/chesstempo-gamedb-ux.user.js
 // ==/UserScript==
 // Dev loader: re-reads the local build on every page load. Needs
 // chrome://extensions → Tampermonkey → "Allow access to file URLs".
-// Disable the regular ct-css script while this one is enabled.
+// Disable the regular ChessTempo Game Database UX script while this one is enabled.

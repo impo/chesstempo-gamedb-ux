@@ -4,7 +4,7 @@
   // Constructable stylesheets aren't subject to style-src, and adopted sheets
   // cascade after every document stylesheet, so ours wins specificity ties.
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(CT_CSS);
+  sheet.replaceSync(CTUX_CSS);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
   const root = document.documentElement;

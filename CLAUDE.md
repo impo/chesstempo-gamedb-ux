@@ -2,10 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Userstyle for https://chesstempo.com/game-database/ (light theme, logged in). The user's main screen is maximized Chrome on 2560×1440 (viewport 2560×1271), but the package is shared, so layout must use relative units and work at any width. Sass is compiled and injected by a Tampermonkey userscript. Scope is capped at a Chrome extension. The phased plan, status and human checkpoints are in `PLAN.md`.
+ChessTempo Game Database UX: a userscript that improves UX for https://chesstempo.com/game-database/ (light theme, logged in). The user's main screen is maximized Chrome on 2560×1440 (viewport 2560×1271), but the package is shared, so layout must use relative units and work at any width. Sass is compiled and injected by a Tampermonkey userscript. Scope is capped at a Chrome extension. The phased plan, status and human checkpoints are in `PLAN.md`.
 
 ## Commands
-- `npm run build`: compiles `src/main.scss` → `dist/ct-css.css` and `dist/ct-css.user.js` (header + CSS string + body). Exits non-zero on Sass errors, including failed contrast assertions.
+- `npm run build`: compiles `src/main.scss` → `dist/chesstempo-gamedb-ux.css` and `dist/chesstempo-gamedb-ux.user.js` (header + CSS string + body). Exits non-zero on Sass errors, including failed contrast assertions.
 - `npm run watch`: rebuilds on changes to `src/` or `userscript/`.
 - New PowerShell sessions may need PATH refreshed before `node`/`git` resolve. Git Bash has no `npm`/`node` on PATH; use `"/c/Program Files/nodejs/node.exe" build.mjs`.
 
@@ -21,7 +21,7 @@ Userstyle for https://chesstempo.com/game-database/ (light theme, logged in). Th
 - **Theme variables:** the site is BeerCSS / Material 3. `--primary`, `--secondary`, `--tertiary` and so on are defined at `.ct-beer-theme.light`. Override them on `body.ct-beer-theme.light`, which beats it and also keeps light-theme values out of dark mode. `--primary` is overridden there to its AA shade (every text, border, ring and indicator use follows), and set back to the brand orange `#ffab40` only on fills under a dark label (filled buttons, `.primary`, the fab menu's hovered item…; `brand` pair). A new light-orange problem is usually a fill missing from that list or a color the site hard-codes. BeerCSS helpers (`.grey-text`, `.small-margin`, `.margin`, `.surface-container-highest`) are `!important`.
 - **Contrast is a build-time check:** add every color as a `(fg, bg, min-ratio)` entry in `$pairs` in `src/_tokens.scss`. `assert-contrast` (in `_functions.scss`) fails the build below the minimum. Partials use the emitted `--ctux-<name>-fg/-bg` custom properties, never raw colors. The same goes for spacing (`--ctux-space-*`) and font sizes (`--ctux-fs-*`, xs–xl; body text is set to `--ctux-fs-sm` on `body.ct-body`, so don't restate sm where text inherits).
 - **Partials map to goals:** `_contrast.scss` (WCAG AA), `_layout.scss` (grid and panel stability), `_density.scss` (control sizing, games list, game header crossfade), `_dialog.scss` (modal dialogs: type sizes everywhere; grids for the game search form, used by Advanced Search and the games list settings, from the wide breakpoint; Setup Board, Board details, Keyboard Shortcuts, and the Settings and Board Settings preference forms, which share one rule set, at any width).
-- **Dev loop:** install `userscript/dev.user.js` in Tampermonkey (needs "Allow access to file URLs"). It `@require`s the local `dist/ct-css.user.js`, so a rebuild plus a page reload shows changes.
+- **Dev loop:** install `userscript/dev.user.js` in Tampermonkey (needs "Allow access to file URLs"). It `@require`s the local `dist/chesstempo-gamedb-ux.user.js`, so a rebuild plus a page reload shows changes.
 - **Verification:** `tools/audit.js` defines `window.ctAudit({ content: [selectors], rows: selector })`. Inject it with the Chrome JS tool and run it with the style on and off. It reports AA failures grouped by class signature, center offset of the content blocks, and fully visible row count. For dynamic panels (engine), sample positions with a MutationObserver while it runs.
 
 ## Testing cautions
