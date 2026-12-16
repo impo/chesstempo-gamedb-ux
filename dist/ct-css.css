@@ -652,45 +652,51 @@ html.ctux :is(openings-list, players-list, ct-players-list):has(> :is(.ct-gdb-op
   --_size: 2.5rem;
   font-size: inherit;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline),
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) > ct-form,
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline),
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) > ct-form,
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form {
   display: contents;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form > * {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form > * {
   margin: 0 !important;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) input {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) input {
   font-size: inherit;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field {
   flex: 0 0 auto;
   inline-size: 12rem;
-  padding-inline-end: 0;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field > .field {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field > .field {
   --_input: 2.5rem;
-  inline-size: 100%;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .field.label > input:placeholder-shown:not(:focus) + label {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .field.label > input:placeholder-shown:not(:focus) + label {
   font-size: 1em;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .field.label > input:placeholder-shown:not(:focus) + label::after {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .field.label > input:placeholder-shown:not(:focus) + label::after {
   border-color: transparent;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) radio-group .field {
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) radio-group .field {
   flex-direction: row;
   align-items: center;
   gap: var(--ctux-space-3);
+}
+html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .ct-radio-group-label {
+  font-size: inherit;
+}
+html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field {
+  padding-inline-end: 0;
+}
+html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field > .field {
+  inline-size: 100%;
+}
+html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) radio-group .field {
   block-size: auto;
   margin: 0;
 }
 html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) radio-group .field > nav {
   margin: 0 !important;
   padding-inline: 0;
-}
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) .ct-radio-group-label {
-  font-size: inherit;
 }
 html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) double-range-slider {
   display: grid;
@@ -700,14 +706,11 @@ html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-sea
   padding-block: 0;
 }
 html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) double-range-slider .ct-range-output-values {
-  font-size: inherit;
+  font-size: var(--ctux-fs-sm);
   padding-block-end: var(--ctux-space-1);
   text-align: end;
 }
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) double-range-slider .ct-range-rail-and-thumbs {
-  grid-column: 1/-1;
-}
-html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) double-range-slider .ct-range-slider-accessibility-panel {
+html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) double-range-slider :is(.ct-range-rail-and-thumbs, .ct-range-slider-accessibility-panel) {
   grid-column: 1/-1;
 }
 html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) {
@@ -717,10 +720,24 @@ html.ctux :is(.ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct
   html.ctux :is(openings-list, players-list, ct-players-list) {
     column-gap: var(--ctux-space-3);
   }
-  html.ctux :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field {
+  html.ctux :is(openings-list, players-list, ct-players-list) > :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) text-field {
     flex: 1 1 9rem;
     inline-size: auto;
   }
+}
+html.ctux .ct-datatable-pagination-row .ct-datatable-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+}
+html.ctux .ct-datatable-pagination-row .ct-datatable-action i {
+  --_size: 1.125rem;
+}
+html.ctux caption.ct-datatable-heading:has(> .ct-datatable-heading-wrapper:empty) {
+  padding: 0;
 }
 html.ctux ct-dialog .ct-dialog-header .ct-card-title-text {
   font-weight: 500;
@@ -823,6 +840,27 @@ html.ctux ct-dialog game-search-form .ct-egs-select.margin {
   html.ctux ct-dialog game-search-form .ct-gdb-mat-fields-group .ct-form-group-content {
     gap: var(--ctux-space-6);
     align-items: center !important;
+  }
+}
+html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form {
+  gap: var(--ctux-space-3) var(--ctux-space-6);
+  justify-content: flex-start;
+  padding: var(--ctux-space-3) var(--ctux-space-4);
+}
+html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form > * {
+  margin: 0 !important;
+}
+@media (min-width: 75em) {
+  html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(12rem, max-content));
+    align-items: center;
+  }
+  html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form > double-range-slider {
+    justify-self: start;
+  }
+  html.ctux ct-dialog :is(.ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline) form > radio-group:last-child {
+    grid-column: 1/-1;
   }
 }
 html.ctux ct-dialog.ct-setup-board-dialog {

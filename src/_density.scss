@@ -559,10 +559,11 @@ player-info-panel:has(> .ct-player-info-panel-rating-type) {
 // same place in all three views whenever it fits on one line.
 // The form wrappers are display: contents, so the fields and the button wrap
 // as one flow on narrow viewports instead of the button dropping below a
-// shrunken form box.
-$list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline";
+// shrunken form box. The filter dialogs reuse the same forms (same classes);
+// they are laid out in _dialog.scss, so these rules stay under the list.
+$lists: "openings-list, players-list, ct-players-list";
 
-:is(openings-list, players-list, ct-players-list):has(> :is(#{$list-search-forms})) {
+:is(#{$lists}):has(> :is(#{tokens.$list-search-forms})) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -586,7 +587,7 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
   }
 }
 
-:is(#{$list-search-forms}) {
+:is(#{$lists}) > :is(#{tokens.$list-search-forms}) {
   &,
   > ct-form,
   form {
@@ -594,7 +595,7 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
   }
 
   form > * {
-    // Grid gaps space the controls. !important: BeerCSS .margin is !important.
+    // Flex gaps space the controls. !important: BeerCSS .margin is !important.
     margin: 0 !important;
   }
 
@@ -605,11 +606,9 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
   text-field {
     flex: 0 0 auto;
     inline-size: 12rem;
-    padding-inline-end: 0; // site: 12px, an uneven gap after each field
 
     > .field {
       --_input: 2.5rem; // BeerCSS field height (field, label centering)
-      inline-size: 100%;
     }
   }
 
@@ -626,12 +625,32 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
     }
   }
 
-  // Radio choices on the heading's line ("Gender: o Male o Female o Any").
-  // !important: BeerCSS's sibling-spacing rule gives the nav an !important top margin.
+  // Radio choices on the heading's line ("Gender: o Male o Female o Any"),
+  // as in dialogs.
   radio-group .field {
     flex-direction: row; // site: column (heading above the choices)
     align-items: center;
     gap: var(--ctux-space-3);
+  }
+
+  .ct-radio-group-label {
+    font-size: inherit;
+  }
+}
+
+// Shared by the list rows and the filter dialogs.
+:is(#{tokens.$list-search-forms}) {
+  // The site's 12px end padding left an uneven gap after each field.
+  text-field {
+    padding-inline-end: 0;
+
+    > .field {
+      inline-size: 100%;
+    }
+  }
+
+  // !important: BeerCSS's sibling-spacing rule gives the nav an !important top margin.
+  radio-group .field {
     block-size: auto;
     margin: 0;
 
@@ -639,10 +658,6 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
       margin: 0 !important;
       padding-inline: 0; // site: 18px each side
     }
-  }
-
-  .ct-radio-group-label {
-    font-size: inherit;
   }
 
   // Range sliders were 82px tall: label, a 35px values line, then the rail.
@@ -657,16 +672,12 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
     padding-block: 0;
 
     .ct-range-output-values {
-      font-size: inherit;
+      font-size: var(--ctux-fs-sm);
       padding-block-end: var(--ctux-space-1);
       text-align: end;
     }
 
-    .ct-range-rail-and-thumbs {
-      grid-column: 1 / -1;
-    }
-
-    .ct-range-slider-accessibility-panel {
+    :is(.ct-range-rail-and-thumbs, .ct-range-slider-accessibility-panel) {
       grid-column: 1 / -1;
     }
   }
@@ -681,12 +692,37 @@ $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-l
 }
 
 @container (max-width: 36rem) {
-  :is(openings-list, players-list, ct-players-list) {
+  :is(#{$lists}) {
     column-gap: var(--ctux-space-3);
   }
 
-  :is(#{$list-search-forms}) text-field {
+  :is(#{$lists}) > :is(#{tokens.$list-search-forms}) text-field {
     flex: 1 1 9rem;
     inline-size: auto;
   }
+}
+
+// Data-table toolbar actions (the filter icon; the games list's previous and
+// next game): one icon size and box in every list. The list views' filter
+// icon was 27px in a 35 x 29px box, the games list's 20px in 28 x 36px.
+// Now 20px (the games list's size, already beside the 2rem pager controls)
+// centered in a 2rem square like those controls.
+.ct-datatable-pagination-row .ct-datatable-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+
+  i {
+    --_size: 1.125rem; // BeerCSS icon size variable
+  }
+}
+
+// The players list has an empty table caption with 8px top padding (the
+// others' captions are 0px), so its toolbar row sat 8px lower than in the
+// openings and CT players views.
+caption.ct-datatable-heading:has(> .ct-datatable-heading-wrapper:empty) {
+  padding: 0;
 }

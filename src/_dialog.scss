@@ -196,6 +196,40 @@ ct-dialog game-search-form {
   }
 }
 
+// List filter dialogs (Openings list settings, Players list settings, Online
+// players list filters): the list's search form again (sliders and fields
+// share the list row's sizing, in _density.scss). The site spread it along
+// one row as wide as the viewport (1987px for Players at 2560) with
+// space-around gaps, so the eye crossed the screen from field to field.
+ct-dialog :is(#{tokens.$list-search-forms}) form {
+  gap: var(--ctux-space-3) var(--ctux-space-6);
+  justify-content: flex-start;
+  // Top padding: a floated label on the first row (CT players' Minimum RD)
+  // stands above its field and was clipped by the dialog body.
+  padding: var(--ctux-space-3) var(--ctux-space-4);
+
+  // Gaps space the controls. !important: BeerCSS .margin is !important.
+  > * {
+    margin: 0 !important;
+  }
+
+  // From the wide breakpoint up, two columns: fields fill their column, and
+  // a radio group that ends the form (CT players' rating type) spans both.
+  @media (min-width: tokens.$three-col-min) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(12rem, max-content));
+    align-items: center;
+
+    > double-range-slider {
+      justify-self: start;
+    }
+
+    > radio-group:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
 // Setup Board. The site caps the dialog at 425px and stacks everything under
 // a board that fills it: piece rows touching each other and the board, the
 // tool row, an always-present error line, and the FEN field. The stack stays;

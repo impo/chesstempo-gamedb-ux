@@ -13,6 +13,9 @@ $layout: (max-width: max(86vw, 120rem));
 // min-content (~21.5rem each) + a typical board column (~27rem) + gaps.
 // Below it the site's own responsive layout (≤740px / ≤550px) takes over.
 $three-col-min: 75em;
+// The openings, players and CT players search forms. Each list view shows one
+// above its table, and its filter dialog reuses it (same classes).
+$list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline";
 
 $bg: #fffaf5;
 $surface: #fff8f3;
