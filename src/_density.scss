@@ -61,8 +61,21 @@
     }
   }
 
+  // # Lines: the field at 4rem, the wrapper sized to it. The site sets both
+  // to 85px (the field as a minimum), so with only the wrapper at 4rem the
+  // field ran 13px under the lock icon beside it.
   .ct-eng-multipv {
-    inline-size: 4rem;
+    inline-size: auto;
+    padding-inline-end: 0;
+
+    .field {
+      inline-size: 4rem;
+      min-inline-size: 0;
+    }
+
+    input {
+      padding-inline: 0.5em; // site: 16.875px
+    }
   }
 
   .ct-engine-choice {
@@ -79,8 +92,8 @@
     select {
       white-space: nowrap;
       text-overflow: ellipsis;
-      // As the quick-search filters: end padding clears the arrow.
-      padding-inline: 0.75em 2.25em;
+      // Text close to the edge; 2em at the end clears the arrow.
+      padding-inline: 0.5em 2em;
     }
   }
 }

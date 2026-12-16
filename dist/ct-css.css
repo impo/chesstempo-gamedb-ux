@@ -389,7 +389,15 @@ html.ctux .ct-gdb-engine .ct-analysis-ui :is(.ct-analysis-controls, .ct-engine-c
   block-size: 1.125rem;
 }
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv {
+  inline-size: auto;
+  padding-inline-end: 0;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv .field {
   inline-size: 4rem;
+  min-inline-size: 0;
+}
+html.ctux .ct-gdb-engine .ct-analysis-ui .ct-eng-multipv input {
+  padding-inline: 0.5em;
 }
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-engine-choice {
   flex: 1 1 0;
@@ -404,7 +412,7 @@ html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector {
 html.ctux .ct-gdb-engine .ct-analysis-ui .ct-current-engine-selector select {
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding-inline: 0.75em 2.25em;
+  padding-inline: 0.5em 2em;
 }
 html.ctux .ct-gdb-quick-search > ct-select {
   min-width: 0;
