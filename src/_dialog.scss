@@ -1,4 +1,5 @@
 @use "tokens";
+@use "mixins";
 
 // Modal dialogs (ct-dialog). The site's 18px root makes every field and
 // heading large; dialog forms take the control rows' smaller type and height
@@ -28,36 +29,17 @@ ct-dialog {
   }
 
   .field {
-    --_input: 2.5rem; // BeerCSS field height (field, select, arrow centering)
+    --_input: #{tokens.$control-block}; // BeerCSS field height (field, select, arrow centering)
   }
 
-  // An empty field shows its label in place of a value; match the value's size.
-  // (Floated labels keep the site's smaller size.)
-  .field.label > input:placeholder-shown:not(:focus) + label {
-    font-size: var(--ctux-fs-sm);
-
-    // BeerCSS draws the top border beside a floated label as the label's
-    // ::after. At rest it should sit on the input's own (complete) top border,
-    // but at the shorter height it lands a subpixel off on some rows and shows
-    // as a second line. Hide it until the label floats.
-    &::after {
-      border-color: transparent;
-    }
-  }
+  // Empty-field labels and radio and checkbox groups on one line are shared
+  // with the list search rows (_density.scss).
 
   // Fieldset headings ("Player Material") were 18px, larger than anything
   // they head. (Radio-group headings, "Bishop Colour", were too; they now
   // take the body size.)
   legend .ct-form-label {
     font-size: var(--ctux-fs-md);
-  }
-
-  // Radio choices on the heading's line ("Bishop Colour: o Don't care ...").
-  radio-group .field {
-    display: flex;
-    flex-direction: row; // site: column (heading above the choices)
-    align-items: center;
-    gap: var(--ctux-space-3);
   }
 }
 
@@ -66,22 +48,27 @@ ct-dialog {
 ct-dialog game-search-form {
   // The Endgame selector spans the panel; the site's margin left a gap at the
   // start only, and the select ran into the scrollbar.
-  // !important: BeerCSS .margin helper is declared !important.
   .ct-egs-select.margin {
     display: block;
-    margin: 0 0 var(--ctux-space-3) !important;
+    @include mixins.beer-margin(0 0 var(--ctux-space-3));
   }
 
   @media (min-width: tokens.$three-col-min) {
     // Grid gaps space the fields instead of BeerCSS margins and the site's
-    // 12px end padding on text fields (which kept them short of their column).
-    // !important: BeerCSS .margin helper is declared !important.
+    // 12px end padding on text fields, which fill their column (so on Game
+    // details they end where the sliders do).
     :is(text-field, ct-select, radio-group).margin {
-      margin: 0 !important;
+      @include mixins.beer-margin(0);
     }
 
     text-field {
-      padding-inline-end: 0;
+      @include mixins.fill-text-field;
+    }
+
+    // Sliders and fields have no shared baseline. !important: the site's
+    // .ct-form-group-content baseline is !important.
+    .ct-form-group-content {
+      align-items: center !important;
     }
 
     radio-group {
@@ -123,9 +110,6 @@ ct-dialog game-search-form {
       .ct-form-group-content {
         display: grid;
         gap: var(--ctux-space-3) var(--ctux-space-6);
-        // !important: the site's .ct-form-group-content baseline is !important;
-        // sliders and fields have no shared baseline.
-        align-items: center !important;
       }
 
       .ct-form-group-content.row {
@@ -134,11 +118,6 @@ ct-dialog game-search-form {
 
       ct-checkbox {
         grid-column: span 2;
-      }
-
-      // Text fields fill their column, so they end where the sliders do.
-      text-field > .field {
-        inline-size: 100%;
       }
 
       // Sliders keep the site's widths, which the columns are sized to.
@@ -188,7 +167,6 @@ ct-dialog game-search-form {
     // Stability length and Bishop Colour on one row.
     .ct-gdb-mat-fields-group .ct-form-group-content {
       gap: var(--ctux-space-6);
-      align-items: center !important; // site's baseline is !important (see above)
     }
   }
 }
@@ -205,9 +183,8 @@ ct-dialog :is(#{tokens.$list-search-forms}) form {
   // stands above its field and was clipped by the dialog body.
   padding: var(--ctux-space-3) var(--ctux-space-4);
 
-  // Gaps space the controls. !important: BeerCSS .margin is !important.
   > * {
-    margin: 0 !important;
+    @include mixins.beer-margin(0); // gaps space the controls
   }
 
   // From the wide breakpoint up, two columns: fields fill their column, and
@@ -305,15 +282,10 @@ ct-dialog.ct-setup-board-dialog {
   // The FEN field spans the panel (site: 12px short of it), with room below:
   // flush with the end of the dialog body, which scrolls and so clips, it lost
   // its bottom border and rounded corners.
-  // !important: BeerCSS .margin helper is declared !important.
   .ct-board-setup-fen-field.margin {
     display: block;
-    margin: var(--ctux-space-4) 0 var(--ctux-space-1) !important;
-    padding-inline-end: 0;
-
-    > .field {
-      inline-size: 100%;
-    }
+    @include mixins.beer-margin(var(--ctux-space-4) 0 var(--ctux-space-1));
+    @include mixins.fill-text-field;
   }
 }
 
@@ -360,22 +332,17 @@ ct-dialog.ct-help-shortcuts-panel {
   }
 
   // Move #, half-move # and the en passant square: short values.
-  // !important: BeerCSS .margin helper is declared !important.
   > text-field.margin {
     flex: none;
     inline-size: 8rem;
-    margin: 0 !important;
-    padding-inline-end: 0;
-
-    > .field {
-      inline-size: 100%;
-    }
+    @include mixins.beer-margin(0);
+    @include mixins.fill-text-field;
   }
 
   // Side to move: the fields' height, outline, corners and type; the
   // browser keeps drawing the arrow.
   > .ct-setup-to-move {
-    block-size: 2.5rem;
+    block-size: tokens.$control-block;
     padding-inline: var(--ctux-space-3);
     border: 1px solid var(--outline);
     border-radius: 0.25rem;
@@ -404,10 +371,9 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
 
   // Fields, selects and groups sat 16-18px in from the toggles, panels and
   // text: line them all up on the panel's edge.
-  // !important: BeerCSS .margin helper is declared !important.
   .ct-tab-panel > :is(text-field, ct-select).margin,
   text-field-with-button > text-field.margin {
-    margin-inline-start: 0 !important;
+    @include mixins.beer-margin(0, inline-start);
   }
   .ct-tab-panel > :is(checkbox-group, radio-group) {
     margin-inline-start: 0;
@@ -416,9 +382,8 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
   // Vertical rhythm. Fields and selects had 18px above and below (36px
   // between rows, as inline-flex margins don't collapse); toggles 16px
   // margins around a 45px box for a 36px switch (61px per row).
-  // !important: BeerCSS .margin helper is declared !important.
   .ct-tab-panel :is(text-field, ct-select).margin {
-    margin-block: var(--ctux-space-2) !important;
+    @include mixins.beer-margin(var(--ctux-space-2), block);
   }
   ct-toggle {
     margin-block: var(--ctux-space-2);
@@ -428,14 +393,16 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
     }
   }
 
+  // Labels at the control size (site: 18px, above the fields): toggles,
+  // group headings ("Continue on :", "Move Highlighting :", as the radio
+  // group labels), slider headings and the sliders' end labels.
+  :is(.ct-toggle-label, .ct-checkbox-group-label, .ct-slider-label, .ct-slider-label-min, .ct-slider-label-max) {
+    font-size: var(--ctux-fs-sm);
+  }
+
   // Switches on the panel edge, like the fields (were 23px in).
   .ct-toggle-nav {
     padding-inline: 0;
-
-    // Toggle labels were 18px, above the fields and group headings.
-    .ct-toggle-label {
-      font-size: var(--ctux-fs-sm);
-    }
 
     > .switch {
       margin-inline-start: 0;
@@ -449,32 +416,8 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
     min-inline-size: 12rem;
   }
 
-  // Group headings ("Continue on :", "Move Highlighting :") at the size of
-  // the radio group labels.
-  .ct-checkbox-group-label {
-    font-size: var(--ctux-fs-sm);
-  }
-
-  // Checkbox choices inline after their heading, like the radio groups
-  // ("Board orientation :"); the site stacks them below.
-  checkbox-group .field {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--ctux-space-3);
-
-    // !important: BeerCSS spaces any nav after a sibling with an !important
-    // top margin (18px), which put the boxes below the heading's line.
-    > nav {
-      margin-block-start: 0 !important;
-    }
-  }
-
-  // The choices had 18px padding on each side on top of the gap after
-  // their heading.
-  :is(checkbox-group, radio-group) .field > nav {
-    padding-inline: 0;
-  }
+  // Checkbox and radio choices sit on their heading's line (with the list
+  // search rows, in _density.scss).
 
   // Fieldsets (Playing): 18px padding plus 8px content inset; tighter, and
   // their controls on the fieldset's own edge.
@@ -491,12 +434,11 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
   // Sliders were 90px each: an 18px bold heading, an 18px gap and a 45px
   // row with 18px end labels. Heading at the group-heading size (one line;
   // it wrapped in Engines' 250px slider), the row right under it at the
-  // control height, end labels small, on the panel edge.
+  // control height, end labels small (labels, above), on the panel edge.
   single-range-slider {
     margin-block: var(--ctux-space-2);
 
     .ct-slider-label {
-      font-size: var(--ctux-fs-sm);
       font-weight: 500;
       white-space: nowrap;
       line-height: 1.5;
@@ -525,9 +467,6 @@ ct-dialog:is(:has(preferences-panel), :has(board-preferences)) {
       }
     }
 
-    :is(.ct-slider-label-min, .ct-slider-label-max) {
-      font-size: var(--ctux-fs-sm);
-    }
   }
 
   // Hints beside a field (Current password, Coach names) touched it; the

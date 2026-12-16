@@ -1,0 +1,23 @@
+// Declaration groups shared by rules that can't merge into one selector
+// (different partials, breakpoints or nesting).
+
+// BeerCSS margin helpers (.margin, .small-margin, .tiny-margin…) are
+// declared !important, so overriding one takes !important too. $side:
+// block, inline, block-start…; omitted for the shorthand.
+@mixin beer-margin($value, $side: null) {
+  @if $side {
+    margin-#{$side}: $value !important;
+  } @else {
+    margin: $value !important;
+  }
+}
+
+// A text field that fills its text-field box: the site's 12px end padding
+// kept it short of the box (an uneven gap after it, or short of its column).
+@mixin fill-text-field {
+  padding-inline-end: 0;
+
+  > .field {
+    inline-size: 100%;
+  }
+}

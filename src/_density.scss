@@ -1,4 +1,5 @@
 @use "tokens";
+@use "mixins";
 
 // Goal 3: tighter, consistent spacing.
 
@@ -76,8 +77,7 @@ body.ct-body {
 // The engine choice takes the rest of the row, down to 8rem: its select
 // shrinks (ending in an ellipsis) before the choice wraps, as a wrapping row
 // moves an item to a new line rather than shrinking it.
-// !important: BeerCSS helpers (.tiny-padding's --_padding, .tiny-margin,
-// .bottom-margin) are declared !important.
+// !important: BeerCSS .tiny-padding sets --_padding with !important.
 .ct-gdb-engine .ct-analysis-ui {
   :is(.ct-analysis-controls, .ct-engine-choice) {
     align-items: center;
@@ -86,7 +86,7 @@ body.ct-body {
     ct-button > button.transparent {
       --_size: 2rem; // BeerCSS button height variable
       --_padding: 0 !important;
-      margin: 0 !important;
+      @include mixins.beer-margin(0); // .tiny-margin, .bottom-margin
       padding: 0 0.125rem;
     }
 
@@ -119,13 +119,13 @@ body.ct-body {
   .ct-engine-choice {
     flex: 1 1 0;
     min-inline-size: 8rem;
-    margin: 0 !important;
+    @include mixins.beer-margin(0);
   }
 
   .ct-current-engine-selector {
     flex: 0 1 auto;
     min-inline-size: 0;
-    margin: 0 0 0 var(--ctux-space-1) !important; // its .small-margin helper
+    @include mixins.beer-margin(0 0 0 var(--ctux-space-1)); // its .small-margin
   }
 }
 
@@ -133,8 +133,7 @@ body.ct-body {
 // taller than the search field); they end in an ellipsis (control rows, above).
 .ct-gdb-quick-search > ct-select {
   min-width: 0;
-  // !important: BeerCSS .small-margin helper is declared !important.
-  margin-inline: var(--ctux-space-1) !important;
+  @include mixins.beer-margin(var(--ctux-space-1), inline); // .small-margin
 }
 
 // Data-table toolbars and pagers: every control at the pager arrows' 2rem, so
@@ -142,9 +141,8 @@ body.ct-body {
 // BeerCSS field (its --_input sizes the field, select and arrow centering) whose
 // floating "Rows" label stands above the border; the label stays for screen
 // readers only, as the count beside it ("1-100 of 7698") explains the value.
-// !important: BeerCSS .margin helper is declared !important (18px above and below).
 .ct-dt-page-per {
-  margin-block: 0 !important;
+  @include mixins.beer-margin(0, block); // .margin: 18px above and below
 
   .field {
     --_input: 2rem;
@@ -705,12 +703,11 @@ $lists: "openings-list, players-list, ct-players-list";
   }
 
   // The Search button, at the fields' height and the control type size.
-  // !important: BeerCSS margin helpers are declared !important.
   > ct-button {
-    margin: 0 !important;
+    @include mixins.beer-margin(0);
 
     button {
-      --_size: 2.5rem; // BeerCSS button height variable
+      --_size: #{tokens.$control-block}; // BeerCSS button height variable
       font-size: inherit;
     }
   }
@@ -724,8 +721,7 @@ $lists: "openings-list, players-list, ct-players-list";
   }
 
   form > * {
-    // Flex gaps space the controls. !important: BeerCSS .margin is !important.
-    margin: 0 !important;
+    @include mixins.beer-margin(0); // flex gaps space the controls
   }
 
   input {
@@ -737,29 +733,8 @@ $lists: "openings-list, players-list, ct-players-list";
     inline-size: 12rem;
 
     > .field {
-      --_input: 2.5rem; // BeerCSS field height (field, label centering)
+      --_input: #{tokens.$control-block}; // BeerCSS field height (field, label centering)
     }
-  }
-
-  // An empty field shows its label in place of a value; match the value's
-  // size (floated labels keep the site's smaller size). BeerCSS draws the top
-  // border beside a floated label as its ::after, which at the shorter height
-  // lands a subpixel off the input's own border at rest; hide it until the
-  // label floats.
-  .field.label > input:placeholder-shown:not(:focus) + label {
-    font-size: 1em;
-
-    &::after {
-      border-color: transparent;
-    }
-  }
-
-  // Radio choices on the heading's line ("Gender: o Male o Female o Any"),
-  // as in dialogs.
-  radio-group .field {
-    flex-direction: row; // site: column (heading above the choices)
-    align-items: center;
-    gap: var(--ctux-space-3);
   }
 
   .ct-radio-group-label {
@@ -767,26 +742,49 @@ $lists: "openings-list, players-list, ct-players-list";
   }
 }
 
-// Shared by the list rows and the filter dialogs.
-:is(#{tokens.$list-search-forms}) {
-  // The site's 12px end padding left an uneven gap after each field.
-  text-field {
-    padding-inline-end: 0;
+// Forms in dialogs and in the list search rows (which also show in the
+// list filter dialogs).
+:is(ct-dialog, :is(#{$lists}) > :is(#{tokens.$list-search-forms})) {
+  // An empty field shows its label in place of a value; match the value's
+  // size (floated labels keep the site's smaller size). BeerCSS draws the top
+  // border beside a floated label as its ::after, which at the shorter height
+  // lands a subpixel off the input's own border at rest; hide it until the
+  // label floats.
+  .field.label > input:placeholder-shown:not(:focus) + label {
+    font-size: var(--ctux-fs-sm);
 
-    > .field {
-      inline-size: 100%;
+    &::after {
+      border-color: transparent;
     }
   }
 
-  // !important: BeerCSS's sibling-spacing rule gives the nav an !important top margin.
+  // Radio and checkbox choices on the heading's line ("Gender: o Male
+  // o Female o Any"); the site stacks them below. The choices had 18px
+  // padding on each side on top of the gap after the heading.
+  // !important: BeerCSS's sibling-spacing rule gives the nav an !important
+  // top margin (18px), which put the choices below the heading's line.
+  :is(radio-group, checkbox-group) .field {
+    display: flex;
+    flex-direction: row; // site: column
+    align-items: center;
+    gap: var(--ctux-space-3);
+
+    > nav {
+      margin-block-start: 0 !important;
+      padding-inline: 0;
+    }
+  }
+}
+
+// Shared by the list rows and the filter dialogs.
+:is(#{tokens.$list-search-forms}) {
+  text-field {
+    @include mixins.fill-text-field;
+  }
+
   radio-group .field {
     block-size: auto;
     margin: 0;
-
-    > nav {
-      margin: 0 !important;
-      padding-inline: 0; // site: 18px each side
-    }
   }
 
   // Range sliders were 82px tall: label, a 35px values line, then the rail.

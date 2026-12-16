@@ -21,6 +21,9 @@ $three-col-min: 75em;
 // the page scrolls instead. At most the room the list gets on a game page
 // at 2560x1215 (435px), so plain game and database views still fit.
 $games-min: 24rem;
+// Field and button height in dialog forms and the list search rows (BeerCSS
+// --_input / --_size; site: 3rem fields).
+$control-block: 2.5rem;
 // The openings, players and CT players search forms. Each list view shows one
 // above its table, and its filter dialog reuses it (same classes).
 $list-search-forms: ".ct-gdb-openings-list-search-form-inline, .ct-gdb-players-list-search-form-inline, .ct-gdb-ct-players-list-search-form-inline";

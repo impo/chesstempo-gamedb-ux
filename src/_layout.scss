@@ -10,6 +10,7 @@
 // Proportional tracks only: the board column is `auto` so it follows the site's
 // board-resize handle, and the flanking panels share the rest equally.
 @use "tokens";
+@use "mixins";
 
 // The player/opening summary panels sit between the toolbar and the grid on
 // player and opening pages, and the openings, players and CT players views
@@ -120,10 +121,9 @@
   // Line 1's outer edges line up with the filters' borders below, which sit
   // var(--ctux-space-1) in (_density.scss). The Advanced… button is the one
   // followed by the first filter.
-  // !important: BeerCSS .small-margin helper is declared !important.
   .ct-gdb-quick-search-field {
     flex: 1 1 60%;
-    margin-inline-start: var(--ctux-space-1) !important;
+    @include mixins.beer-margin(var(--ctux-space-1), inline-start); // .small-margin
   }
 
   .ct-gdb-quick-search > ct-select {
@@ -418,8 +418,7 @@ body[data-ctux-tip="cell"] .ct-tooltip:has(> .ct-position-tooltip) {
 
   // The "waiting for evaluation" spinner stood taller than a line.
   .ct-engine-waiting-eval {
-    // !important: BeerCSS .small-margin helper is declared !important.
-    margin-block: 0 !important;
+    @include mixins.beer-margin(0, block); // .small-margin
     vertical-align: top;
 
     progress {
