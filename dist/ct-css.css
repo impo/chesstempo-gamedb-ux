@@ -61,10 +61,10 @@ html.ctux :is(a.ct-route-link, .field:focus-within > label, .ct-tab.active, .ct-
 html.ctux .ct-opex-table table .ct-opex-cand-current-move {
   color: var(--ctux-primary-text-fg);
 }
-html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex) :is(a, .ct-opex-cand-move) {
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) :is(a, .ct-opex-cand-move) {
   text-decoration: none;
 }
-html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible) {
+html.ctux :is(.ct-gdb-gameslist, .ct-gdb-game-header, .ct-gdb-opening-name, .ct-gdb-opex, .ct-gdb-openingslist-container, .ct-gdb-playerslist-container, .ct-gdb-ctplayerslist-container) :is(a, .ct-opex-cand-move):is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 html.ctux body.ct-beer-theme.light .primary-text {
