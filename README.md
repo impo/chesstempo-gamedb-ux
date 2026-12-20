@@ -5,7 +5,8 @@ A userscript to improve UX on the [game DB](https://chesstempo.com/game-database
 > **Light theme only.**
 
 ## Sample screenshot
-<img width="1280" height="635" alt="CT database picture" src="https://github.com/user-attachments/assets/046e5fd4-3973-4431-938d-680bf3c75a11" />
+<img width="1280" height="635" alt="ChessTempo DB page" src="https://github.com/user-attachments/assets/6524cbb3-4c64-4853-928f-bea3078dc97a" />
+
 
 ## Major changes
 
