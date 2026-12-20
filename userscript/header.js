@@ -6,4 +6,6 @@
 // @match        https://chesstempo.com/game-database*
 // @run-at       document-start
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/impo/chesstempo-gamedb-ux/master/dist/chesstempo-gamedb-ux.user.js
+// @downloadURL  https://raw.githubusercontent.com/impo/chesstempo-gamedb-ux/master/dist/chesstempo-gamedb-ux.user.js
 // ==/UserScript==

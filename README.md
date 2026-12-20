@@ -19,7 +19,7 @@ A userscript to improve UX on the [game DB](https://chesstempo.com/game-database
 ## Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/). In current Chrome, also turn on "Allow User Scripts" in Tampermonkey's extension details.
-2. Open `dist/chesstempo-gamedb-ux.user.js` and install it.
+2. [Install the userscript](https://raw.githubusercontent.com/impo/chesstempo-gamedb-ux/master/dist/chesstempo-gamedb-ux.user.js). Tampermonkey checks the same link for updates.
 
 ## Build
 
